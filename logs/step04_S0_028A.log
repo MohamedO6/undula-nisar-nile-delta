@@ -1,0 +1,4 @@
+resuming: 10 granules already in per_block_nisar_S0.csv
+O-1 alignment 028_A: granule EPSG 32636, native spacing 20.0 x -20.0 m, native-vs-analysis centre offset (5.0, -5.0) m; HH/HV average-resampled onto the exact analysis grid and asserted (400x400, target transform).
+S0 nisar 028_A 2026-06-28: done
+S0 nisar 028_A 2026-07-10: done

@@ -1,0 +1,32 @@
+{
+ "site": "S0",
+ "status": null,
+ "analysis_set_flow": {
+  "gross_blocks_window": 1600,
+  "primary_track": "129_A",
+  "blocks_with_matched_dates": 1600,
+  "blocks_cropland_ge50": 1468,
+  "blocks_crop_panel": 114,
+  "blocks_primary_panel_ge4dates": 114,
+  "block_dates_primary": 798,
+  "dates_primary": 7
+ },
+ "E1_hv_db": {},
+ "E1_hh_db": {},
+ "E1_rvi": {},
+ "E1_double_anomaly_hv_db": {
+  "n_blocks": 113,
+  "median_rho": 0.5,
+  "random_effects_rho": 1.0,
+  "random_effects_95ci": [
+   1.0,
+   1.0
+  ],
+  "tau2_fisher_z": 0.0,
+  "pooled_anomaly_spearman": 0.531808840541773,
+  "n_block_dates": 769
+ },
+ "paired_benchmark_s1": {
+  "status": "no_common_block_dates"
+ }
+}

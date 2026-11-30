@@ -1,0 +1,185 @@
+=== S1 start 2026-11-30T17:55:26Z ===
+S1 sentinel2 2026-06-01 (2 items): 100.0% valid cells
+S1 sentinel2 2026-06-06 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-08 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-09 (1 items): 23.3% valid cells
+S1 sentinel2 2026-06-11 (2 items): 97.6% valid cells
+S1 sentinel2 2026-06-14 (1 items): 25.1% valid cells
+S1 sentinel2 2026-06-16 (1 items): 98.2% valid cells
+S1 sentinel2 2026-06-18 (1 items): 99.9% valid cells
+S1 sentinel2 2026-06-19 (1 items): 19.4% valid cells
+S1 sentinel2 2026-06-21 (2 items): 96.6% valid cells
+S1 sentinel2 2026-06-24 (1 items): 26.9% valid cells
+S1 sentinel2 2026-06-26 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-28 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-29 (1 items): 26.7% valid cells
+S1 sentinel2 2026-07-01 (2 items): 100.0% valid cells
+S1 sentinel2 2026-07-04 (1 items): 28.7% valid cells
+S1 sentinel2 2026-07-06 (1 items): 100.0% valid cells
+S1 sentinel2 2026-07-08 (1 items): 84.9% valid cells
+S1 sentinel2 2026-07-09 (1 items): 24.3% valid cells
+S1 sentinel2 2026-07-11 (2 items): 100.0% valid cells
+S1 sentinel2 2026-07-14 (1 items): 25.7% valid cells
+S1 sentinel2 2026-07-16 (1 items): 95.8% valid cells
+S1 sentinel2 2026-07-18 (1 items): 100.0% valid cells
+S1 sentinel2 2026-07-19 (1 items): 21.8% valid cells
+S1 sentinel2 2026-07-21 (2 items): 100.0% valid cells
+S1 sentinel2 2026-07-24 (1 items): 23.6% valid cells
+S1 sentinel2 2026-07-26 (1 items): 89.1% valid cells
+S1 sentinel2 2026-07-28 (1 items): 100.0% valid cells
+S1 sentinel2 2026-07-29 (1 items): 21.4% valid cells
+S1 sentinel2 2026-07-31 (2 items): 100.0% valid cells
+S1 sentinel2 2026-08-03 (1 items): 24.6% valid cells
+S1 sentinel2 2026-08-05 (1 items): 73.1% valid cells
+S1 sentinel2 2026-08-07 (1 items): 100.0% valid cells
+S1 sentinel2 2026-08-08 (1 items): 23.3% valid cells
+step02 exit=143
+S1 sentinel1 2026-06-02: 100.0% valid cells
+S1 sentinel1 2026-06-03: 100.0% valid cells
+S1 sentinel1 2026-06-04: 52.3% valid cells
+S1 sentinel1 2026-06-08: 85.7% valid cells
+S1 sentinel1 2026-06-15: 100.0% valid cells
+S1 sentinel1 2026-06-16: 52.4% valid cells
+S1 sentinel1 2026-06-20: 85.7% valid cells
+S1 sentinel1 2026-06-27: 100.0% valid cells
+S1 sentinel1 2026-06-28: 52.3% valid cells
+S1 sentinel1 2026-07-03: 100.0% valid cells
+S1 sentinel1 2026-07-09: 100.0% valid cells
+S1 sentinel1 2026-07-15: 100.0% valid cells
+S1 sentinel1 2026-07-21: 100.0% valid cells
+S1 sentinel1 2026-07-27: 100.0% valid cells
+S1 sentinel1 2026-08-02: 100.0% valid cells
+S1 sentinel1 2026-08-08: 100.0% valid cells
+S1 sentinel1 2026-08-14: 100.0% valid cells
+S1 sentinel1 2026-08-20: 100.0% valid cells
+S1 sentinel1 2026-08-26: 100.0% valid cells
+=== S1 restart 2026-11-30T19:18:49Z ===
+S1 sentinel2 2026-06-01 (2 items): 100.0% valid cells
+S1 sentinel2 2026-06-06 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-08 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-09 (1 items): 23.3% valid cells
+S1 sentinel2 2026-06-11 (2 items): 97.6% valid cells
+S1 sentinel2 2026-06-14 (1 items): 25.1% valid cells
+S1 sentinel2 2026-06-16 (1 items): 98.2% valid cells
+S1 sentinel2 2026-06-18 (1 items): 99.9% valid cells
+S1 sentinel2 2026-06-19 (1 items): 19.4% valid cells
+S1 sentinel2 2026-06-21 (2 items): 96.6% valid cells
+S1 sentinel2 2026-06-24 (1 items): 26.9% valid cells
+S1 sentinel2 2026-06-26 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-28 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-29 (1 items): 26.7% valid cells
+S1 sentinel2 2026-07-01 (2 items): 100.0% valid cells
+S1 sentinel2 2026-07-04 (1 items): 28.7% valid cells
+S1 sentinel2 2026-07-06 (1 items): 100.0% valid cells
+S1 sentinel2 2026-07-08 (1 items): 84.9% valid cells
+S1 sentinel2 2026-07-09 (1 items): 24.3% valid cells
+S1 sentinel2 2026-07-11 (2 items): 100.0% valid cells
+S1 sentinel2 2026-07-14 (1 items): 25.7% valid cells
+S1 sentinel2 2026-07-16 (1 items): 95.8% valid cells
+S1 sentinel2 2026-07-18 (1 items): 100.0% valid cells
+S1 sentinel2 2026-07-19 (1 items): 21.8% valid cells
+=== S1 start 2026-11-30T19:38:22Z ===
+S1 sentinel2 2026-06-01 (2 items): 100.0% valid cells
+S1 sentinel2 2026-06-06 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-08 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-09 (1 items): 23.3% valid cells
+S1 sentinel2 2026-06-11 (2 items): 97.6% valid cells
+S1 sentinel2 2026-06-14 (1 items): 25.1% valid cells
+S1 sentinel2 2026-06-16 (1 items): 98.2% valid cells
+S1 sentinel2 2026-06-18 (1 items): 99.9% valid cells
+S1 sentinel2 2026-06-19 (1 items): 19.4% valid cells
+S1 sentinel2 2026-06-21 (2 items): 96.6% valid cells
+S1 sentinel2 2026-06-24 (1 items): 26.9% valid cells
+S1 sentinel2 2026-06-26 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-28 (1 items): 100.0% valid cells
+S1 sentinel2 2026-06-29 (1 items): 26.7% valid cells
+S1 sentinel2 2026-07-01 (2 items): 100.0% valid cells
+S1 sentinel2 2026-07-04 (1 items): 28.7% valid cells
+S1 sentinel2 2026-07-06 (1 items): 100.0% valid cells
+S1 sentinel2 2026-07-08 (1 items): 84.9% valid cells
+S1 sentinel2 2026-07-09 (1 items): 24.3% valid cells
+S1 sentinel2 2026-07-11 (2 items): 100.0% valid cells
+S1 sentinel2 2026-07-14 (1 items): 25.7% valid cells
+S1 sentinel2 2026-07-16 (1 items): 95.8% valid cells
+S1 sentinel2 2026-07-18 (1 items): 100.0% valid cells
+S1 sentinel2 2026-07-19 (1 items): 21.8% valid cells
+S1 sentinel2 2026-07-21 (2 items): 100.0% valid cells
+S1 sentinel2 2026-07-24 (1 items): 23.6% valid cells
+S1 sentinel2 2026-07-26 (1 items): 89.1% valid cells
+S1 sentinel2 2026-07-28 (1 items): 100.0% valid cells
+S1 sentinel2 2026-07-29 (1 items): 21.4% valid cells
+S1 sentinel2 2026-07-31 (2 items): 100.0% valid cells
+S1 sentinel2 2026-08-03 (1 items): 24.6% valid cells
+S1 sentinel2 2026-08-05 (1 items): 73.1% valid cells
+S1 sentinel2 2026-08-07 (1 items): 100.0% valid cells
+S1 sentinel2 2026-08-08 (1 items): 23.3% valid cells
+S1 sentinel2 2026-08-10 (2 items): 100.0% valid cells
+S1 sentinel2 2026-08-13 (1 items): 22.3% valid cells
+S1 sentinel2 2026-08-15 (1 items): 59.5% valid cells
+S1 sentinel2 2026-08-17 (1 items): 84.5% valid cells
+S1 sentinel2 2026-08-18 (1 items): 23.4% valid cells
+S1 sentinel2 2026-08-20 (2 items): 100.0% valid cells
+S1 sentinel2 2026-08-23 (1 items): 29.0% valid cells
+S1 sentinel2 2026-08-25 (1 items): 99.9% valid cells
+S1 sentinel2 2026-08-27 (1 items): 100.0% valid cells
+S1 sentinel2 2026-08-28 (1 items): 24.8% valid cells
+S1 sentinel2 2026-08-30 (2 items): 99.0% valid cells
+S1 sentinel2 2026-09-02 (1 items): 24.6% valid cells
+S1 sentinel2 2026-09-04 (1 items): 100.0% valid cells
+S1 sentinel2 2026-09-06 (1 items): 95.8% valid cells
+S1 sentinel2 2026-09-09 (2 items): 99.8% valid cells
+S1 sentinel2 2026-09-12 (1 items): 25.6% valid cells
+S1 sentinel2 2026-09-14 (1 items): 100.0% valid cells
+S1 sentinel2 2026-09-16 (1 items): 100.0% valid cells
+S1 sentinel2 2026-09-17 (1 items): 21.4% valid cells
+S1 sentinel2 2026-09-19 (2 items): 45.0% valid cells
+S1 sentinel2 2026-09-22 (1 items): 8.9% valid cells
+S1 sentinel2 2026-09-24 (1 items): 75.8% valid cells
+S1 sentinel2 2026-09-26 (1 items): 59.6% valid cells
+S1 sentinel2 2026-09-27 (1 items): 19.6% valid cells
+S1 sentinel2 2026-09-29 (2 items): 58.5% valid cells
+S1 sentinel2 2026-10-02 (1 items): 16.3% valid cells
+S1 sentinel2 2026-10-04 (1 items): 63.8% valid cells
+S1 sentinel2 2026-10-06 (1 items): 31.9% valid cells
+S1 sentinel2 2026-10-07 (1 items): 12.0% valid cells
+S1 sentinel2 2026-10-09 (2 items): 32.3% valid cells
+S1 sentinel2 2026-10-12 (1 items): 23.6% valid cells
+S1 sentinel2 2026-10-14 (1 items): 99.8% valid cells
+S1 sentinel2 2026-10-16 (1 items): 21.9% valid cells
+S1 sentinel2 2026-10-17 (1 items): 19.4% valid cells
+S1 sentinel2 2026-10-19 (2 items): 54.6% valid cells
+S1 sentinel2 2026-10-22 (1 items): 15.2% valid cells
+S1 sentinel2 2026-10-24 (1 items): 100.0% valid cells
+S1 sentinel2 2026-10-27 (1 items): 24.8% valid cells
+S1 sentinel2 2026-10-29 (2 items): 73.5% valid cells
+common mask (>= 80% of 73 dates): 22.6% of window
+Wrote /home/hatch/workspace/undula-paper/data/derived/per_block_optical_S1.csv (116800 rows)
+step02 exit=0
+S1 sentinel1 2026-06-02: 100.0% valid cells
+S1 sentinel1 2026-06-03: 100.0% valid cells
+S1 sentinel1 2026-06-04: 52.3% valid cells
+S1 sentinel1 2026-06-08: 85.7% valid cells
+S1 sentinel1 2026-06-15: 100.0% valid cells
+S1 sentinel1 2026-06-16: 52.4% valid cells
+S1 sentinel1 2026-06-20: 85.7% valid cells
+S1 sentinel1 2026-06-27: 100.0% valid cells
+S1 sentinel1 2026-06-28: 52.3% valid cells
+S1 sentinel1 2026-07-03: 100.0% valid cells
+S1 sentinel1 2026-07-09: 100.0% valid cells
+S1 sentinel1 2026-07-15: 100.0% valid cells
+S1 sentinel1 2026-07-21: 100.0% valid cells
+S1 sentinel1 2026-07-27: 100.0% valid cells
+S1 sentinel1 2026-08-02: 100.0% valid cells
+S1 sentinel1 2026-08-08: 100.0% valid cells
+S1 sentinel1 2026-08-14: 100.0% valid cells
+S1 sentinel1 2026-08-20: 100.0% valid cells
+S1 sentinel1 2026-08-26: 100.0% valid cells
+S1 sentinel1 2026-09-01: 100.0% valid cells
+S1 sentinel1 2026-09-07: 100.0% valid cells
+S1 sentinel1 2026-09-13: 100.0% valid cells
+S1 sentinel1 2026-09-19: 100.0% valid cells
+S1 sentinel1 2026-09-25: 100.0% valid cells
+S1 sentinel1 2026-10-01: 100.0% valid cells
+S1 sentinel1 2026-10-13: 100.0% valid cells
+S1 sentinel1 2026-10-19: 100.0% valid cells
+S1 sentinel1 2026-10-25: 100.0% valid cells

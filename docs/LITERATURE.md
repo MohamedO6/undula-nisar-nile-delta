@@ -115,6 +115,8 @@ Ranking criterion: scope fit × probability of acceptance for the v2 paper as de
 
 **Recommended submission strategy:** write to JAG (rank 1) specifications — it is the highest venue whose scope the v2 design genuinely fits — with JSTARS (rank 2) as the pre-planned fallback (IEEE reformat is mechanical). If the authors prioritise speed and certainty over quartile, invert 1↔3 and target *Remote Sensing*, where three of the closest comparator papers appeared. Decide **before** freezing ANALYSIS_PLAN_V2, because JAG vs MDPI changes figure/format conventions only slightly, but JAG vs JSTARS changes the framing emphasis (application impact vs technical novelty).
 
+> **⚠️ AMENDMENT (2026-11-30, Workstream K) — SUPERSEDED by the zero-cost constraint.** Mohamed has since made publication **for FREE** (zero APC / zero mandatory charges) the top priority. JAG, JSTARS and MDPI *Remote Sensing* all fail that constraint and no waiver makes them reliably free for an Egypt-based team. The operative shortlist is now in **[docs/PUBLICATION_ROUTES.md](PUBLICATION_ROUTES.md)**: primary *Earth Science Informatics* (Springer hybrid, IF 4.2, free subscription route; possible free OA via the STDF/EKB deal), stretch *IEEE TGRS* (free if ≤10 pages), fallbacks ASR → IJRS → JISRS → JARS. The table above is retained as the pre-constraint record.
+
 ---
 
 ## References (verified as described in the header note)

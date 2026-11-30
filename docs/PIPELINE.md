@@ -113,12 +113,17 @@ resumable after interruption.
   raster is supplied. **Part 2 done (2026-11-30):** climate/land-cover
   arm coded in `src/02b_confounders.py` with the same loader contract
   (`load_smap` / `load_era5` / `load_era5_intervals` /
-  `load_worldcover_shares`). SMAP SPL3SMP v009 AM soil moisture
-  (earthaccess, netrc — the second credentialed step; downloaded whole
-  via requests because fsspec streaming bypasses the sandbox egress
-  proxy, granules deleted after subsetting) as a site-date median of
-  the 9 km pixels inside each window -> `confounders_smap.csv` (153
-  days x 5 sites, NaN rows explicit). ERA5 daily precipitation + 2 m
+  `load_worldcover_shares`). SMAP SPL3SMP_E v006 soil moisture
+  (earthaccess, netrc — the second credentialed step; granules are
+  ~660 MB and are subset in place via authenticated HTTP Range
+  requests because fsspec streaming bypasses the sandbox egress
+  proxy; the base SPL3SMP is 36 km and has zero pixel centres inside
+  the 20 km windows, so the enhanced 9 km product is used) as a
+  site-date median of the 9 km pixels inside each window ->
+  `confounders_smap.csv` (153 days x 5 sites, NaN rows explicit;
+  AM coverage 37–50%, AM-preferred AM+PM series 59–61% daily and
+  65–74% on NISAR dates — SMAP's 2-3 day revisit leaves genuine
+  swath gaps). ERA5 daily precipitation + 2 m
   temperature -> `confounders_era5.csv`, via the Open-Meteo Archive
   API (CDS-free ERA5 route; MPC era5-pds was checked first and has no
   2026 items — monthly NetCDF only — and CHIRPS is not on MPC; the

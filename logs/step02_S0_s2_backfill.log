@@ -1,0 +1,3 @@
+usage: 02_optical.py [-h] [--site SITE] [--source {sentinel2,landsat}]
+                     [--max-dates MAX_DATES]
+02_optical.py: error: argument --source: invalid choice: 's2' (choose from 'sentinel2', 'landsat')

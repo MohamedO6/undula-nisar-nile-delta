@@ -1,0 +1,12 @@
+O-1 alignment 129_A: granule EPSG 32636, native spacing 10.0 x -10.0 m, native-vs-analysis centre offset (0.0, -10.0) m; HH/HV average-resampled onto the exact analysis grid and asserted (400x400, target transform).
+S0 nisar 129_A 2026-06-23: done
+S0 nisar 129_A 2026-07-05: done
+S0 nisar 129_A 2026-07-17: done
+S0 nisar 129_A 2026-08-10: done
+S0 nisar 129_A 2026-08-22: done
+S0 nisar 129_A 2026-09-03: done
+S0 nisar 129_A 2026-09-15: done
+S0 nisar 129_A 2026-09-27: done
+S0 nisar 129_A 2026-10-09: done
+S0 nisar 129_A 2026-10-21: done
+Step 04 S0: 16000 new rows appended to /home/hatch/workspace/undula-paper/data/derived/per_block_nisar_S0.csv

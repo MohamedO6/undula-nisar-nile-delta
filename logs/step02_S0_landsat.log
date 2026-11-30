@@ -1,0 +1,20 @@
+S0 landsat 2026-06-03 (2 items): 21.3% valid cells
+S0 landsat 2026-06-11 (2 items): 99.8% valid cells
+S0 landsat 2026-06-19 (2 items): 19.1% valid cells
+S0 landsat 2026-06-27 (2 items): 100.0% valid cells
+S0 landsat 2026-07-05 (2 items): 99.9% valid cells
+S0 landsat 2026-07-13 (2 items): 100.0% valid cells
+S0 landsat 2026-07-21 (2 items): 100.0% valid cells
+S0 landsat 2026-07-29 (2 items): 99.9% valid cells
+S0 landsat 2026-08-06 (2 items): 100.0% valid cells
+S0 landsat 2026-08-14 (1 items): 1.5% valid cells
+S0 landsat 2026-08-22 (2 items): 100.0% valid cells
+S0 landsat 2026-08-30 (2 items): 99.7% valid cells
+S0 landsat 2026-09-07 (2 items): 100.0% valid cells
+S0 landsat 2026-09-15 (2 items): 100.0% valid cells
+S0 landsat 2026-10-01 (2 items): 2.0% valid cells
+S0 landsat 2026-10-09 (2 items): 61.3% valid cells
+S0 landsat 2026-10-17 (2 items): 99.9% valid cells
+S0 landsat 2026-10-25 (2 items): 99.0% valid cells
+common mask (>= 80% of 18 dates): 24.5% of window
+Wrote /home/hatch/workspace/undula-paper/data/derived/per_block_optical_S0.csv (28800 rows)
