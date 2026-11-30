@@ -85,8 +85,23 @@ part of the analysis design, waits on anything else.
   mask rule (design §3.1) instead of the pilot's all-dates intersection,
   and step 03 should fix one primary S1 geometry per site in the frozen
   plan (currently first item per date).
-- **O-3:** Confounder ingestion (SMAP/ERA5/WorldCover, design §4.5) is
-  designed but not yet coded; it slots in as step 02b before step 05's
-  adjusted models. Step 05 currently fits the unadjusted mixed model.
+- **O-3:** Confounder ingestion (design §4.5) slots in as step 02b
+  before step 05's adjusted models; step 05 currently fits the
+  unadjusted mixed model. **Part 1 done (2026-11-30):** crop-composition
+  arm coded in `src/02b_crop_layers.py` — per-block rice shares for
+  S0–S4 from the Africa Rice Map 2023 (Zenodo 10.5281/zenodo.13729353;
+  `data/derived/crop_shares_rice2023.csv` + provenance `.md`), and the
+  Cyran et al. 2025 Table 3 phenology calendar
+  (`data/derived/phenology_calendar_cyran2025.csv`) for the D3 test.
+  Loader contract: `load_crop_shares(site)` / `load_phenology_calendar()`.
+  Note S4 is low-rice, not zero (mean share 0.089) — see provenance md.
+  **WaPOR Egypt crop maps (audit rank 1) are BLOCKED:** the FAO dataset
+  page exposes only an interactive data.apps.fao.org share view; no
+  direct download/API route found and the WaPOR v3 API needs a personal
+  token — see `data/raw/wapor/README.md` for the exact routes tried and
+  what Mohamed must do. S0∩Sidi Ghazi overlap therefore remains
+  unverified; `build_wapor_shares()` will compute it first once a
+  raster is supplied. **Still open:** SMAP/ERA5 site-date covariates
+  and the WorldCover static mask (step 02b part 2).
 - **O-4:** `results/` figures are not yet generated; step 05 tables are
   the only outputs.
