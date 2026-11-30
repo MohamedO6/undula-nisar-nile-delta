@@ -327,6 +327,16 @@ def process(site: str, tracks: list[str]) -> pd.DataFrame:
 
     from rasterio.warp import transform_bounds
     left, bottom, right, top = site_window_utm(site)
+    # Incremental, restart-resilient output: rows are appended after
+    # every granule, and granules already present in the output CSV are
+    # skipped on re-runs (a killed run loses at most one granule).
+    out = DERIVED / f"per_block_nisar_{site}.csv"
+    done_keys: set[tuple[str, str]] = set()
+    if out.is_file():
+        prev = pd.read_csv(out, usecols=["track", "granule"])
+        done_keys = set(zip(prev["track"], prev["granule"]))
+        print(f"resuming: {len(done_keys)} granules already in {out.name}",
+              flush=True)
     rows = []
     alignment_reported: set[str] = set()
     for track in tracks:
@@ -336,6 +346,10 @@ def process(site: str, tracks: list[str]) -> pd.DataFrame:
                        key=lambda g: g["umm"]["GranuleUR"])
         for g in grans:
             ur = g["umm"]["GranuleUR"]
+            if (track, ur) in done_keys:
+                print(f"{site} nisar {track} {ur}: already done, skipped",
+                      flush=True)
+                continue
             date_raw = ur.split("_")[-6][:8]
             date = f"{date_raw[:4]}-{date_raw[4:6]}-{date_raw[6:]}"
             urls = [u for u in g.data_links() if u.endswith(".h5")]
@@ -367,7 +381,10 @@ def process(site: str, tracks: list[str]) -> pd.DataFrame:
             for a in (hh, hv):
                 a[~np.isfinite(a) | (a <= 0)] = np.nan
             if track not in alignment_reported:
-                ox, oy = grid_offset_m(x[xi], y[yi], site) \
+                # Offset must come from the FULL coordinate arrays:
+                # folding a slice's first centre modulo CELL_M depends
+                # on where the slice starts and is not the grid offset.
+                ox, oy = grid_offset_m(x, y, site) \
                     if epsg == EPSG else (float("nan"), float("nan"))
                 print(f"O-1 alignment {track}: granule EPSG {epsg}, "
                       f"native spacing {native_dx:.1f} x {native_dy:.1f} m, "
@@ -383,19 +400,25 @@ def process(site: str, tracks: list[str]) -> pd.DataFrame:
             HH = reproject_to_grid(hh, src_transform, epsg, site)
             HV = reproject_to_grid(hv, src_transform, epsg, site)
             stats = nisar_block_stats(HH, HV, mask)
-            for b in range(len(stats["hh_db"])):
-                rows.append({"site": site, "block_id": b, "date": date,
+            granule_rows = [{"site": site, "block_id": b, "date": date,
                              "source": "nisar_gcov_provisional",
                              "track": track, "granule": ur, **{
                                  k: stats[k][b] for k in
                                  ["hh_db", "hv_db", "hh_minus_hv_db",
                                   "span_linear", "rvi_pixel_median",
-                                  "rvi_from_medians", "valid_frac"]}})
+                                  "rvi_from_medians", "valid_frac"]}}
+                            for b in range(len(stats["hh_db"]))]
+            rows.extend(granule_rows)
+            # Append immediately: a killed run loses at most the
+            # granule in flight, and the resume logic above skips
+            # everything already on disk.
+            pd.DataFrame(granule_rows).to_csv(
+                out, mode="a", header=not out.is_file()
+                or out.stat().st_size == 0, index=False)
+            done_keys.add((track, ur))
             print(f"{site} nisar {track} {date}: done", flush=True)
     df = pd.DataFrame(rows)
-    out = DERIVED / f"per_block_nisar_{site}.csv"
-    df.to_csv(out, index=False)
-    print(f"Wrote {out} ({len(df)} rows)")
+    print(f"Step 04 {site}: {len(df)} new rows appended to {out}")
     return df
 
 
