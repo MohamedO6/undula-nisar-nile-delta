@@ -116,12 +116,13 @@ class RangeReader:
     does not). Fetches fixed-size blocks on demand with a small cache.
     """
 
-    # 16 MiB blocks: GCOV datasets are row-chunked, so a window slice
-    # touches long contiguous file spans; larger blocks cut the number
-    # of proxied GETs ~4x vs 4 MiB (measured: ~7-12 min/granule at
-    # 4 MiB under load, dominated by per-GET latency).
-    BLOCK = 16 * 1024 * 1024
-    CACHE_BLOCKS = 24
+    # 4 MiB blocks with retries: 16 MiB blocks were tried and the
+    # egress proxy broke transfers mid-body (IncompleteRead at
+    # 12.8/16.8 MiB, 2026-11-30). Smaller bodies + per-block retry
+    # (below) trade more GETs for a run that survives broken transfers.
+    BLOCK = 4 * 1024 * 1024
+    CACHE_BLOCKS = 16
+    GET_ATTEMPTS = 6
 
     def __init__(self, session, url: str):
         self._s = session
@@ -162,13 +163,30 @@ class RangeReader:
         if idx not in self._cache:
             start = idx * self.BLOCK
             end = min(self._size, start + self.BLOCK) - 1
-            r = self._s.get(self._url,
-                            headers={"Range": f"bytes={start}-{end}"},
-                            timeout=300)
-            r.raise_for_status()
-            if len(self._cache) >= self.CACHE_BLOCKS:
-                self._cache.pop(next(iter(self._cache)))
-            self._cache[idx] = r.content
+            want = end - start + 1
+            last_exc: Exception | None = None
+            for attempt in range(self.GET_ATTEMPTS):
+                try:
+                    r = self._s.get(
+                        self._url,
+                        headers={"Range": f"bytes={start}-{end}"},
+                        timeout=300)
+                    r.raise_for_status()
+                    if len(r.content) != want:
+                        raise IOError(
+                            f"short read: {len(r.content)} of {want} bytes")
+                    if len(self._cache) >= self.CACHE_BLOCKS:
+                        self._cache.pop(next(iter(self._cache)))
+                    self._cache[idx] = r.content
+                    break
+                except Exception as exc:  # proxied transfers break; retry
+                    last_exc = exc
+                    import time
+                    time.sleep(min(30, 2 ** attempt * 2))
+            else:
+                raise IOError(
+                    f"RangeReader: block {idx} failed after "
+                    f"{self.GET_ATTEMPTS} attempts") from last_exc
         return self._cache[idx]
 
     def readinto(self, b) -> int:
