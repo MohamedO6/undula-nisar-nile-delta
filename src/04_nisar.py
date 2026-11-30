@@ -19,6 +19,15 @@ urs.earthdata.nasa.gov. It never prompts, never searches the filesystem
 for credentials, and never prints credential values. If neither is
 present it exits with code 2 and the message below.
 
+TRANSPORT (2026-11-30, first credentialed run): earthaccess.open()
+(fsspec/aiohttp) cannot traverse this sandbox's egress proxy — aiohttp
+ignores the proxy env vars and the direct TLS handshake fails
+(SSL WRONG_VERSION_NUMBER), while requests/curl via the proxy work.
+earthaccess is therefore used for login verification and catalogue
+search only; granule bytes are streamed with ranged HTTPS GETs through
+a requests session (RangeReader below), reading only the HDF5 chunks
+h5py touches (~50 MB per date instead of the ~5.5 GB full granule).
+
 Output: data/derived/per_block_nisar_<site>.csv
 Usage:  python src/04_nisar.py --site S0 [--track 129_A] [--check-only]
 """
@@ -33,7 +42,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (NISAR_TRACKS, aggregate_blocks, rvi_from_linear, to_db)  # noqa: E402
+from common import (CELL_M, EPSG, GRID_N, NISAR_TRACKS, aggregate_blocks,  # noqa: E402
+                    rvi_from_linear, site_window_utm, to_db)
 
 ROOT = Path(__file__).resolve().parent.parent
 DERIVED = ROOT / "data" / "derived"
@@ -75,11 +85,189 @@ def credentials_available() -> str | None:
     return None
 
 
+def daac_session(strategy: str):
+    """requests session authenticated for ASF DAAC ranged downloads.
+
+    Credential values are loaded from the netrc file / environment by
+    the standard library and attached to the session only — never
+    printed, logged or returned.
+    """
+    import requests
+    s = requests.Session()
+    if strategy == "netrc":
+        import netrc as netrc_mod
+        auth = netrc_mod.netrc().authenticators("urs.earthdata.nasa.gov")
+        if auth is None:
+            raise SystemExit(2)
+        s.auth = (auth[0], auth[2])
+    elif strategy == "environment":
+        s.auth = (os.environ["EARTHDATA_USERNAME"],
+                  os.environ["EARTHDATA_PASSWORD"])
+    else:  # pragma: no cover - guarded by credentials_available()
+        raise ValueError(f"unknown strategy {strategy}")
+    return s
+
+
+class RangeReader:
+    """Seekable read-only file-like over HTTPS Range requests.
+
+    Lets h5py read window slices of a ~5.5 GB GCOV granule through the
+    egress proxy (requests honours the proxy env vars; fsspec/aiohttp
+    does not). Fetches fixed-size blocks on demand with a small cache.
+    """
+
+    BLOCK = 4 * 1024 * 1024
+    CACHE_BLOCKS = 16
+
+    def __init__(self, session, url: str):
+        self._s = session
+        self._url = url
+        self._pos = 0
+        self._cache: dict[int, bytes] = {}
+        r = session.get(url, headers={"Range": "bytes=0-0"}, timeout=120)
+        r.raise_for_status()
+        self._size = int(r.headers["Content-Range"].rsplit("/", 1)[1])
+        r.close()
+
+    # -- file-like protocol used by h5py --------------------------------
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self._pos
+
+    def seek(self, offset, whence=0):
+        if whence == 0:
+            self._pos = offset
+        elif whence == 1:
+            self._pos += offset
+        elif whence == 2:
+            self._pos = self._size + offset
+        return self._pos
+
+    def flush(self):
+        pass
+
+    def close(self):
+        self._cache.clear()
+
+    def _block(self, idx: int) -> bytes:
+        if idx not in self._cache:
+            start = idx * self.BLOCK
+            end = min(self._size, start + self.BLOCK) - 1
+            r = self._s.get(self._url,
+                            headers={"Range": f"bytes={start}-{end}"},
+                            timeout=300)
+            r.raise_for_status()
+            if len(self._cache) >= self.CACHE_BLOCKS:
+                self._cache.pop(next(iter(self._cache)))
+            self._cache[idx] = r.content
+        return self._cache[idx]
+
+    def readinto(self, b) -> int:
+        want = len(b)
+        got = 0
+        while got < want and self._pos < self._size:
+            blk = self._pos // self.BLOCK
+            off = self._pos % self.BLOCK
+            chunk = self._block(blk)
+            take = min(want - got, len(chunk) - off)
+            if take <= 0:
+                break
+            b[got:got + take] = chunk[off:off + take]
+            self._pos += take
+            got += take
+        return got
+
+    def read(self, n: int = -1) -> bytes:
+        if n is None or n < 0:
+            n = self._size - self._pos
+        buf = bytearray(n)
+        got = self.readinto(buf)
+        return bytes(buf[:got])
+
+
 def block_mean(a: np.ndarray, k: int) -> np.ndarray:
-    """v1 helper: average k x k native pixels to the 50 m analysis grid."""
+    """v1 helper: average k x k native pixels to the 50 m analysis grid.
+
+    Retained for the v1 regression tests only — NOT used in process()
+    since the O-1 fix (below): naive cropping + block_mean assumes the
+    native grid origin coincides with the analysis grid, which a real
+    granule does not guarantee.
+    """
     h, w = (a.shape[0] // k) * k, (a.shape[1] // k) * k
     a = a[:h, :w].reshape(h // k, k, w // k, k)
     return np.nanmean(a, axis=(1, 3))
+
+
+# ------------------------------------------------------- O-1 alignment
+def target_grid_transform(site: str):
+    """Affine of the site's 50 m analysis grid (row 0 = north), exactly
+    as step 02 writes it via gridio (from_origin(left, top, 50, 50))."""
+    from rasterio.transform import from_origin
+    left, bottom, right, top = site_window_utm(site)
+    return from_origin(left, top, CELL_M, CELL_M)
+
+
+def assert_grid_aligned(array: np.ndarray, transform, site: str) -> None:
+    """O-1 assertion: an array claimed to be on the analysis grid must
+    have shape (GRID_N, GRID_N) and the site's target transform, so it
+    aligns cell-for-cell with the step-02 common mask. Raises ValueError
+    otherwise — a silent shape slice (the pre-fix behaviour) is a bug."""
+    if array.shape != (GRID_N, GRID_N):
+        raise ValueError(
+            f"grid alignment: shape {array.shape} != ({GRID_N}, {GRID_N})")
+    target = target_grid_transform(site)
+    got = tuple(transform)[:6]
+    want = tuple(target)[:6]
+    if not np.allclose(got, want, atol=1e-6):
+        raise ValueError(
+            f"grid alignment: transform {got} != target {want}")
+
+
+def grid_offset_m(x_centers: np.ndarray, y_centers: np.ndarray,
+                  site: str) -> tuple[float, float]:
+    """Offset (m) of native-grid cell centres from analysis-grid cell
+    centres, folded into [-CELL_M/2, CELL_M/2]. Zero means the native
+    grid happens to be co-registered with the analysis grid; any other
+    value is the misregistration a naive crop + block_mean would bake
+    into every block statistic."""
+    left, bottom, right, top = site_window_utm(site)
+    def fold(v: float) -> float:
+        return float((v + CELL_M / 2) % CELL_M - CELL_M / 2)
+    ox = fold(float(x_centers[0]) - (left + CELL_M / 2))
+    oy = fold(float(y_centers[0]) - (top - CELL_M / 2))
+    return ox, oy
+
+
+def native_transform(x_centers: np.ndarray, y_centers: np.ndarray):
+    """Affine for a GCOV slice whose axes are pixel-centre coordinates
+    (x ascending, y typically descending — signed spacings handle both)."""
+    from rasterio.transform import Affine
+    dx = float(x_centers[1] - x_centers[0])
+    dy = float(y_centers[1] - y_centers[0])
+    return Affine(dx, 0.0, float(x_centers[0]) - dx / 2,
+                  0.0, dy, float(y_centers[0]) - dy / 2)
+
+
+def reproject_to_grid(array: np.ndarray, src_transform, src_epsg: int,
+                      site: str) -> np.ndarray:
+    """Average-resample a native-grid array onto the site's exact 50 m
+    analysis grid and assert the result is aligned (O-1)."""
+    from rasterio.crs import CRS
+    from rasterio.warp import Resampling, reproject
+    dst = np.full((GRID_N, GRID_N), np.nan, dtype=np.float32)
+    dst_transform = target_grid_transform(site)
+    reproject(array.astype(np.float32), dst,
+              src_transform=src_transform, src_crs=CRS.from_epsg(src_epsg),
+              dst_transform=dst_transform, dst_crs=CRS.from_epsg(EPSG),
+              src_nodata=np.nan, dst_nodata=np.nan,
+              resampling=Resampling.average)
+    assert_grid_aligned(dst, dst_transform, site)
+    return dst
 
 
 def nisar_block_stats(hh50, hv50, mask):
@@ -123,6 +311,7 @@ def process(site: str, tracks: list[str]) -> pd.DataFrame:
     if not auth.authenticated:
         print(NO_CREDENTIALS_MSG, file=sys.stderr)
         raise SystemExit(2)
+    session = daac_session(strategy)
     from common import SITES
     s = SITES[site]
     mask = load_common_mask(site)
@@ -136,7 +325,10 @@ def process(site: str, tracks: list[str]) -> pd.DataFrame:
         p = g["umm"]["GranuleUR"].split("_")
         groups.setdefault(f"{p[5]}_{p[6]}", []).append(g)
 
+    from rasterio.warp import transform_bounds
+    left, bottom, right, top = site_window_utm(site)
     rows = []
+    alignment_reported: set[str] = set()
     for track in tracks:
         # group keys are "129_A" / "028_A" / "007_D", built above from
         # granule-UR fields 5 and 6 (track number, direction)
@@ -146,30 +338,51 @@ def process(site: str, tracks: list[str]) -> pd.DataFrame:
             ur = g["umm"]["GranuleUR"]
             date_raw = ur.split("_")[-6][:8]
             date = f"{date_raw[:4]}-{date_raw[4:6]}-{date_raw[6:]}"
-            f = earthaccess.open([g])[0]
+            urls = [u for u in g.data_links() if u.endswith(".h5")]
+            if not urls:
+                print(f"{date} {track}: no .h5 data link, skipped")
+                continue
+            f = RangeReader(session, urls[0])
             with h5py.File(f, "r") as h:
                 epsg = int(h[f"{BASE}/projection"][()])
                 x = h[f"{BASE}/xCoordinates"][:]
                 y = h[f"{BASE}/yCoordinates"][:]
-                cx, cy = Transformer.from_crs(4326, epsg, always_xy=True).transform(
-                    s["lon"], s["lat"])
-                half = 10_000
-                xi = np.where((x >= cx - half) & (x <= cx + half))[0]
-                yi = np.where((y >= cy - half) & (y <= cy + half))[0]
+                # Window bounds in the granule's own CRS, expanded by
+                # 150 m so average-resampling has full edge support.
+                gx0, gy0, gx1, gy1 = transform_bounds(
+                    EPSG, epsg, left, bottom, right, top, densify_pts=21)
+                pad = 150.0
+                xi = np.where((x >= gx0 - pad) & (x <= gx1 + pad))[0]
+                yi = np.where((y >= min(gy0, gy1) - pad)
+                              & (y <= max(gy0, gy1) + pad))[0]
                 if len(xi) < 100 or len(yi) < 100:
                     print(f"{date} {track}: window not covered, skipped")
                     continue
                 sl = (slice(yi[0], yi[-1] + 1), slice(xi[0], xi[-1] + 1))
                 hh = h[f"{BASE}/HHHH"][sl].astype(np.float32)
                 hv = h[f"{BASE}/HVHV"][sl].astype(np.float32)
+                src_transform = native_transform(x[xi], y[yi])
+                native_dx = float(x[1] - x[0])
+                native_dy = float(y[1] - y[0])
             for a in (hh, hv):
                 a[~np.isfinite(a) | (a <= 0)] = np.nan
-            HH, HV = block_mean(hh, BLOCK), block_mean(hv, BLOCK)
-            # NOTE: HH/HV are on the GCOV native grid cropped to the window;
-            # aligning them cell-for-cell with the 50 m common mask requires
-            # the grid-origin check in docs/PIPELINE.md (open item O-1).
-            stats = nisar_block_stats(HH, HV, mask[:HH.shape[0], :HH.shape[1]]
-                                      if HH.shape != mask.shape else mask)
+            if track not in alignment_reported:
+                ox, oy = grid_offset_m(x[xi], y[yi], site) \
+                    if epsg == EPSG else (float("nan"), float("nan"))
+                print(f"O-1 alignment {track}: granule EPSG {epsg}, "
+                      f"native spacing {native_dx:.1f} x {native_dy:.1f} m, "
+                      f"native-vs-analysis centre offset "
+                      f"({ox:.1f}, {oy:.1f}) m; HH/HV average-resampled "
+                      f"onto the exact analysis grid and asserted "
+                      f"({GRID_N}x{GRID_N}, target transform).", flush=True)
+                alignment_reported.add(track)
+            # O-1 fix: resample onto the exact analysis grid (asserted
+            # inside reproject_to_grid) instead of v1's crop + block_mean,
+            # whose implicit origin assumption misregisters blocks by the
+            # offset printed above.
+            HH = reproject_to_grid(hh, src_transform, epsg, site)
+            HV = reproject_to_grid(hv, src_transform, epsg, site)
+            stats = nisar_block_stats(HH, HV, mask)
             for b in range(len(stats["hh_db"])):
                 rows.append({"site": site, "block_id": b, "date": date,
                              "source": "nisar_gcov_provisional",

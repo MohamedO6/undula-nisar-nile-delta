@@ -4,8 +4,10 @@
 Computes per-block (500 m primary) NDVI summaries on the common valid-pixel
 mask for a site-season, following SITES_AND_DESIGN.md sections 3.1-3.2:
   * fixed 50 m grid, identical for radar and optical (common support);
-  * common mask = pixels valid on ALL processed dates (pilot) — the full
-    run uses the >=80%-of-dates rule in common.py constants and records it;
+  * common mask = pixels valid on >= MIN_BLOCK_DATES_FRACTION (80%) of
+    processed dates (design 3.1, open item O-2; the 3-date pilot used the
+    all-dates intersection, which coincides at pilot scale only if every
+    date is valid — full runs use the 80% rule implemented in process());
   * block statistic = median of cell NDVI within the block on the mask.
 
 Outputs:
@@ -26,7 +28,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (SEASON_START, SEASON_END, aggregate_blocks, site_bbox)  # noqa: E402
+from common import (MIN_BLOCK_DATES_FRACTION, SEASON_START, SEASON_END,  # noqa: E402
+                    aggregate_blocks, site_bbox)
 from gridio import read_asset_on_grid, search_mpc, pick_evenly  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -125,11 +128,18 @@ def process(site: str, source: str, max_dates: int | None) -> pd.DataFrame:
               f"{valid_acc.mean():.1%} valid cells", flush=True)
 
     cube = np.stack(cubes)
-    common = np.all(np.stack(valids), axis=0) & np.all(np.isfinite(cube), axis=0)
-    print(f"common mask: {common.mean():.1%} of window", flush=True)
+    # O-2 / design 3.1: common support = cells valid (and finite) on at
+    # least MIN_BLOCK_DATES_FRACTION of the processed dates, NOT the
+    # all-dates intersection (which collapses over a full season).
+    valid_stack = np.stack(valids) & np.isfinite(cube)
+    date_valid_fraction = valid_stack.mean(axis=0)
+    common = date_valid_fraction >= MIN_BLOCK_DATES_FRACTION
+    print(f"common mask (>= {MIN_BLOCK_DATES_FRACTION:.0%} of "
+          f"{len(dates)} dates): {common.mean():.1%} of window", flush=True)
     DERIVED.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(DERIVED / f"common_mask_{site}_optical.npz",
-                        common=common, dates=np.array(dates))
+                        common=common, dates=np.array(dates),
+                        date_valid_fraction=date_valid_fraction)
 
     rows = []
     for k, date in enumerate(dates):

@@ -191,29 +191,58 @@ def analyse_site_sensor(site: str, sensor: str) -> dict | None:
                  "n_block_dates": int(len(panel)),
                  "n_blocks": int(panel["block_id"].nunique()),
                  "n_dates": int(panel["date_radar"].nunique())}
-    rho_df = per_block_rho(panel, primary)
-    if not rho_df.empty:
-        lo, hi = superblock_bootstrap(rho_df)
-        zmean, zse = fisher_z_mean(rho_df["rho"].dropna().to_numpy())
-        out["E1_primary"] = {
-            "variable": primary, "median_rho_b": float(rho_df["rho"].median()),
-            "fisher_z_mean_rho": zmean, "fisher_z_se": zse,
-            "superblock_bootstrap_95ci_median": [lo, hi],
-            "n_blocks_with_rho": int(len(rho_df))}
-        rho_df.to_csv(TABLES / f"per_block_rho_{site}_{sensor}.csv",
-                      index=False)
     regional = panel.groupby("date_radar").median(numeric_only=True)
+
+    def variable_stats(col: str) -> dict:
+        """E1 (per-block + bootstrap), E2 (regional) and E4 (first
+        differences) for one radar variable against NDVI."""
+        stats: dict = {}
+        rdf = per_block_rho(panel, col)
+        if not rdf.empty:
+            lo, hi = superblock_bootstrap(rdf)
+            zmean, zse = fisher_z_mean(rdf["rho"].dropna().to_numpy())
+            stats["E1_per_block"] = {
+                "median_rho_b": float(rdf["rho"].median()),
+                "fisher_z_mean_rho": zmean, "fisher_z_se": zse,
+                "superblock_bootstrap_95ci_median": [lo, hi],
+                "n_blocks_with_rho": int(len(rdf))}
+            rdf.to_csv(TABLES / f"per_block_rho_{site}_{sensor}_{col}.csv",
+                       index=False)
+        stats["E2_regional_spearman"] = spearman(regional[col],
+                                                 regional["ndvi"])
+        stats["E4_first_difference_spearman"] = first_difference_rho(
+            panel, col)
+        return stats
+
+    out["variables"] = {}
+    for col in xcols:
+        out["variables"][col] = variable_stats(col)
+    # Backwards-compatible headline keys for the primary variable.
+    if "E1_per_block" in out["variables"][primary]:
+        out["E1_primary"] = {"variable": primary,
+                             **out["variables"][primary]["E1_per_block"]}
+        per_block_rho(panel, primary).to_csv(
+            TABLES / f"per_block_rho_{site}_{sensor}.csv", index=False)
     out["E2_regional"] = {
-        "spearman_primary": spearman(regional[primary], regional["ndvi"]),
+        "spearman_primary": out["variables"][primary]["E2_regional_spearman"],
         "n_dates": int(len(regional))}
     out["E4_first_difference"] = {
-        "spearman_primary": first_difference_rho(panel, primary)}
+        "spearman_primary":
+            out["variables"][primary]["E4_first_difference_spearman"]}
     if sensor == "nisar" and "rvi_pixel_median" in panel:
         out["RVI"] = {
             "regional_spearman_rvi_ndvi": spearman(
                 regional["rvi_pixel_median"], regional["ndvi"]),
             "regional_spearman_hh_minus_hv_ndvi": spearman(
                 regional["hh_minus_hv_db"], regional["ndvi"])}
+        for col in ["rvi_pixel_median", "rvi_from_medians",
+                    "hh_minus_hv_db"]:
+            if col in panel:
+                out["RVI"][col] = variable_stats(col)
+    if sensor != "nisar" and "rvi_s1" in panel:
+        out["RVI"] = {"rvi_s1": variable_stats("rvi_s1"),
+                      "regional_spearman_rvi_ndvi": spearman(
+                          regional["rvi_s1"], regional["ndvi"])}
     out["ESS"] = temporal_ess(panel)
     out["mixed_effects"] = mixed_effects(panel, xcols)
     return out
