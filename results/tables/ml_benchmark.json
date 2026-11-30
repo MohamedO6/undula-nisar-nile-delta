@@ -1,0 +1,132 @@
+{
+  "module": "06_ml_benchmark",
+  "generated_utc": "2026-11-30T20:37:39.744763+00:00",
+  "seed": 20261130,
+  "sklearn_version": "1.9.1",
+  "design": {
+    "targets": [
+      "ndvi_anomaly",
+      "d_ndvi"
+    ],
+    "feature_groups": {
+      "sentinel1": [
+        "vv_db",
+        "vh_db",
+        "vv_minus_vh_db",
+        "rvi_s1"
+      ],
+      "nisar": [
+        "hh_db",
+        "hv_db",
+        "hh_minus_hv_db",
+        "rvi_nisar"
+      ],
+      "confounders": [
+        "sm_daily",
+        "precip_12d",
+        "t2m_mean_12d",
+        "rice_share_2023",
+        "doy"
+      ]
+    },
+    "ablations": {
+      "A_s1_only": [
+        "vv_db",
+        "vh_db",
+        "vv_minus_vh_db",
+        "rvi_s1"
+      ],
+      "B_nisar_only": [
+        "hh_db",
+        "hv_db",
+        "hh_minus_hv_db",
+        "rvi_nisar"
+      ],
+      "C_s1_nisar": [
+        "vv_db",
+        "vh_db",
+        "vv_minus_vh_db",
+        "rvi_s1",
+        "hh_db",
+        "hv_db",
+        "hh_minus_hv_db",
+        "rvi_nisar"
+      ],
+      "D_full": [
+        "vv_db",
+        "vh_db",
+        "vv_minus_vh_db",
+        "rvi_s1",
+        "hh_db",
+        "hv_db",
+        "hh_minus_hv_db",
+        "rvi_nisar",
+        "sm_daily",
+        "precip_12d",
+        "t2m_mean_12d",
+        "rice_share_2023",
+        "doy"
+      ]
+    },
+    "models": [
+      "ridge",
+      "hgb"
+    ],
+    "schemes": [
+      "loso (primary)",
+      "spatial super-block (secondary)"
+    ],
+    "matching": {
+      "optical_gap_days": 4,
+      "s1_gap_days": 6,
+      "smap_gap_days": 3,
+      "era5_window_days": 12
+    },
+    "thresholds": {
+      "min_dates_per_site": 4,
+      "min_dates_diff": 5,
+      "min_sites_loso": 2,
+      "min_rows": 3000
+    }
+  },
+  "diagnostics": {
+    "S0": {
+      "site": "S0",
+      "n_nisar_dates": 6,
+      "n_optical_dates": 18,
+      "n_s1_dates": 3,
+      "n_optical_matched": 6,
+      "n_s1_matched": 1,
+      "n_common_dates": 1,
+      "common_dates": [
+        "2026-08-10"
+      ],
+      "n_duplicate_block_dates_dropped": 0,
+      "n_rows": 1189
+    },
+    "S1": {
+      "site": "S1",
+      "reason": "missing per_block_nisar_S1.csv"
+    },
+    "S2": {
+      "site": "S2",
+      "reason": "missing per_block_nisar_S2.csv"
+    },
+    "S3": {
+      "site": "S3",
+      "reason": "missing per_block_nisar_S3.csv"
+    },
+    "S4": {
+      "site": "S4",
+      "reason": "missing per_block_nisar_S4.csv"
+    }
+  },
+  "tasks": {},
+  "n_panel_rows": 1189,
+  "eligible_sites": [],
+  "status": "insufficient_data",
+  "reasons": [
+    "LOSO needs >=2 sites with >=4 common-support dates; found 0 ([]). Other sites are still processing (steps 03/04).",
+    "pooled common-support rows on eligible sites = 0 < MIN_ROWS=3000"
+  ]
+}
