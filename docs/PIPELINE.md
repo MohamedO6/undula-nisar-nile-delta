@@ -23,6 +23,7 @@ flag is opt-in in `gridio.py` and must never be used for step 04).
 |---|---|---|---|
 | 01 | `src/01_catalogue.py` | **none** (public CMR + MPC STAC) | `data/derived/catalogues/<site>_<source>.json`, `summary.json` |
 | 02 | `src/02_optical.py --site S0 [--source sentinel2\|landsat] [--max-dates N]` | none (MPC SAS signing) | `data/derived/per_block_optical_<site>.csv`, `common_mask_<site>_optical.npz` |
+| 02b | `src/02b_crop_layers.py`; `src/02b_confounders.py [smap\|era5\|worldcover]` | Earthdata (SMAP only, via netrc); rest none | `crop_shares_rice2023.csv`, `phenology_calendar_cyran2025.csv`, `confounders_smap.csv`, `confounders_era5.csv`, `worldcover_shares.csv` |
 | 03 | `src/03_sentinel1.py --site S0 [--max-dates N]` | none | `data/derived/per_block_sentinel1_<site>.csv` (on the step-02 common mask) |
 | 04 | `src/04_nisar.py --site S0 [--track 129_A]` | **Earthdata Login — the only credentialed step** | `data/derived/per_block_nisar_<site>.csv` |
 | 05 | `src/05_panel_analysis.py --sites S0 --sensor nisar\|s1` | none | `results/tables/panel_summary.json`, `per_block_rho_<site>_<sensor>.csv` |
@@ -66,25 +67,33 @@ otherwise. The script never prompts and never prints credential values.
 
 ## Blocked on Earthdata (step 04 only)
 
-No Earthdata credentials exist in this environment
-(`04_nisar.py --check-only` → "NOT available", exit 2, verified
-2026-11-30). Everything else is unblocked. To unblock: Mohamed creates
-a free Earthdata Login and stores it locally (netrc or env vars) on the
-pipeline machine — see `docs/DATA_ACCESS.md` §5. No other step, and no
-part of the analysis design, waits on anything else.
+Earthdata credentials were configured locally on 2026-11-30
+(`~/.netrc`, mode 600, Mohamed's one-time authorisation for this
+project's downloads only) and `earthaccess` netrc login is verified
+authenticated. Transport note: `earthaccess.open` (fsspec/aiohttp)
+fails through the sandbox egress proxy (SSL WRONG_VERSION_NUMBER);
+step 04 therefore uses earthaccess for login/search only and a
+`requests`-based ranged reader (4 MiB blocks, retries with length
+verification) for HDF5 bytes. Step 04 appends each finished granule
+to the per-block CSV and skips granules already present, so runs are
+resumable after interruption.
 
 ## Open items (honest list)
 
-- **O-1 (step 04, pre-run check):** GCOV native-grid cropping in
-  `04_nisar.py` follows v1; before the first credentialed run, verify
-  the cropped 50 m block-mean grid aligns cell-for-cell with the common
-  mask (grid origin/snap), and add an assertion on shape == (400, 400).
-  The current code masks defensively but the alignment assertion must
-  be confirmed against a real granule.
-- **O-2:** Step 02 full runs should implement the ≥80%-of-dates common
-  mask rule (design §3.1) instead of the pilot's all-dates intersection,
-  and step 03 should fix one primary S1 geometry per site in the frozen
-  plan (currently first item per date).
+- **O-1 (step 04) — CLOSED (2026-11-30, Workstream E):** verified
+  against the first credentialed granule (129_A, 2026-06-23). GCOV is
+  natively 10 m in the site UTM zone; its centre grid is offset
+  (0.0, −10.0) m from the 50 m analysis grid, so step 04 now
+  average-resamples HH/HV onto the exact analysis grid and asserts
+  alignment (`assert_grid_aligned`, unit-tested). Reprojected HH
+  median −8.61 dB reproduces v1's published value for that date.
+- **O-2:** Step 02 implements the ≥80%-of-dates common-mask rule
+  (done). S0's current mask is the interim Landsat one (24.5% of the
+  window — several partial-path dates); the Sentinel-2 full-season
+  backfill for S0 was restarted 2026-11-30 and steps 03/04/05 must be
+  re-run on the S2 mask when it lands. Step 03 still selects the
+  first S1 item per date — one primary S1 geometry per site remains
+  to be frozen (audit C10).
 - **O-3:** Confounder ingestion (design §4.5) slots in as step 02b
   before step 05's adjusted models; step 05 currently fits the
   unadjusted mixed model. **Part 1 done (2026-11-30):** crop-composition
@@ -101,7 +110,40 @@ part of the analysis design, waits on anything else.
   token — see `data/raw/wapor/README.md` for the exact routes tried and
   what Mohamed must do. S0∩Sidi Ghazi overlap therefore remains
   unverified; `build_wapor_shares()` will compute it first once a
-  raster is supplied. **Still open:** SMAP/ERA5 site-date covariates
-  and the WorldCover static mask (step 02b part 2).
+  raster is supplied. **Part 2 done (2026-11-30):** climate/land-cover
+  arm coded in `src/02b_confounders.py` with the same loader contract
+  (`load_smap` / `load_era5` / `load_era5_intervals` /
+  `load_worldcover_shares`). SMAP SPL3SMP v009 AM soil moisture
+  (earthaccess, netrc — the second credentialed step; downloaded whole
+  via requests because fsspec streaming bypasses the sandbox egress
+  proxy, granules deleted after subsetting) as a site-date median of
+  the 9 km pixels inside each window -> `confounders_smap.csv` (153
+  days x 5 sites, NaN rows explicit). ERA5 daily precipitation + 2 m
+  temperature -> `confounders_era5.csv`, via the Open-Meteo Archive
+  API (CDS-free ERA5 route; MPC era5-pds was checked first and has no
+  2026 items — monthly NetCDF only — and CHIRPS is not on MPC; the
+  route used is recorded in the CSV header). ESA WorldCover 2021 v200
+  per-block class shares -> `worldcover_shares.csv` (static mask per
+  §4.5.3, not a crop map). O-3 is therefore closed except for the
+  WaPOR item above, which remains blocked on FAO access.
 - **O-4:** `results/` figures are not yet generated; step 05 tables are
   the only outputs.
+- **O-5 (Workstream E, 2026-11-30): S0 NISAR processing + audit panel.**
+  Track 129_A (primary, 10/10 dates) is fully processed for S0;
+  tracks 028_A (7 dates) and 007_D (9 dates) are running as geometry
+  sensitivity. `src/05b_panel_audit.py` implements the reviewer-audit
+  requirements on top of step 05: primary-track-only confirmatory
+  panel, eligible crop panel with logged analysis-set flow (S0:
+  1,600 gross → 1,468 cropland ≥50% → 269 primary blocks on the
+  interim Landsat mask), double-anomaly E1, E3 by stage, adjusted
+  mixed model with SMAP/ERA5 confounders, D1–D6 with the §5.5
+  decision table, per-date HH/HV dB table
+  (`results/tables/regional_db_S0_129_A.csv`), and a paired
+  NISAR–Sentinel-1 benchmark on identical block-dates (pending the
+  full-season step-03 S0 run, in progress). S0 headline (crop panel,
+  10 dates): E1 median ρ_b HV 0.55, HH 0.79, RVI −0.80; double-anomaly
+  E1 HV 0.50, HH 0.74, RVI −0.58; NDVI lag-1 autocorr 0.66 → T_eff
+  ≈ 2.1/block. Pooled cross-site inference awaits NISAR panels for
+  S1–S4. Design-doc erratum (audit C4): the window holds 1,600 blocks
+  at 500 m, not 400 — `SITES_AND_DESIGN.md` §§3.1/4.x denominators
+  still need correcting by its owner.

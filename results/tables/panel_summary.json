@@ -4,37 +4,124 @@
  "results": [
   {
    "site": "S0",
-   "sensor": "sentinel1",
-   "n_block_dates": 4800,
+   "sensor": "nisar",
+   "n_block_dates": 16000,
    "n_blocks": 1600,
-   "n_dates": 3,
+   "n_dates": 10,
+   "variables": {
+    "hv_db": {
+     "E1_per_block": {
+      "median_rho_b": 0.4666666666666666,
+      "fisher_z_mean_rho": 0.4438581680746552,
+      "fisher_z_se": 0.014368122359036672,
+      "superblock_bootstrap_95ci_median": [
+       0.4285714285714286,
+       0.5000000000000001
+      ],
+      "n_blocks_with_rho": 1184
+     },
+     "E2_regional_spearman": 0.7212121212121211,
+     "E4_first_difference_spearman": 0.43025044506295435
+    },
+    "hh_db": {
+     "E1_per_block": {
+      "median_rho_b": 0.6833333333333333,
+      "fisher_z_mean_rho": 0.6416756935294765,
+      "fisher_z_se": 0.018231206772002802,
+      "superblock_bootstrap_95ci_median": [
+       0.6333333333333333,
+       0.7166666666666667
+      ],
+      "n_blocks_with_rho": 1184
+     },
+     "E2_regional_spearman": 0.8787878787878788,
+     "E4_first_difference_spearman": 0.5674424005992504
+    }
+   },
+   "E1_primary": {
+    "variable": "hv_db",
+    "median_rho_b": 0.4666666666666666,
+    "fisher_z_mean_rho": 0.4438581680746552,
+    "fisher_z_se": 0.014368122359036672,
+    "superblock_bootstrap_95ci_median": [
+     0.4285714285714286,
+     0.5000000000000001
+    ],
+    "n_blocks_with_rho": 1184
+   },
    "E2_regional": {
-    "spearman_primary": 1.0,
-    "n_dates": 3
+    "spearman_primary": 0.7212121212121211,
+    "n_dates": 10
    },
    "E4_first_difference": {
-    "spearman_primary": 0.7686464649508216
+    "spearman_primary": 0.43025044506295435
+   },
+   "RVI": {
+    "regional_spearman_rvi_ndvi": -0.9515151515151514,
+    "regional_spearman_hh_minus_hv_ndvi": 0.9515151515151514,
+    "rvi_pixel_median": {
+     "E1_per_block": {
+      "median_rho_b": -0.5159090909090909,
+      "fisher_z_mean_rho": -0.5282418525214896,
+      "fisher_z_se": 0.027751273152623736,
+      "superblock_bootstrap_95ci_median": [
+       -0.6428571428571429,
+       -0.39999999999999997
+      ],
+      "n_blocks_with_rho": 1184
+     },
+     "E2_regional_spearman": -0.9515151515151514,
+     "E4_first_difference_spearman": -0.31835811803436337
+    },
+    "rvi_from_medians": {
+     "E1_per_block": {
+      "median_rho_b": -0.48333333333333334,
+      "fisher_z_mean_rho": -0.4979265684214051,
+      "fisher_z_se": 0.025966915477328906,
+      "superblock_bootstrap_95ci_median": [
+       -0.6,
+       -0.3666666666666667
+      ],
+      "n_blocks_with_rho": 1184
+     },
+     "E2_regional_spearman": -0.9515151515151514,
+     "E4_first_difference_spearman": -0.2916276584612522
+    },
+    "hh_minus_hv_db": {
+     "E1_per_block": {
+      "median_rho_b": 0.48333333333333334,
+      "fisher_z_mean_rho": 0.4979265684214051,
+      "fisher_z_se": 0.025966915477328906,
+      "superblock_bootstrap_95ci_median": [
+       0.3666666666666667,
+       0.6
+      ],
+      "n_blocks_with_rho": 1184
+     },
+     "E2_regional_spearman": 0.9515151515151514,
+     "E4_first_difference_spearman": 0.3073826981081978
+    }
    },
    "ESS": {
-    "mean_lag1_autocorr": null,
-    "mean_T_eff_per_block": null,
-    "n_blocks_used": 0
+    "mean_lag1_autocorr": 0.5653105483806287,
+    "mean_T_eff_per_block": 3.0278161611440666,
+    "n_blocks_used": 1189
    },
    "mixed_effects": {
     "status": "ok",
-    "formula": "ndvi ~ vh_db + vv_db",
-    "n": 4704,
+    "formula": "ndvi ~ hv_db + hh_db",
+    "n": 10444,
     "params": {
-     "Intercept": 1.130861567104573,
-     "vh_db": 0.10052306448880302,
-     "vv_db": -0.08606191344527488,
-     "Group Var": 0.6777130851708804
+     "Intercept": 0.5230219894137351,
+     "hv_db": -0.015994907297903985,
+     "hh_db": 0.058823412643808394,
+     "Group Var": 6.213077818709035
     },
     "pvalues": {
-     "Intercept": 0.0,
-     "vh_db": 0.0,
-     "vv_db": 0.0,
-     "Group Var": 3.170478077150016e-45
+     "Intercept": 7.023142869709414e-199,
+     "hv_db": 1.2465437573749293e-43,
+     "hh_db": 0.0,
+     "Group Var": 1.478929043482443e-102
     }
    }
   }
