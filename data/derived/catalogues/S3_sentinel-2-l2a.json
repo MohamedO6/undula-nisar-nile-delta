@@ -1,0 +1,423 @@
+{
+ "catalogue_version": "v2-2026-11-30",
+ "site": "S3",
+ "source": "sentinel-2-l2a",
+ "season": [
+  "2026-06-01",
+  "2026-10-31"
+ ],
+ "bbox": [
+  30.315,
+  30.8599,
+  30.525,
+  31.0401
+ ],
+ "count": 45,
+ "records": [
+  {
+   "id": "S2A_MSIL2A_20261029T084021_R064_T36RTV_20261029T135906",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-10-29",
+   "datetime": "2026-10-29T08:40:21.024000Z",
+   "cloud_cover": 6.556422,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20261027T084041_R064_T36RTV_20261027T135650",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-10-27",
+   "datetime": "2026-10-27T08:40:41.025000Z",
+   "cloud_cover": 0.01643,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20261022T084009_R064_T36RTV_20261022T125523",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-10-22",
+   "datetime": "2026-10-22T08:40:09.024000Z",
+   "cloud_cover": 38.686433,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20261019T084451_R064_T36RTV_20261019T132600",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-10-19",
+   "datetime": "2026-10-19T08:44:51.024000Z",
+   "cloud_cover": 40.836287,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20261017T083941_R064_T36RTV_20261017T115203",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-10-17",
+   "datetime": "2026-10-17T08:39:41.025000Z",
+   "cloud_cover": 7.554494,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20261012T083909_R064_T36RTV_20261012T125503",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-10-12",
+   "datetime": "2026-10-12T08:39:09.024000Z",
+   "cloud_cover": 2.231496,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20261009T083801_R064_T36RTV_20261009T140005",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-10-09",
+   "datetime": "2026-10-09T08:38:01.024000Z",
+   "cloud_cover": 31.081507,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20261007T083831_R064_T36RTV_20261007T135501",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-10-07",
+   "datetime": "2026-10-07T08:38:31.025000Z",
+   "cloud_cover": 19.152096,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20261002T083759_R064_T36RTV_20261002T125444",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-10-02",
+   "datetime": "2026-10-02T08:37:59.024000Z",
+   "cloud_cover": 22.178563,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260929T084451_R064_T36RTV_20260929T132903",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-09-29",
+   "datetime": "2026-09-29T08:44:51.024000Z",
+   "cloud_cover": 30.665302,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260927T083721_R064_T36RTV_20260927T140121",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-09-27",
+   "datetime": "2026-09-27T08:37:21.025000Z",
+   "cloud_cover": 1.725658,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260922T083559_R064_T36RTV_20260922T125356",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-09-22",
+   "datetime": "2026-09-22T08:35:59.024000Z",
+   "cloud_cover": 35.826108,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260919T083741_R064_T36RTV_20260919T135909",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-09-19",
+   "datetime": "2026-09-19T08:37:41.024000Z",
+   "cloud_cover": 33.633879,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260917T083611_R064_T36RTV_20260917T140117",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-09-17",
+   "datetime": "2026-09-17T08:36:11.024000Z",
+   "cloud_cover": 0.197222,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260909T084501_R064_T36RTV_20260909T134008",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-09-09",
+   "datetime": "2026-09-09T08:45:01.024000Z",
+   "cloud_cover": 4.467454,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260907T083601_R064_T36RTV_20260907T135615",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-09-07",
+   "datetime": "2026-09-07T08:36:01.025000Z",
+   "cloud_cover": 0.01568,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260902T083559_R064_T36RTV_20260902T125349",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-09-02",
+   "datetime": "2026-09-02T08:35:59.024000Z",
+   "cloud_cover": 0.477729,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260830T083741_R064_T36RTV_20260830T153115",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-08-30",
+   "datetime": "2026-08-30T08:37:41.024000Z",
+   "cloud_cover": 5.15141,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260828T083601_R064_T36RTV_20260828T140219",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-08-28",
+   "datetime": "2026-08-28T08:36:01.024000Z",
+   "cloud_cover": 3.285105,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260823T083559_R064_T36RTV_20260823T123515",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-08-23",
+   "datetime": "2026-08-23T08:35:59.024000Z",
+   "cloud_cover": 0.01204,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260820T084501_R064_T36RTV_20260820T151208",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-08-20",
+   "datetime": "2026-08-20T08:45:01.024000Z",
+   "cloud_cover": 1.74082,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260818T083601_R064_T36RTV_20260818T135915",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-08-18",
+   "datetime": "2026-08-18T08:36:01.025000Z",
+   "cloud_cover": 23.470274,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260813T083559_R064_T36RTV_20260813T123628",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-08-13",
+   "datetime": "2026-08-13T08:35:59.024000Z",
+   "cloud_cover": 6.467599,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260810T083741_R064_T36RTV_20260810T135811",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-08-10",
+   "datetime": "2026-08-10T08:37:41.024000Z",
+   "cloud_cover": 0.044489,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260808T083601_R064_T36RTV_20260808T140216",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-08-08",
+   "datetime": "2026-08-08T08:36:01.025000Z",
+   "cloud_cover": 3.338522,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260803T083559_R064_T36RTV_20260803T123557",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-08-03",
+   "datetime": "2026-08-03T08:35:59.024000Z",
+   "cloud_cover": 1.835568,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260731T084501_R064_T36RTV_20260731T151218",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-07-31",
+   "datetime": "2026-07-31T08:45:01.024000Z",
+   "cloud_cover": 1.201565,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260729T083601_R064_T36RTV_20260729T135511",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-07-29",
+   "datetime": "2026-07-29T08:36:01.025000Z",
+   "cloud_cover": 0.979519,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260724T083559_R064_T36RTV_20260724T123743",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-07-24",
+   "datetime": "2026-07-24T08:35:59.024000Z",
+   "cloud_cover": 0.492852,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260721T083741_R064_T36RTV_20260721T135509",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-07-21",
+   "datetime": "2026-07-21T08:37:41.024000Z",
+   "cloud_cover": 0.984874,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260719T083601_R064_T36RTV_20260719T135608",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-07-19",
+   "datetime": "2026-07-19T08:36:01.025000Z",
+   "cloud_cover": 1.322351,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260714T083559_R064_T36RTV_20260714T124050",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-07-14",
+   "datetime": "2026-07-14T08:35:59.024000Z",
+   "cloud_cover": 3.243427,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260711T083741_R064_T36RTV_20260711T135716",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-07-11",
+   "datetime": "2026-07-11T08:37:41.024000Z",
+   "cloud_cover": 1.642523,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260709T083601_R064_T36RTV_20260709T140015",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-07-09",
+   "datetime": "2026-07-09T08:36:01.024000Z",
+   "cloud_cover": 4.80076,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260704T083559_R064_T36RTV_20260704T123721",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-07-04",
+   "datetime": "2026-07-04T08:35:59.024000Z",
+   "cloud_cover": 1.691451,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260701T084501_R064_T36RTV_20260701T134111",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-07-01",
+   "datetime": "2026-07-01T08:45:01.024000Z",
+   "cloud_cover": 1.931689,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260629T083601_R064_T36RTV_20260629T135713",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-06-29",
+   "datetime": "2026-06-29T08:36:01.025000Z",
+   "cloud_cover": 3.236087,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260624T083559_R064_T36RTV_20260624T123843",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-06-24",
+   "datetime": "2026-06-24T08:35:59.024000Z",
+   "cloud_cover": 1.990096,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260621T083741_R064_T36RTV_20260621T135611",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-06-21",
+   "datetime": "2026-06-21T08:37:41.024000Z",
+   "cloud_cover": 26.66409,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260619T083601_R064_T36RTV_20260619T140305",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-06-19",
+   "datetime": "2026-06-19T08:36:01.025000Z",
+   "cloud_cover": 21.307899,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260614T083559_R064_T36RTV_20260614T123752",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-06-14",
+   "datetime": "2026-06-14T08:35:59.024000Z",
+   "cloud_cover": 20.856461,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260611T084501_R064_T36RTV_20260611T134710",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-06-11",
+   "datetime": "2026-06-11T08:45:01.024000Z",
+   "cloud_cover": 10.055013,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  },
+  {
+   "id": "S2C_MSIL2A_20260609T083601_R064_T36RTV_20260609T140015",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-06-09",
+   "datetime": "2026-06-09T08:36:01.025000Z",
+   "cloud_cover": 4.441551,
+   "platform": "Sentinel-2C",
+   "orbit": 64
+  },
+  {
+   "id": "S2B_MSIL2A_20260604T083559_R064_T36RTV_20260604T123758",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-06-04",
+   "datetime": "2026-06-04T08:35:59.024000Z",
+   "cloud_cover": 1.679397,
+   "platform": "Sentinel-2B",
+   "orbit": 64
+  },
+  {
+   "id": "S2A_MSIL2A_20260601T083741_R064_T36RTV_20260601T134705",
+   "collection": "sentinel-2-l2a",
+   "date": "2026-06-01",
+   "datetime": "2026-06-01T08:37:41.024000Z",
+   "cloud_cover": 46.758154,
+   "platform": "Sentinel-2A",
+   "orbit": 64
+  }
+ ]
+}

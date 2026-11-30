@@ -1,0 +1,42 @@
+{
+ "seed": 20261130,
+ "bootstrap_replicates": 2000,
+ "results": [
+  {
+   "site": "S0",
+   "sensor": "sentinel1",
+   "n_block_dates": 4800,
+   "n_blocks": 1600,
+   "n_dates": 3,
+   "E2_regional": {
+    "spearman_primary": 1.0,
+    "n_dates": 3
+   },
+   "E4_first_difference": {
+    "spearman_primary": 0.7686464649508216
+   },
+   "ESS": {
+    "mean_lag1_autocorr": null,
+    "mean_T_eff_per_block": null,
+    "n_blocks_used": 0
+   },
+   "mixed_effects": {
+    "status": "ok",
+    "formula": "ndvi ~ vh_db + vv_db",
+    "n": 4704,
+    "params": {
+     "Intercept": 1.130861567104573,
+     "vh_db": 0.10052306448880302,
+     "vv_db": -0.08606191344527488,
+     "Group Var": 0.6777130851708804
+    },
+    "pvalues": {
+     "Intercept": 0.0,
+     "vh_db": 0.0,
+     "vv_db": 0.0,
+     "Group Var": 3.170478077150016e-45
+    }
+   }
+  }
+ ]
+}

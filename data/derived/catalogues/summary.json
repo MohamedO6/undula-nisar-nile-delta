@@ -1,0 +1,220 @@
+{
+ "catalogue_version": "v2-2026-11-30",
+ "generated_at": "2026-11-30T17:00:19.093625+00:00",
+ "season": [
+  "2026-06-01",
+  "2026-10-31"
+ ],
+ "gcov_short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+ "sites": {
+  "S0": {
+   "bbox": [
+    30.8448,
+    31.0099,
+    31.0552,
+    31.1901
+   ],
+   "sources": {
+    "nisar_gcov_provisional": {
+     "count": 26,
+     "distinct_dates": 26,
+     "first_date": "2026-06-23",
+     "last_date": "2026-10-21",
+     "tracks": [
+      "007D",
+      "028A",
+      "129A"
+     ]
+    },
+    "sentinel-1-rtc": {
+     "count": 60,
+     "distinct_dates": 51,
+     "first_date": "2026-06-02",
+     "last_date": "2026-10-31",
+     "tracks": null
+    },
+    "sentinel-2-l2a": {
+     "count": 181,
+     "distinct_dates": 76,
+     "first_date": "2026-06-01",
+     "last_date": "2026-10-29",
+     "tracks": null
+    },
+    "landsat-c2-l2": {
+     "count": 35,
+     "distinct_dates": 18,
+     "first_date": "2026-06-03",
+     "last_date": "2026-10-25",
+     "tracks": null
+    }
+   }
+  },
+  "S1": {
+   "bbox": [
+    31.3148,
+    30.9899,
+    31.5252,
+    31.1701
+   ],
+   "sources": {
+    "nisar_gcov_provisional": {
+     "count": 26,
+     "distinct_dates": 26,
+     "first_date": "2026-06-23",
+     "last_date": "2026-10-21",
+     "tracks": [
+      "007D",
+      "028A",
+      "129A"
+     ]
+    },
+    "sentinel-1-rtc": {
+     "count": 34,
+     "distinct_dates": 29,
+     "first_date": "2026-06-02",
+     "last_date": "2026-10-31",
+     "tracks": null
+    },
+    "sentinel-2-l2a": {
+     "count": 90,
+     "distinct_dates": 74,
+     "first_date": "2026-06-01",
+     "last_date": "2026-10-29",
+     "tracks": null
+    },
+    "landsat-c2-l2": {
+     "count": 71,
+     "distinct_dates": 36,
+     "first_date": "2026-06-03",
+     "last_date": "2026-10-26",
+     "tracks": null
+    }
+   }
+  },
+  "S2": {
+   "bbox": [
+    31.5946,
+    31.1899,
+    31.8054,
+    31.3701
+   ],
+   "sources": {
+    "nisar_gcov_provisional": {
+     "count": 26,
+     "distinct_dates": 26,
+     "first_date": "2026-06-19",
+     "last_date": "2026-10-17",
+     "tracks": [
+      "007D",
+      "028A",
+      "079D"
+     ]
+    },
+    "sentinel-1-rtc": {
+     "count": 31,
+     "distinct_dates": 29,
+     "first_date": "2026-06-02",
+     "last_date": "2026-10-31",
+     "tracks": null
+    },
+    "sentinel-2-l2a": {
+     "count": 46,
+     "distinct_dates": 46,
+     "first_date": "2026-06-01",
+     "last_date": "2026-10-29",
+     "tracks": null
+    },
+    "landsat-c2-l2": {
+     "count": 54,
+     "distinct_dates": 36,
+     "first_date": "2026-06-03",
+     "last_date": "2026-10-26",
+     "tracks": null
+    }
+   }
+  },
+  "S3": {
+   "bbox": [
+    30.315,
+    30.8599,
+    30.525,
+    31.0401
+   ],
+   "sources": {
+    "nisar_gcov_provisional": {
+     "count": 19,
+     "distinct_dates": 19,
+     "first_date": "2026-06-23",
+     "last_date": "2026-10-21",
+     "tracks": [
+      "007D",
+      "129A"
+     ]
+    },
+    "sentinel-1-rtc": {
+     "count": 85,
+     "distinct_dates": 77,
+     "first_date": "2026-06-01",
+     "last_date": "2026-10-31",
+     "tracks": null
+    },
+    "sentinel-2-l2a": {
+     "count": 45,
+     "distinct_dates": 45,
+     "first_date": "2026-06-01",
+     "last_date": "2026-10-29",
+     "tracks": null
+    },
+    "landsat-c2-l2": {
+     "count": 35,
+     "distinct_dates": 18,
+     "first_date": "2026-06-03",
+     "last_date": "2026-10-25",
+     "tracks": null
+    }
+   }
+  },
+  "S4": {
+   "bbox": [
+    30.8453,
+    30.5299,
+    31.0547,
+    30.7101
+   ],
+   "sources": {
+    "nisar_gcov_provisional": {
+     "count": 26,
+     "distinct_dates": 26,
+     "first_date": "2026-06-23",
+     "last_date": "2026-10-21",
+     "tracks": [
+      "007D",
+      "028A",
+      "129A"
+     ]
+    },
+    "sentinel-1-rtc": {
+     "count": 77,
+     "distinct_dates": 51,
+     "first_date": "2026-06-02",
+     "last_date": "2026-10-31",
+     "tracks": null
+    },
+    "sentinel-2-l2a": {
+     "count": 362,
+     "distinct_dates": 76,
+     "first_date": "2026-06-01",
+     "last_date": "2026-10-29",
+     "tracks": null
+    },
+    "landsat-c2-l2": {
+     "count": 35,
+     "distinct_dates": 35,
+     "first_date": "2026-06-03",
+     "last_date": "2026-10-26",
+     "tracks": null
+    }
+   }
+  }
+ }
+}

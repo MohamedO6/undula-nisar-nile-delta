@@ -1,0 +1,18 @@
+# Python / venv / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Regenerable raster intermediates (rebuilt by steps 02/03)
+data/derived/common_mask_*.npz
+
+# Raw satellite products — large, re-downloadable, never committed
+data/raw/
+*.h5
+*.nc
+
+# Local credentials — never committed
+.netrc
+.env
+*earthdata*
