@@ -244,7 +244,7 @@ masking (target ≥ 50% cropland blocks, Section 3.1); a site failing (1) or
 ### 3.1 Spatial unit: 500 m blocks (primary), fields where available
 
 - **Primary unit: a fixed 500 × 500 m block** on the site UTM grid
-  (400 blocks per 20 × 20 km window gross). Rationale:
+  (1,600 blocks per 20 × 20 km window gross). Rationale:
   - Delta fields are small and fragmented (commonly around or below a
     feddan, 0.42 ha), so individual-field analysis from 50 m GCOV pixels
     would be dominated by mixed pixels and boundary error; a 500 m block
