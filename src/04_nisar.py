@@ -116,8 +116,12 @@ class RangeReader:
     does not). Fetches fixed-size blocks on demand with a small cache.
     """
 
-    BLOCK = 4 * 1024 * 1024
-    CACHE_BLOCKS = 16
+    # 16 MiB blocks: GCOV datasets are row-chunked, so a window slice
+    # touches long contiguous file spans; larger blocks cut the number
+    # of proxied GETs ~4x vs 4 MiB (measured: ~7-12 min/granule at
+    # 4 MiB under load, dominated by per-GET latency).
+    BLOCK = 16 * 1024 * 1024
+    CACHE_BLOCKS = 24
 
     def __init__(self, session, url: str):
         self._s = session
