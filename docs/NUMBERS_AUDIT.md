@@ -447,3 +447,27 @@ supersedes revision-audit row 14 ("Ladder bootstrap reps 24–202")
 for §4.4 and Table S26; the frozen D2 bootstrap counts in §3.3 and
 Table S8 (60 per site, 24 pooled) are a different, frozen quantity
 and are unchanged.
+
+# Addendum — ESIN Version (2026-12-01)
+
+Spot audit of the Earth Science Informatics build
+(`manuscript-esin/`). The ESIN version reframes and reformats only:
+every section after the Introduction is byte-identical in content to
+the audited master (modulo author–date citation rendering), so the
+audit covers (a) the new ESIN abstract, (b) the new Introduction
+paragraphs and contributions list, (c) the framework paragraphs added
+at the head of §3.1, and (d) the declarations.
+
+| # | Claim (ESIN-only text) | Source | Result |
+|---|---|---|---|
+| 1 | 5,748 blocks of 500 m; five sites (§Abstract) | Table 1 / frozen panel counts (1,468+318+1,188+1,488+1,286) | PASS |
+| 2 | Pooled ρ = 0.71 (HH), 0.63 (HV) (Abstract) | pooled_panel.json; master Table 2 (0.713/0.631) | PASS |
+| 3 | RVI gradient −0.13 low-rice, −0.66 rice-dominant (Abstract) | d_tests_pooled (D1 strata −0.133/−0.658) | PASS |
+| 4 | +0.68 at the low-rice Menoufia site (Abstract) | S4 E1 RVI RE estimate 0.677 | PASS |
+| 5 | First full summer season June–October 2026; historical (2023) rice-share gradient (Abstract) | frozen plan v2.0; Africa Rice Map 2023 | PASS |
+| 6 | Carried-over Introduction numbers (launch 30 July 2025; 24 cm; 12-day repeat; pilot ρ 0.667/0.762/−0.976; +4.2/+3.0 dB) | master Introduction, audited Rounds 1–2 | unchanged, PASS |
+| 7 | New framing prose (Intro ¶1, contributions list, §3.1 framework paragraphs, sensor-agnostic scope sentence) introduces no new quantitative claims beyond design labels (five components, tests D1–D6, plan v2.0) | numeral extraction over the new strings, 2026-12-01 | PASS |
+| 8 | Declarations contain no quantitative claims; contributions statement role tally is 9 credits per author (7 shared + 2 each) | build script CONTRIBUTIONS, counted | PASS |
+
+**ESIN pass rate: 8/8 checks PASS.** No results file was created,
+modified or deleted by the ESIN build (verified by git status).

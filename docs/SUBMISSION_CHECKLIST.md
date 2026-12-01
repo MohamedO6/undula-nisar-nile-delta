@@ -1,11 +1,13 @@
 # Submission-Readiness Checklist — Undula NISAR Paper
 
-*Workstream H4, 2026-12-01. Status of the manuscript package for "Seasonal
-Agreement Between NISAR L-Band Backscatter and Optical Greenness in the Nile
-Delta: A Five-Site Panel Study". **Nothing has been submitted anywhere.**
-The plan's primary target is the International Journal of Applied Earth
-Observation and Geoinformation (JAG); the final venue is Mohamed/the team's
-decision (see §B3).*
+*Workstream H4, 2026-12-01; updated 2026-12-01 (ESIN version). Status of
+the manuscript package for "When Radar Greenness Diverges from Optical
+Greenness: Early NISAR L-Band Observations over Irrigated Croplands in
+the Nile Delta". **Nothing has been submitted anywhere.** Mohamed has
+chosen the venue: **Earth Science Informatics** (Springer; §B3), and an
+ESIN-formatted, methodology-reframed version is prepared in
+`manuscript-esin/` (§A). The Elsevier-style master in `manuscript/`
+remains intact as the alternate-format version.*
 
 ## A. Done
 
@@ -42,67 +44,103 @@ decision (see §B3).*
 - [x] **Public repository** — code, frozen plan, derived tables, results and
   generation scripts at https://github.com/MohamedO6/undula-nisar-nile-delta,
   cited in the Data Availability statement.
+- [x] **ESIN submission version** — `manuscript-esin/manuscript_esin.docx`
+  (+ Markdown mirror + reading PDF), built by
+  `manuscript-esin/build_manuscript_esin.py` without touching the
+  Elsevier master: framework-led abstract (247 words) and introduction,
+  framework description at the head of §3.1, author–date citations and
+  an alphabetised Springer-style reference list (30 references), full
+  three-author block, and Springer declarations (Funding, Competing
+  interests, Author contributions, Data availability, Code
+  availability). Guideline basis: `docs/ESIN_FORMAT_NOTES.md` (verified
+  live 2026-12-01). Article type chosen: **methodology article**.
+  Verified at build: 28 OMML equations (11 display), 6 figures,
+  5 tables, no placeholders. Numbers spot-audit for the reframed text:
+  `docs/NUMBERS_AUDIT.md` ESIN addendum, 8/8 PASS.
+- [x] **ESIN cover letter draft** — `manuscript-esin/cover_letter_esin.md`,
+  addressed to the ESIN Editor-in-Chief (Prof. Hassan A. Babaie),
+  marked "DRAFT — not sent", with bracketed team confirmations.
 
 ## B. Only Mohamed / the team can decide or supply
 
-- [ ] **B1. Co-author list, order and affiliations.** The manuscript carries
-  first author Mohamed Tamer Mohamed and the placeholder
-  "[Co-authors to be added]". Names, order and each author's affiliation must
-  be supplied by the team.
-- [ ] **B2. CRediT author contributions.** Explicitly deferred by Mohamed to
-  a joint session; no contributions section exists yet. Elsevier requires one
-  at submission.
-- [ ] **B3. Final journal choice.** Plan's primary target: **JAG** (Elsevier,
-  Q1, IF 8.2). Alternatives documented in `docs/LITERATURE.md` §6 and
-  `docs/PUBLICATION_ROUTES.md`. This choice interacts with B4 and must be
-  made before §C formatting is applied.
-- [ ] **B4. Publication-fee route.** Mohamed's constraint: publish for free
-  if possible, without reshaping the paper. Facts from
-  `docs/PUBLICATION_ROUTES.md` (verified 2026-11-30, re-verify at
-  submission): JAG is gold OA, APC USD 3,670 — Egypt (Research4Life Group B)
-  qualifies for at most a 50% Elsevier discount, and **no** EKB–Elsevier
-  publishing agreement exists, so JAG cannot be made free. Genuine zero-cost
-  routes: Earth Science Informatics (Springer hybrid, subscription route
-  free; possibly free OA under the STDF/EKB deal if the team's Egyptian
-  affiliations qualify — Q1-funding condition to confirm with STDF),
-  IEEE TGRS (free only via traditional submission at ≤ 10 printed pages),
-  Advances in Space Research and Int. J. of Remote Sensing (fully free
-  subscription routes). The team must pick the venue/route knowing this
-  trade-off.
+- [x] **B1. Co-author list, order and affiliations — DONE (2026-12-01).**
+  Mohamed supplied the full author block: (1) Mohamed Tamer Mohamed
+  (first + corresponding; Communications and Information Engineering
+  Program, Zewail City of Science and Technology;
+  s-mohamed.tamer@zewailcity.edu.eg); (2) Omar Mohamed Aloush (School of
+  Computational Sciences & Artificial Intelligence, Zewail City of
+  Science and Technology; s-omar.aloush@zewailcity.edu.eg);
+  (3) Eslam Mohamed Farahat (Communications and Information Engineering
+  Program, Zewail City of Science and Technology;
+  s-eslam.farahat@zewailcity.edu.eg). The ESIN version carries the full
+  block with no placeholders; the Elsevier master still carries the
+  "[Co-authors to be added]" placeholder (only the ESIN build was
+  authorised to replace it).
+- [x] **B2. CRediT author contributions — DRAFTED (2026-12-01).**
+  Mohamed instructed an equal division among the three authors with his
+  first authorship as the distinction (superseding the earlier
+  deferral). The ESIN version's Author contributions statement (Springer
+  CRediT listing format) gives each author nine role credits: seven
+  roles shared identically (Conceptualization, Methodology,
+  Investigation, Validation, Formal analysis, Resources, Writing –
+  review and editing), with Mohamed Tamer Mohamed additionally carrying
+  Writing – original draft and Project administration, Omar Mohamed
+  Aloush additionally Data curation and Software, and Eslam Mohamed
+  Farahat additionally Data curation and Visualization. No Funding
+  acquisition (no funding) and no Supervision role. Note: Springer also
+  requires the contributions to be entered in the submission interface;
+  only the interface version is published.
+- [x] **B3. Final journal choice — DECIDED (2026-12-01).**
+  **Earth Science Informatics** (Springer, JCR Q1, IF 4.2), under
+  Mohamed's hard zero-cost criterion; ladder and verification in
+  `docs/JOURNAL_SHORTLIST_FREE.md` (fallbacks: Journal of Remote
+  Sensing (AAAS, diamond OA), then Advances in Space Research). JAG is
+  excluded under the criterion (gold OA, APC USD 3,670, no free route).
+- [x] **B4. Publication-fee route — SETTLED by B3.** ESIN's subscription
+  route carries no APC and no page charges (verified live 2026-12-01,
+  `docs/JOURNAL_SHORTLIST_FREE.md`). **Bonus decision at submission
+  (optional):** the STDF/EKB–Springer transformative agreement could
+  make the paper open access at no cost — Zewail City is on the
+  participating-institutions list and ESIN is JCR Q1 — but a reported
+  post-1-April-2026 Q1-only funding restriction is secondary-source
+  only and approval is post-acceptance; confirm with STDF
+  (OAsupport@stdf.eg) only if the team wants the OA upgrade. The free
+  subscription route does not depend on it.
 - [ ] **B5. Cover-letter confirmations.** The bracketed statements in
-  `manuscript/cover_letter.md` (all authors approved; no competing
-  interests) must be confirmed by the full author team; the letter's date
-  and signatory block completed.
-- [ ] **B6. Two verification items for the team.**
-  (i) Mohamed Tamer's affiliation is currently the Zewail City affiliation
-  from his GeoTokNet paper (Communications and Information Engineering
-  Program, Zewail City of Science and Technology; e-mail
-  s-mohamed.tamer@zewailcity.edu.eg) — confirm it is the affiliation to use
-  for this paper (it also matters for the STDF/EKB eligibility in B4).
-  (ii) Reference [10] (Ribbes & Le Toan 1999): Crossref/OpenAlex/Semantic
-  Scholar all list F. Ribbes as sole author while the manuscript follows the
-  field's usual "Ribbes & Le Toan" form — confirm against the publisher PDF
-  (see `docs/REFERENCE_SWEEP.md`).
-- [ ] **B7. Suggested reviewers / funding statement** — if the chosen
-  journal's portal requests suggested reviewers or a funding declaration,
-  these come from the team. (No funding is declared in the current draft.)
+  `manuscript-esin/cover_letter_esin.md` (all authors approved; no
+  competing interests / no funding) must be confirmed by the full
+  author team; the letter's date completed. (The same bracketed items
+  remain in the Elsevier master's `manuscript/cover_letter.md`.)
+- [ ] **B6. One remaining verification item for the team.**
+  Reference Ribbes & Le Toan 1999: Crossref/OpenAlex/Semantic Scholar
+  all list F. Ribbes as sole author while the manuscript follows the
+  field's usual "Ribbes & Le Toan" form — confirm against the publisher
+  PDF (see `docs/REFERENCE_SWEEP.md`). (Mohamed's Zewail City
+  affiliation, formerly item (i), is confirmed by his 2026-12-01
+  author-block instructions.)
+- [ ] **B7. Suggested reviewers / ORCID iDs** — if the ESIN portal
+  requests suggested reviewers, these come from the team; ORCID iDs
+  for all authors should be added at submission if available. (No
+  funding is declared.)
 
-## C. Journal-specific formatting — apply once the venue is chosen (§B3)
+## C. Journal-specific formatting — venue chosen (§B3): ESIN
 
-- [ ] Re-check the target journal's current Guide for Authors and apply its
-  specifics: reference-list details (author truncation threshold, DOI
-  format), figure file requirements (format/resolution at upload),
-  graphical abstract if required, Highlights upload (already drafted, §A).
-- [ ] If **JAG**: submit via Editorial Manager with the Elsevier article
-  template conventions already approximated by the current build; confirm
-  word/figure limits and the CRediT + declaration-of-interest forms.
-- [ ] If **IEEE TGRS**: reformat to IEEE two-column and compress to the
-  ≤ 10 printed-page budget (move extended tables to the supplement) to stay
-  on the free traditional route.
-- [ ] If **Int. J. of Remote Sensing**: confirm all figures survive
-  greyscale print (colour is online-only/free; print is B&W).
-- [ ] If **Earth Science Informatics**: consider the informatics/methods
-  framing variant of title/abstract noted in `docs/PUBLICATION_ROUTES.md`.
-- [ ] Final pre-submission pass: proof-read of the typeset-style draft,
-  ORCID iDs for all authors, and a last check that no placeholder text
-  ("[Co-authors to be added]", bracketed cover-letter items) remains.
+- [x] **Earth Science Informatics formatting — DONE (2026-12-01).**
+  The ESIN version in `manuscript-esin/` applies the journal's current
+  submission guidelines (verified live; `docs/ESIN_FORMAT_NOTES.md`):
+  methodology-article framing, 247-word unstructured abstract,
+  6 keywords, author–date citations, alphabetised Springer-style
+  references with full DOI links, declarations section, full author
+  block. At submission: upload `manuscript_esin.docx`, the
+  supplementary document as Online Resource (PDF), figure files as
+  supplied by the portal, and enter the Author contributions and
+  Competing interests in the submission interface as well.
+- [ ] Final pre-submission pass (at submission time, on Mohamed's
+  go-ahead): proof-read of the ESIN draft, ORCID iDs, completion of the
+  cover-letter date, removal of the cover letter's bracketed
+  confirmations once the team confirms them (§B5), and a last check
+  that no placeholder text remains in the submitted files.
+- *Superseded branches (kept for the record):* JAG / IEEE TGRS /
+  Int. J. of Remote Sensing formatting notes from the pre-decision
+  version of this checklist no longer apply; the Elsevier master in
+  `manuscript/` remains available should the team revisit the venue.
