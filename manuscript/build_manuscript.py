@@ -547,7 +547,8 @@ def add_table_from_csv(doc, csv_path, caption_text):
 REFERENCES = {
     "rosen2025": "P.A. Rosen, G.W. Bawden, P. Barela, et al., The NASA-ISRO SAR (NISAR) mission: a summary, IEEE Geosci. Remote Sens. Mag. (2025). https://doi.org/10.1109/MGRS.2025.3578258",
     "chapman2024": "B. Chapman, et al., The NASA-ISRO SAR (NISAR) mission — validation of science measurement requirements, in: Proc. IEEE Int. Geosci. Remote Sens. Symp. (IGARSS) 2024, pp. 6623–6627. https://doi.org/10.1109/IGARSS53475.2024.10640858",
-    "shi2026": "C. Shi, C. Zhou, Y. Yi, et al., Preliminary overpass level assessment of early NISAR 200 m L-band soil moisture: effects of quality control and sensor depth, Remote Sens. 18 (21) (2026) 3777. https://www.mdpi.com/2072-4292/18/21/3777",
+    "shi2026": "C. Shi, C. Zhou, Y. Yi, et al., Preliminary overpass level assessment of early NISAR 200 m L-band soil moisture: effects of quality control and sensor depth, Remote Sens. 18 (21) (2026) 3777. https://doi.org/10.3390/rs18213777",
+    "alkhawaga2025": "A. Alkhawaga, M. Mohamed, B. Zeidan, et al., Assessment of land use/land cover changes for Kafr El-Sheikh governorate, Egypt, utilizing remote sensing, Sci. Rep. 15 (2025) 12600. https://doi.org/10.1038/s41598-025-96601-7",
     "lal2025": "P. Lal, G. Singh, N.N. Das, R.B. Lohman, Validation of the NISAR multi-scale soil moisture retrieval algorithm across various spatial resolutions and landcovers using the ALOS-2 SAR data, J. Remote Sens. 5 (2025). https://doi.org/10.34133/remotesensing.0729",
     "letoan1997": "T. Le Toan, F. Ribbes, L.-F. Wang, N. Floury, K.-H. Ding, J.A. Kong, M. Fujita, T. Kurosu, Rice crop mapping and monitoring using ERS-1 data based on experiment and modeling results, IEEE Trans. Geosci. Remote Sens. 35 (1) (1997) 41–56. https://doi.org/10.1109/36.551933",
     "ribes1999": "F. Ribbes, T. Le Toan, Rice field mapping and monitoring with RADARSAT data, Int. J. Remote Sens. 20 (4) (1999) 745–765. https://doi.org/10.1080/014311699213172",
@@ -577,31 +578,33 @@ TITLE = ("Seasonal Agreement Between NISAR L-Band Backscatter and Optical "
 
 ABSTRACT = (
     "The NASA–ISRO Synthetic Aperture Radar (NISAR) mission began systematic "
-    "L-band land imaging in 2025, yet its agricultural information content is "
+    "L-band land imaging in 2025, yet its agricultural value is "
     "barely evaluated, and never in an arid, fully irrigated smallholder "
     "system. We evaluate agreement between NISAR L-band backscatter and "
-    "optical greenness at five 20 × 20 km sites in the Nile Delta, Egypt, "
-    "spanning a rice-share gradient (2023 site means 0.07–0.44). Using the "
-    "Provisional GCOV product for a single summer season (June–October 2026), "
+    "optical greenness at five 20 × 20 km sites in Egypt's Nile Delta, "
+    "spanning a rice-share gradient (2023 site means 0.07–0.44). Using "
+    "Provisional GCOV for a single summer season (June–October), "
     "we built 500 m block panels (5,748 eligible crop blocks; 9–10 "
     "acquisitions per site) and estimated within-block Spearman associations "
-    "with Sentinel-2 NDVI, with dependence-aware uncertainty. Co- and "
+    "with Sentinel-2 NDVI. Co- and "
     "cross-polarised backscatter tracked NDVI positively at every site (pooled "
-    "random-effects ρ = 0.71 for HH and 0.63 for HV), surviving removal of "
+    "random-effects ρ = 0.71 for HH, 0.63 for HV), surviving removal of "
     "block and site-date effects. The dual-pol radar vegetation index behaved "
-    "as a function of rice share, not greenness alone, strengthening "
-    "monotonically from −0.13 (low-rice blocks) to −0.66 (rice-dominant) and "
-    "reversing sign (+0.68) at low-rice Menoufia. SMAP soil moisture "
-    "attenuated the HH association by 54–67% at the two highest-rice sites "
-    "but only 3% pooled: a pre-specified decision table matched its "
-    "moisture-driven row at those sites but no row pooled, bounding the "
+    "as a function of rice share, not greenness alone: pooled across "
+    "block strata it strengthened from −0.13 (low-rice) to −0.66 "
+    "(rice-dominant), while at site level it reversed sign at low-rice "
+    "Menoufia (+0.68), where HV was the strongest channel. SMAP soil "
+    "moisture attenuated the HH coefficient by 54–67% at the two "
+    "highest-rice sites but only 3% pooled: a pre-specified decision "
+    "table matched its moisture-driven row at those sites, no row "
+    "pooled, bounding the "
     "mechanism claim to flooded-rice settings. On identical block-dates, "
-    "NISAR HV showed no consistent paired advantage over Sentinel-1 VH, and "
+    "NISAR HV showed no consistent advantage over Sentinel-1 VH, and "
     "in leave-one-site-out benchmarks NISAR features added no consistent "
     "predictive value beyond Sentinel-1; SMAP/ERA5 covariates added more "
-    "(ΔR² +0.15 to +0.17). NISAR L-band seasonality in this system is "
-    "therefore real but, in flooded rice, substantially water-related: ratio "
-    "indices transferred from other regimes should be applied with caution."
+    "(ΔR² +0.15 to +0.17). NISAR L-band seasonality here is "
+    "real but, in flooded rice, substantially water-related; ratio "
+    "indices from other regimes need caution."
 )
 
 KEYWORDS = ["NISAR", "L-band SAR", "Nile Delta", "NDVI", "Flooded rice",
@@ -623,7 +626,7 @@ BLOCKS = [
      "objectives, and its science requirements include a cropland-area "
      "measurement capability that pre-launch studies were designed to "
      "anticipate ⟦chapman2024⟧. The peer-reviewed record based on actual "
-     "NISAR data is nevertheless still thin: the flagship early-product "
+     "NISAR data is nevertheless still thin: the most prominent early-product "
      "evaluation available at the time of writing is a soil-moisture "
      "assessment over United States networks ⟦shi2026⟧, while agricultural "
      "preparation for the mission has rested on proxies — ALOS-2, UAVSAR and "
@@ -724,16 +727,18 @@ BLOCKS = [
      "The five study sites are 20 × 20 km windows in the Nile Delta "
      "(Fig. 1, Table 1). S0 Kafr El Sheikh (31.10°N, 30.95°E) is the pilot "
      "site: a rice-heavy old-clay plain in a governorate reported to "
-     "contribute about 30% of Egypt's rice production. S1 Mansoura–Belqas, "
+     "contribute about 30% of Egypt's rice production ⟦alkhawaga2025⟧. "
+     "S1 Mansoura–Belqas, "
      "Dakahlia (31.08°N, 31.42°E), is the deliberate replication pair to "
      "S0 — old lands, rice-dominant, on the Damietta branch. S2 Kafr "
      "Saad–Faraskur, Damietta (31.28°N, 31.70°E), is the water-and-salinity "
      "end-member, including the Lake Manzala shore, aquaculture ponds and "
      "coastal saline soils. S3 Damanhur–Nubaria fringe, Beheira (30.95°N, "
      "30.42°E), crosses from old alluvial clay to reclaimed sandy soils "
-     "within one window, at an intermediate rice share. S4 Shibin El "
+     "within one window, at the lowest window rice share of the five "
+     "sites (0.068). S4 Shibin El "
      "Kom–Quesna, Menoufia (30.62°N, 30.95°E), at the Delta apex, is the "
-     "low-rice contrast: maize- and cotton-dominated, with no paddy "
+     "low-rice contrast: dominated by non-rice summer crops, with no paddy "
      "flooding stage; its window-mean 2023 rice share is 0.089, so we "
      "describe it throughout as low-rice, not rice-free, and analyse the "
      "contrast as a gradient. Window-mean rice shares (2023 map, fraction "
@@ -764,7 +769,9 @@ BLOCKS = [
      "2026. One primary track per site — selected by coverage only (most "
      "processed dates; ties toward ascending) — carries all confirmatory "
      "estimands: 129_A (10 dates) at S0, S1, S3 and S4, and 007_D (9 dates) "
-     "at S2; the remaining tracks (028_A, 007_D) are retained for "
+     "at S2; the remaining processed tracks (028_A at all five sites; "
+     "007_D at the four sites where it is not the primary track) are "
+     "retained for "
      "sensitivity analyses only and are never pooled into headline "
      "estimands, because incidence-angle and pass-direction differences "
      "would otherwise alias into apparent seasonality. Incidence angles "
@@ -814,8 +821,10 @@ BLOCKS = [
      "2021 v200 supplies static per-block land-cover shares used for the "
      "cropland mask and the non-crop control panels; it is a land-cover "
      "product, not a crop map. Soil moisture is SMAP SPL3SMP_E v006 (9 km), "
-     "used strictly as a site-date covariate — a handful of pixel centres "
-     "fall in each window, and no block-level moisture claim is made from "
+     "used strictly as a site-date covariate — 4–9 pixel centres fall in "
+     "each window (6, 9, 6, 4 and 6 at S0–S4), the daily value is the "
+     "morning overpass where available and the afternoon overpass "
+     "otherwise, and no block-level moisture claim is made from "
      "it. Weather covariates are ERA5 daily precipitation (summed over the "
      "12 days preceding each acquisition) and 2 m temperature, obtained "
      "via the Open-Meteo Archive route; in this fully irrigated system "
@@ -836,7 +845,9 @@ BLOCKS = [
      "the common mask, and at least 80% of its in-mask pixels are valid on "
      "at least 80% of matched dates; block-dates with valid fraction below "
      "0.5 are excluded, and per-block correlations require at least four "
-     "matched dates. The base mask is common to all sensors; sensor- and "
+     "matched dates (per-variable analysed block counts can fall slightly "
+     "below the panel count where a block's series is constant or "
+     "incomplete; Table 2). The base mask is common to all sensors; sensor- and "
      "date-specific validity is intersected with it, so contributing "
      "pixels are not claimed to be identical beyond that rule. The "
      "resulting panels (Table 1) comprise 1,468 (S0), 318 (S1), 1,188 (S2), "
@@ -885,6 +896,10 @@ BLOCKS = [
      "The pooled five-site estimand applies the same random-effects "
      "machinery across sites (k = 5), reporting τ², I² and Cochran's Q; a "
      "block-level random-effects summary over all blocks is a sensitivity. "
+     "No null-hypothesis significance tests are reported in this article: "
+     "confirmatory statements rest on the pre-specified effect-size "
+     "criteria of the decision table (Section 3.3) and on interval "
+     "estimates. "
      "Because every block shares its site's seasonal cycle, ordinary E1 "
      "cannot by itself separate block-level agreement from two seasonal "
      "curves moving together. The double-anomaly estimand therefore "
@@ -934,7 +949,10 @@ BLOCKS = [
     ]),
     ("eq", r"A_{HH}=\frac{\beta_{HH}^{\mathrm{unadj}}-\beta_{HH}^{\mathrm{adj}}}{\beta_{HH}^{\mathrm{unadj}}}"),
     ("p",
-     "is bootstrapped over 2 km super-blocks. D2 is an attenuation/"
+     "is bootstrapped over 2 km super-blocks (60 replicates per site, 24 "
+     "pooled; Supplementary Table S8). The model is fitted with "
+     "statsmodels MixedLM, and covariates with no within-season variation "
+     "at a site are dropped from that site's adjusted fit. D2 is an attenuation/"
      "consistency test at site-date resolution: soil moisture may be a "
      "confounder, a mediator, or another radar outcome, and attenuation is "
      "not proof of mediation (Section 5.4)."),
@@ -970,7 +988,7 @@ BLOCKS = [
      "window; partial attenuation) concludes a double-bounce/surface "
      "contribution in flooded rice superimposed on a volume signal "
      "elsewhere. Row 2 (RVI falls in all strata including the low-rice "
-     "control; §A_{HH}\\geq 0.5§; water-cloud soil term dominant) "
+     "contrast site; §A_{HH}\\geq 0.5§; water-cloud soil term dominant) "
      "concludes that the seasonal L-band signal is substantially "
      "soil-moisture/irrigation-driven and NDVI agreement is partly a "
      "shared-seasonality artefact, to be reported as such. Row 3 (RVI "
@@ -987,11 +1005,14 @@ BLOCKS = [
      "computed on identical block-dates — the same block, the same matched "
      "optical date, the eligible crop panel — and summarised as the mean "
      "paired Fisher-z difference (positive favours NISAR) with a 2 km "
-     "super-block bootstrap 95% confidence interval (2,000 replicates). "
+     "super-block bootstrap 95% confidence interval (1,000 replicates per "
+     "site; the pooled interval of Section 4.5 uses 2,000). "
      "The confirmatory variant restricts Sentinel-1 to the primary "
      "geometry of Section 2.4; the all-dates variant is the sensitivity. "
-     "A site is reported as not estimable when the frozen pairing rule "
-     "leaves fewer than four shared optical dates."),
+     "A site or variant is reported as not estimable when the frozen "
+     "pairing rule leaves fewer than ten paired blocks with at least four "
+     "shared matched dates each (at S1 only two of the ten optical dates "
+     "were shared)."),
     ("h2", "3.5. Machine-learning added-value benchmark"),
     ("p",
      "A secondary, pre-specified benchmark asks whether NISAR features "
@@ -1034,7 +1055,7 @@ BLOCKS += [
     ("h1", "4. Results"),
     ("h2", "4.1. Seasonal trajectories"),
     ("p",
-     "Regional (window-median) trajectories on the primary track repeat "
+     "Regional (crop-panel-median) trajectories on the primary track repeat "
      "the pilot's inverted-U shape at all five sites (Fig. 2). At S0, "
      "median HH rose from −8.8 dB on 23 June to −4.5 dB on 10 August "
      "(+4.3 dB) and fell back to −8.6 dB by 21 October, while HV rose from "
@@ -1054,7 +1075,7 @@ BLOCKS += [
      "site, so the earliest observations already fall after transplanting "
      "(Fig. 2)."),
     ("fig", "fig2_seasonal_trajectories.png",
-     "Fig. 2. Seasonal trajectories of regional (window-median) NISAR γ⁰ "
+     "Fig. 2. Seasonal trajectories of regional (crop-panel-median) NISAR γ⁰ "
      "HH and HV (dB, left axis) and matched Sentinel-2 NDVI (right axis) "
      "on the primary NISAR track of each site (129_A at S0, S1, S3 and "
      "S4; 007_D at S2), summer 2026 (10 dates per site; 9 at S2). Points "
@@ -1068,8 +1089,8 @@ BLOCKS += [
      "Within-block temporal agreement (E1) is positive for both γ⁰ "
      "channels at every site (Fig. 3, Table 2). Random-effects site "
      "estimates for HV range from 0.52 (S2) to 0.77 (S4); for HH from 0.46 "
-     "(S2) to 0.83 (S3). HH exceeds HV at the three northern rice-belt "
-     "sites (S0: 0.80 vs 0.59; S3: 0.83 vs 0.65; S1: 0.70 vs 0.57), the "
+     "(S2) to 0.83 (S3). HH exceeds HV at S0, S1 and S3 "
+     "(0.80 vs 0.59; 0.70 vs 0.57; 0.83 vs 0.65), the "
      "channels are comparable at S2 (0.46 vs 0.52), and the ordering "
      "reverses at low-rice S4, where HV (0.77) is the strongest channel in "
      "the study and HH falls to 0.67. Pooled across the five sites, E1 is "
@@ -1077,19 +1098,24 @@ BLOCKS += [
      "between-site heterogeneity (τ² = 0.08 and 0.03 on the Fisher-z "
      "scale). A block-level sensitivity over all blocks (n = 5,731–5,747 "
      "by variable) gives nearly identical pooled values (HH 0.73 "
-     "[0.73, 0.74], HV 0.65 [0.64, 0.65], RVI −0.32 [−0.34, −0.30])."),
+     "[0.73, 0.74], HV 0.65 [0.64, 0.65], RVI −0.32 [−0.34, −0.30]). "
+     "Heterogeneity on the I² scale is saturated for the pooled "
+     "estimands (99.6–100.0%, with Cochran's Q between 902 and 8,483; "
+     "Supplementary Table S6), an expected artefact of the very small "
+     "within-site standard errors that thousands of blocks per site "
+     "produce; τ² is therefore the interpretable heterogeneity scale."),
     ("fig", "fig3_forest_e1.png",
      "Fig. 3. Forest plot of the primary estimand E1 — the within-block "
      "temporal association between NISAR backscatter and NDVI (per-block "
      "Spearman ρ between a block's seasonal backscatter series and its "
      "NDVI series, summarised per site by a Fisher-z random-effects "
      "estimate with 95% confidence interval). (a) HH, (b) HV, "
-     "(c) RVI = 4·HV/(HH+HV). Site panels rest on 318–1,488 crop-panel "
+     "(c) RVI = 4·HV/(HH+HV), computed from linear γ⁰. Site panels rest on 318–1,488 crop-panel "
      "blocks per site (Table 2); diamonds show the DerSimonian–Laird "
      "pooled estimate across the five sites (k = 5). HH and HV track "
      "NDVI positively at every site, whereas the RVI association is "
      "negative at the four rice-growing sites and positive at the "
-     "low-rice control S4."),
+     "low-rice contrast site S4."),
     ("p",
      "The double-anomaly estimand, which removes block means and "
      "site-date medians from both series, attenuates but does not remove "
@@ -1119,7 +1145,9 @@ BLOCKS += [
      "block and site-date effects. §T_{\\mathrm{eff}}§ is the effective "
      "number of independent dates per block under an AR(1) model; panel "
      "ESS = blocks × §T_{\\mathrm{eff}}§. Pooled rows are random-effects "
-     "meta-analyses across the five sites (k = 5)."),
+     "meta-analyses across the five sites (k = 5). Super-block bootstrap "
+     "confidence intervals for the site medians are tabled in "
+     "Supplementary Table S2."),
     ("h2", "4.3. The RVI anomaly and the rice gradient"),
     ("p",
      "The pilot's anomaly replicates at panel scale and organises itself "
@@ -1157,8 +1185,8 @@ BLOCKS += [
      "confidence intervals. (b) Per-site E1 RVI–NDVI random-effects ρ "
      "(95% confidence interval) against the site rice share (fraction of "
      "window area, 2023 map). The anomaly strengthens monotonically with "
-     "block-level rice share in (a); at site level the low-rice control "
-     "S4 (Menoufia) reverses sign, while S3 (Beheira) remains strongly "
+     "block-level rice share in (a); at site level the low-rice contrast "
+     "site S4 (Menoufia) reverses sign, while S3 (Beheira) remains strongly "
      "negative despite a low site-mean rice share."),
     ("h2", "4.4. Mechanism tests and the decision table"),
     ("p",
@@ -1242,8 +1270,8 @@ BLOCKS += [
      "Fig. 5. Paired Sentinel-1 benchmark: per-block paired Fisher-z "
      "difference in Spearman ρ (NISAR HV minus Sentinel-1 VH, each "
      "against NDVI) computed on identical block-dates, with 95% "
-     "bootstrap confidence intervals (2 km super-block bootstrap, 2,000 "
-     "replicates). Positive values favour NISAR. (a) Confirmatory "
+     "bootstrap confidence intervals (2 km super-block bootstrap, 1,000 "
+     "replicates per site and 2,000 for the pooled intervals). Positive values favour NISAR. (a) Confirmatory "
      "variant restricted to each site's primary Sentinel-1 geometry "
      "(relative orbit 58 ascending; orbit 131 at S3): estimable only at "
      "S2 and S3, because the ascending Sentinel-1 pass is nearly "
@@ -1259,9 +1287,14 @@ BLOCKS += [
      "block-dates. The paired Fisher-z difference is the mean per-block "
      "difference between Fisher-z(ρ) for NISAR HV–NDVI and Sentinel-1 "
      "VH–NDVI (positive favours NISAR), with 2 km super-block bootstrap "
-     "95% confidence intervals (2,000 replicates). “Not estimable” means "
-     "fewer than four shared optical dates under the frozen pairing "
-     "rule."),
+     "95% confidence intervals (1,000 replicates per site; 2,000 for the "
+     "pooled intervals). “Not estimable” means the frozen pairing rule "
+     "left fewer than ten paired blocks with at least four shared matched "
+     "dates each. “Paired block-date rows” counts the rows of the paired "
+     "frame after merging the NISAR and Sentinel-1 panels on block and "
+     "matched optical date: a Sentinel-1 series contributes one row per "
+     "acquisition matched to that optical date, so the count can exceed "
+     "the number of NISAR block-dates."),
     ("h2", "4.6. Machine-learning added-value benchmark"),
     ("p",
      "The predictive benchmark returns the designed null for NISAR's "
@@ -1281,6 +1314,12 @@ BLOCKS += [
      "first-difference target, every ablation of both models is near "
      "null (R² between −0.01 and 0.08), i.e. neither radar predicts "
      "acquisition-to-acquisition NDVI changes out of site in this system. "
+     "Under the secondary spatially blocked scheme (Supplementary Table "
+     "S14), the confounder gain is similar (ΔR² +0.17 to +0.27) and the "
+     "NISAR increment is larger (up to +0.15 for HGB) — the expected "
+     "direction, since spatial folds test interpolation within known "
+     "sites rather than transfer to an unseen site, which is why "
+     "leave-one-site-out is primary. "
      "NISAR's contribution here is therefore mechanistic rather than "
      "predictive: it constrains why backscatter evolves over the season "
      "(Sections 4.3–4.4), even where it does not improve on the "
@@ -1377,7 +1416,7 @@ BLOCKS += [
      "sensitivity under canopy ⟦huang2021inund,segami2026⟧. What this "
      "study adds is the demonstration, with the operational NISAR "
      "product, at panel scale, and with the sign reversal at a low-rice "
-     "control site observed in the same design. The RVI result extends "
+     "contrast site observed in the same design. The RVI result extends "
      "rather than contradicts the index literature: dual-pol RVI was "
      "already the weakest performer among C-band dual-pol indices "
      "against canopy variables ⟦mandal2020⟧, and C-band ratios are known "
@@ -1398,7 +1437,8 @@ BLOCKS += [
      "regime. Finally, the early NISAR soil-moisture evaluation's "
      "central lesson — pooled agreement can be near zero while "
      "within-site temporal agreement is positive ⟦shi2026⟧ — is "
-     "mirrored here in reverse: our pooled RVI is near zero precisely "
+     "mirrored here in reverse: our pooled RVI estimate is small and "
+     "imprecise (−0.34 [−0.82, 0.42]) precisely "
      "because the site-level values are strongly signed in opposite "
      "directions, which is why the panel decomposition, not the pooled "
      "number, carries the result."),
@@ -1452,6 +1492,9 @@ BLOCKS += [
         "block level; D2 attenuation is therefore a consistency test, "
         "not evidence of mediation, and soil moisture may itself be a "
         "mediator or a fellow radar outcome.",
+        "Block scale. All estimands are stated at the 500 m block scale; "
+        "associations at finer or coarser aggregation were not part of "
+        "the frozen analysis.",
         "Site and panel caveats. S1's common mask covers 22.6% of its "
         "window and its panel (318 blocks) is the smallest; five "
         "purposively chosen windows are not a probability sample of the "

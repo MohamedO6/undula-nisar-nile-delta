@@ -20,12 +20,12 @@ Fig. 3. Forest plot of the primary estimand E1 — the within-block
 temporal association between NISAR backscatter and NDVI (per-block
 Spearman ρ between a block's seasonal backscatter series and its NDVI
 series, summarised per site by a Fisher-z random-effects estimate with
-95% confidence interval). (a) HH, (b) HV, (c) RVI = 4·HV/(HH+HV). Site
+95% confidence interval). (a) HH, (b) HV, (c) RVI = 4·HV/(HH+HV), computed from linear γ⁰. Site
 panels rest on 318–1,488 crop-panel blocks per site (Table 2); diamonds
 show the DerSimonian–Laird pooled estimate across the five sites
 (k = 5). HH and HV track NDVI positively at every site, whereas the RVI
 association is negative at the four rice-growing sites and positive at
-the low-rice control S4.
+the low-rice contrast site S4.
 
 Fig. 4. The RVI anomaly follows the rice gradient. (a) Pooled D1 test:
 random-effects RVI–NDVI Spearman ρ by block rice stratum (2023 rice
@@ -35,7 +35,7 @@ share of the 500 m block), pooled across all five sites — rice-dominant
 RVI–NDVI random-effects ρ (95% confidence interval) against the site
 rice share (fraction of window area, 2023 map). The anomaly strengthens
 monotonically with block-level rice share in (a); at site level the
-low-rice control S4 (Menoufia) reverses sign, while S3 (Beheira) remains
+low-rice contrast site S4 (Menoufia) reverses sign, while S3 (Beheira) remains
 strongly negative despite a low site-mean rice share.
 
 Fig. 5. Paired Sentinel-1 benchmark: per-block paired Fisher-z

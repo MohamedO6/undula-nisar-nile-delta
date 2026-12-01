@@ -1,6 +1,6 @@
 # Table 4. Paired NISAR vs Sentinel-1 benchmark.
 
-| Variant | Site | Status | Paired blocks | Paired block-dates | NISAR HV median rho | Sentinel-1 VH median rho | Paired Fisher-z difference | Bootstrap 95% CI |
+| Variant | Site | Status | Paired blocks | Paired block-date rows | NISAR HV median rho | Sentinel-1 VH median rho | Paired Fisher-z difference | Bootstrap 95% CI |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primary geometry | S0 | not estimable |  |  |  |  |  |  |
 | Primary geometry | S1 | not estimable |  |  |  |  |  |  |
