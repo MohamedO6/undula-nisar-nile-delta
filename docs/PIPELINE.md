@@ -178,3 +178,101 @@ resumable after interruption.
   S1–S4. Design-doc erratum (audit C4): the window holds 1,600 blocks
   at 500 m, not 400 — `SITES_AND_DESIGN.md` §§3.1/4.x denominators
   still need correcting by its owner.
+
+## Workstream P run record (2026-12-01) — plan freeze + confirmatory pooled analysis
+
+- **Analysis Plan v2.0 FROZEN** (commit `2720eb9`, 2026-12-01 00:54 UTC)
+  before any S1–S4 outcome was computed: Provisional GCOV only, single
+  summer-2026 season, five sites (S5 unused; S1 retained despite its
+  22.6% common mask), primary NISAR track per site (S0/S1/S3/S4 129_A,
+  S2 007_D — most dates, ties toward ascending) and primary Sentinel-1
+  geometry per site (relative orbit 58 ascending at S0/S1/S2/S4, 131
+  ascending at S3 — most processed dates in the step-03 series;
+  per-date orbit from the step-01 catalogue's `sat:relative_orbit`,
+  replicating step 03's first-item-per-date rule; processed date sets
+  verified identical to catalogue date sets at all sites). Internal
+  frozen plan, **not** an external pre-registration.
+- **Step 05b per-site audits, S1–S4** (commit `b2fcba7`;
+  `panel_audit_<site>.json`, `d_tests_<site>.json/csv`,
+  `regional_db_<site>_<track>.csv`). Eligible crop panels: S1 318
+  blocks × 10 dates; S2 1,188 × 9; S3 1,488 × 10; S4 1,286 × 10.
+  E1 random-effects ρ (HV / HH / RVI): S1 0.571 / 0.703 / −0.567;
+  S2 0.521 / 0.457 / −0.232; S3 0.652 / 0.826 / −0.660;
+  S4 0.773 / 0.675 / **+0.677** (RVI positive at the low-rice
+  control). D2 HH attenuation: S1 0.670, S2 −1.485, S3 0.306,
+  S4 unstable (near-zero unadjusted β_HH; CI [−39, 58]). Per-site
+  decision table: Row 2 at S1 (as at S0); no row at S2/S3/S4.
+  Paired benchmark (all-dates variant): S2 dz +0.232 [0.168, 0.299]
+  (518 blocks); S3 +0.042 [0.0005, 0.079] (722); S4 −0.382
+  [−0.425, −0.339] (649); **S1 not estimable** — only 2 of the 10
+  NISAR-matched optical dates are also Sentinel-1-matched under the
+  frozen pairing rule (its RTC series has 29 dates), below the
+  ≥4-paired-dates-per-block requirement. S2 D5 includes the water
+  control panel (8 blocks ≥50% water); no D5 failure at any site.
+- **Step 05c pooled analysis** (new `src/05c_pooled_analysis.py`;
+  commit `d108ad8`; `pooled_panel.json`, `pooled_e1_meta.csv`,
+  `paired_benchmark_pooled.csv`, `d_tests_pooled.json/csv`).
+  Pooled E1 (DerSimonian–Laird across sites, Fisher-z): HV ρ 0.631
+  [0.523, 0.719], tau² 0.034; HH 0.713 [0.568, 0.815], tau² 0.080;
+  RVI −0.336 [−0.819, 0.425], tau² 0.840 — RVI's sign is
+  site-dependent, so the pooled RVI is a heterogeneity statement,
+  not a single effect. (I² ≈ 99% throughout is an artefact of the
+  very small within-site standard errors; tau² on the z scale is
+  the interpretable heterogeneity measure.) Pooled double-anomaly:
+  HV 0.466 [0.341, 0.576]; HH 0.534 [0.415, 0.636]; RVI −0.133
+  [−0.450, 0.214]. Pooled paired benchmark, primary geometry:
+  dz +0.067 [0.015, 0.122] over 1,406 blocks — estimable only at
+  S2/S3, because at S0/S1/S4 the primary-orbit Sentinel-1 series
+  shares <4 optical dates with the NISAR series under the frozen
+  pairing rule (the ascending S1 pass is nearly anti-phased with
+  the NISAR cadence in summer 2026). All-dates sensitivity:
+  dz −0.031 [−0.054, −0.006] over 2,738 blocks (S0/S2/S3/S4).
+  Pooled D1 (RE RVI by stratum): rice-dominant −0.658 (885 blocks),
+  mixed −0.411 (1,049), low-rice −0.133 (1,543). Pooled D2 HH
+  attenuation 0.028 [−0.014, 0.051] — the S0/S1 attenuation does
+  **not** generalise. Pooled D3: HH excess in−out of flooding
+  window −1.27 dB (no excess; bounded, left-censored). Pooled D6:
+  HV peak soil share > 0.5 in all strata (0.60–0.74).
+  **Pooled decision table: no row fully matched** (Row 2 fails only
+  on the D2 ≥50% attenuation criterion) — this **differs from S0's
+  Row-2 match**, and mechanism language must follow the pooled
+  table: moisture mediation is site-dependent, not a Delta-wide
+  constant. Machinery checks exact: 05c's in-memory per-site E1
+  reproduces every per-site audit JSON with max abs diff 0.0, and
+  the S0 all-dates benchmark reproduces the final S0 file to full
+  precision (849 blocks, dz 0.013946, CI [−0.022, 0.051]).
+- **Bug found and fixed during P** (commit `0dae4b0`): 05b's
+  `fisher_summary` aligned per-block n by index label; on pooled
+  panels (block ids repeat across sites) `.loc` silently expanded
+  the array (05c D1 crash, shapes 20,378 vs 3,229). Alignment is
+  now positional — numerically identical for single-site callers.
+  Regression test in `tests/test_frozen_plan.py`; suite 52/52.
+- **Step 06 ML benchmark, full data** (commit `639492f`;
+  `ml_benchmark.json`): 139,662 common-support rows, all five sites
+  LOSO-eligible. NDVI-anomaly LOSO — C−A (NISAR added value over
+  Sentinel-1): ridge ΔRMSE +0.0011 / ΔR² −0.017 (none); HGB
+  ΔRMSE −0.0041 / ΔR² +0.060 (modest, model-dependent; for HGB,
+  C beats A on RMSE in 3 of 5 held-out sites — S0, S3, S4 — and
+  loses narrowly at S1, S2; per-fold values in the JSON). D−C
+  (confounders): ΔR² +0.167
+  (ridge) / +0.150 (HGB) — the moisture/weather/crop covariates
+  carry the largest added predictive signal. NISAR-only (B) is
+  worse than Sentinel-1-only (A) out-of-site. First differences
+  (d_ndvi) LOSO: all R² ≈ 0–0.08 and deltas negligible — an honest
+  near-null. No re-tuning was performed.
+- **Step 07 maturity check** (new `src/07_maturity_check.py`;
+  commit `b2fcba7`; `maturity_check_S0.json`): live CMR search of
+  Validated GCOV over S0 (Oct–Nov 2026) found 10 granules (007_D
+  2026-10-24; 028_A 2026-10-26; 129_A 2026-11-02/-14/-26; …).
+  **No Validated 129_A granule exists on 2026-10-21**, and no
+  Validated granule shares track+date with any processed
+  Provisional granule — no like-for-like maturity comparison is
+  possible for summer 2026; the limitation sentence is recorded in
+  the JSON for the manuscript.
+- **Open items after P:** O-2 is now closed for geometry (frozen
+  plan items 3–4); the paired-benchmark estimability limits at
+  S0/S1/S4 (primary geometry) and S1 (all dates) are documented
+  properties of the frozen pairing rule, not processing gaps.
+  O-4 (figures) remains open. Step 05's base `panel_summary.json`
+  remains the S0-only base-layer output; the audit layer (05b/05c)
+  is the confirmatory record.
