@@ -326,3 +326,28 @@ Integer pass (18): "50" ×4 = the 50 m analysis grid (design constant, `docs/SIT
 | 317 | 2021 |  | UNMATCHED |
 
 Sources shown are the first pool hit; headline claims were additionally hand-verified against their primary source in the table above. "UNMATCHED" rows are adjudicated in the section above the log.
+
+---
+
+# Addendum — Round 2 (Workstream H3)
+
+Date: 2026-12-01. Scope: ONLY the claims added or changed in reviewer-hardening round 2 (manuscript §2.3 and §4.2 sentences, the §5.4 block-scale bullet, and Supplementary Tables S17–S19), checked programmatically against the round-2 results files (`loso_pooled_influence.csv/.json`, `matching_gaps.csv`, `matching_gaps_summary.json`, `blocksize_sensitivity.csv/.json`). No round-1 claim was re-audited and no frozen results file was edited; the round-2 files are new.
+
+| Claim (manuscript / supplement) | Primary source | Source value | Verdict |
+|---|---|---|---|
+| §4.2 LOSO pooled E1 HH range 0.68–0.76 | loso_pooled_influence.csv (E1, hh_db) | min 0.6766 (drop S3), max 0.7589 (drop S2) | MATCH |
+| §4.2 LOSO pooled E1 HV range 0.59–0.66 | loso_pooled_influence.csv (E1, hv_db) | min 0.5858 (drop S4), max 0.6550 (drop S2) | MATCH |
+| §4.2 LOSO pooled E1 RVI range −0.57 to −0.21 | loso_pooled_influence.csv (E1, rvi) | min −0.5674 (drop S4), max −0.2086 (drop S0) | MATCH |
+| §4.2 LOSO pooled double-anomaly RVI range −0.26 to −0.04 | loso_pooled_influence.csv (E1_double_anomaly, rvi) | min −0.2647 (drop S4), max −0.0442 (drop S0) | MATCH |
+| §2.3 / Table S18: 49 of 49 primary-track dates matched | matching_gaps_summary.json | 10+10+9+10+10 matched of 49 | MATCH |
+| Table S18 caption: 113 of 113 NISAR dates (all tracks) matched | matching_gaps_summary.json | 26+26+16+19+26 = 113 matched of 113 | MATCH |
+| §2.3: realised gaps at most 2 days, median 1 | matching_gaps.csv (49 pairs) | \|gap\| counts 0 d: 16, 1 d: 29, 2 d: 4; median 1, max 2 | MATCH |
+| Table S17 caption: no-drop recomputation reproduces frozen pooled estimates exactly (max abs diff 0.0) | loso_pooled_influence.json (full_pool_machinery_check) | max abs diff 0.0 over all 6 estimand × variable pools; also asserted by tests/test_sensitivity_round2.py | MATCH |
+| §5.4 / Table S19: no association changes sign at 1 km / 2 km | blocksize_sensitivity.csv | sign identical to the 500 m frozen row in all 30 coarse site × variable rows | MATCH |
+| §5.4 / Table S19: RVI magnitude grows at every site | blocksize_sensitivity.csv | \|RE ρ\| increases monotonically 500 m → 1 km → 2 km at all 5 sites | MATCH |
+| §5.4 / Table S19: magnitudes stable to slightly larger at four of five sites; S2 slightly weaker | blocksize_sensitivity.csv | HH/HV increase or hold at S0/S1/S3/S4 (largest dip: S4 HV at 1 km, −0.001, i.e. stable); S2 HH 0.457→0.424→0.415 and HV 0.521→0.493→0.516 are below the 500 m values at both coarse sizes | MATCH |
+| Supplementary Table S17 (30 rows) vs source | loso_pooled_influence.csv | all pooled ρ within 5×10⁻⁴ (display rounding) | MATCH |
+| Supplementary Table S18 (5 rows) vs source | matching_gaps_summary.json | matched/unmatched counts identical per site | MATCH |
+| Supplementary Table S19 (15 rows) vs source | blocksize_sensitivity.csv | block counts identical; all RE ρ within 5×10⁻⁴ (display rounding) | MATCH |
+
+**Round-2 pass rate: 14/14 checks MATCH; 0 numerical mismatches.** Adjudication note: "stable" for S4 HV at 1 km rests on a −0.001 change in RE ρ (0.773 → 0.772), a rounding-level difference; the claim's wording ("stable to slightly larger") covers it, and the exact values are tabled in Table S19 for the reader.
