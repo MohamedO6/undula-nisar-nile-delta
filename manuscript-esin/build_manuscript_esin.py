@@ -784,6 +784,7 @@ def build_docx(path):
     cp.title = TITLE
     cp.author = "; ".join(a[0] for a in AUTHORS)
     doc.save(str(path))
+    _apply_layout_fix(path)
     return eq_no
 
 
@@ -856,8 +857,217 @@ def build_md(path):
 
 
 # ---------------------------------------------------------------------------
+# Layout normalisation (requested by Mohamed, 2026-12-01): ONE font —
+# Times New Roman — for all text; uniform 2.54 cm (1 inch) margins;
+# all text black except hyperlink runs, which keep their normal blue.
+# Applied at package level after save, because the python-docx default
+# template leaks Calibri/Cambria theme fonts and theme colours (steel
+# blue Heading/Caption character styles, Courier, accent colours)
+# through styles.xml/docDefaults/theme parts that the style setup
+# above does not reach. OMML runs are left untouched: Word renders
+# equations with its own math font (Cambria Math), which is equation
+# rendering, not body layout.
+# ---------------------------------------------------------------------------
+
+import zipfile
+
+from lxml import etree as _etree
+
+_W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+_M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+_A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
+_LAYOUT_FONT = "Times New Roman"
+_LAYOUT_BLACK = "000000"
+_MARGIN_TWIPS = "1440"  # 2.54 cm = 1 inch, in twentieths of a point
+_MATH_TAGS = {"{%s}oMath" % _M_NS, "{%s}oMathPara" % _M_NS}
+_RPR_ORDER = [
+    "rStyle", "rFonts", "b", "bCs", "i", "iCs", "caps", "smallCaps",
+    "strike", "dstrike", "outline", "shadow", "emboss", "imprint",
+    "noProof", "snapToGrid", "vanish", "webHidden", "color", "spacing",
+    "w", "kern", "position", "sz", "szCs", "highlight", "u", "effect",
+    "bdr", "shd", "fitText", "vertAlign", "rtl", "cs", "em", "lang",
+    "eastAsianLayout", "specVanish", "oMath",
+]
+
+
+def _wq(tag):
+    return "{%s}%s" % (_W_NS, tag)
+
+
+def _force_font_el(rfonts):
+    for a in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+        rfonts.attrib.pop(_wq(a), None)
+    for a in ("ascii", "hAnsi", "eastAsia", "cs"):
+        rfonts.set(_wq(a), _LAYOUT_FONT)
+
+
+def _blacken_color_el(color):
+    color.set(_wq("val"), _LAYOUT_BLACK)
+    for a in ("themeColor", "themeTint", "themeShade"):
+        color.attrib.pop(_wq(a), None)
+
+
+def _style_is_hyperlink(style):
+    sid = (style.get(_wq("styleId")) or "").lower()
+    name = style.find(_wq("name"))
+    val = (name.get(_wq("val")) or "").lower() if name is not None else ""
+    return sid == "hyperlink" or val == "hyperlink"
+
+
+def _rpr_insert(rpr, el):
+    """Insert el into an rPr at its schema-correct position."""
+    order = {t: i for i, t in enumerate(_RPR_ORDER)}
+    idx = order.get(el.tag.rsplit("}", 1)[-1], len(order))
+    for pos, child in enumerate(rpr):
+        if order.get(child.tag.rsplit("}", 1)[-1], len(order)) > idx:
+            rpr.insert(pos, el)
+            return
+    rpr.append(el)
+
+
+def _fix_styles_part(root):
+    for rf in root.iter(_wq("rFonts")):
+        _force_font_el(rf)
+    protected = set()
+    for s in root.iter(_wq("style")):
+        if _style_is_hyperlink(s):
+            for c in s.iter(_wq("color")):
+                protected.add(id(c))
+    for c in root.iter(_wq("color")):
+        if id(c) not in protected:
+            _blacken_color_el(c)
+    # docDefaults: guarantee an explicit black default text colour
+    rpr = root.find("%s/%s/%s" % (_wq("docDefaults"), _wq("rPrDefault"),
+                                  _wq("rPr")))
+    if rpr is not None and rpr.find(_wq("color")) is None:
+        col = _etree.Element(_wq("color"))
+        col.set(_wq("val"), _LAYOUT_BLACK)
+        _rpr_insert(rpr, col)
+
+
+def _fix_theme_part(root):
+    for scheme_tag in ("majorFont", "minorFont"):
+        scheme = root.find(".//{%s}%s" % (_A_NS, scheme_tag))
+        if scheme is None:
+            continue
+        for slot in ("latin", "ea", "cs"):
+            el = scheme.find("{%s}%s" % (_A_NS, slot))
+            if el is not None:
+                el.set("typeface", _LAYOUT_FONT)
+
+
+def _fix_document_part(root):
+    for pg in root.iter(_wq("pgMar")):
+        for a in ("top", "right", "bottom", "left"):
+            pg.set(_wq(a), _MARGIN_TWIPS)
+    for r in root.iter(_wq("r")):
+        if any(a.tag in _MATH_TAGS for a in r.iterancestors()):
+            continue  # OMML internals: Word's math rendering, untouched
+        ancestors = list(r.iterancestors())
+        in_link = any(a.tag == _wq("hyperlink") for a in ancestors)
+        rpr = r.find(_wq("rPr"))
+        if rpr is None:
+            rpr = _etree.Element(_wq("rPr"))
+            r.insert(0, rpr)
+        rf = rpr.find(_wq("rFonts"))
+        if rf is None:
+            rf = _etree.Element(_wq("rFonts"))
+            _rpr_insert(rpr, rf)
+        _force_font_el(rf)
+        rstyle = rpr.find(_wq("rStyle"))
+        link_styled = (rstyle is not None and
+                       (rstyle.get(_wq("val")) or "").lower() == "hyperlink")
+        if not in_link and not link_styled:
+            col = rpr.find(_wq("color"))
+            if col is None:
+                col = _etree.Element(_wq("color"))
+                _rpr_insert(rpr, col)
+            _blacken_color_el(col)
+
+
+def _apply_layout_fix(docx_path):
+    import shutil
+    import tempfile
+
+    docx_path = Path(docx_path)
+    src = zipfile.ZipFile(docx_path)
+    tmp = tempfile.NamedTemporaryFile(suffix=".docx", delete=False,
+                                      dir=str(docx_path.parent))
+    tmp_path = Path(tmp.name)
+    tmp.close()
+    doc_parts = ("word/document.xml",)
+    with zipfile.ZipFile(tmp_path, "w", zipfile.ZIP_DEFLATED) as out:
+        for item in src.infolist():
+            data = src.read(item.filename)
+            if item.filename in ("word/styles.xml",
+                                 "word/stylesWithEffects.xml"):
+                root = _etree.fromstring(data)
+                _fix_styles_part(root)
+                data = _etree.tostring(root, xml_declaration=True,
+                                       encoding="UTF-8", standalone=True)
+            elif item.filename == "word/theme/theme1.xml":
+                root = _etree.fromstring(data)
+                _fix_theme_part(root)
+                data = _etree.tostring(root, xml_declaration=True,
+                                       encoding="UTF-8", standalone=True)
+            elif item.filename in doc_parts or re.match(
+                    r"word/(header|footer|footnotes|endnotes)\d*\.xml$",
+                    item.filename):
+                root = _etree.fromstring(data)
+                _fix_document_part(root)
+                data = _etree.tostring(root, xml_declaration=True,
+                                       encoding="UTF-8", standalone=True)
+            out.writestr(item, data)
+    src.close()
+    shutil.move(str(tmp_path), str(docx_path))
+
+
+# ---------------------------------------------------------------------------
 # Verification
 # ---------------------------------------------------------------------------
+
+def _layout_issues(z):
+    """Check the layout normalisation in the built package: fonts,
+    text colours and section margins."""
+    issues = []
+    fonts, colors = set(), set()
+    # blue values carried by a Hyperlink character style are allowed
+    sty_root = _etree.fromstring(z.read("word/styles.xml"))
+    link_blues = set()
+    for s in sty_root.iter(_wq("style")):
+        if _style_is_hyperlink(s):
+            for c in s.iter(_wq("color")):
+                link_blues.add(c.get(_wq("val")))
+    for part in ("word/document.xml", "word/styles.xml"):
+        root = _etree.fromstring(z.read(part))
+        for rf in root.iter(_wq("rFonts")):
+            for a in ("ascii", "hAnsi", "eastAsia", "cs"):
+                v = rf.get(_wq(a))
+                if v:
+                    fonts.add(v)
+            for a in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme",
+                      "cstheme"):
+                if rf.get(_wq(a)):
+                    issues.append(f"theme font ref survives in {part}")
+        for c in root.iter(_wq("color")):
+            colors.add(c.get(_wq("val")))
+    bad_fonts = fonts - {_LAYOUT_FONT, "Cambria Math"}
+    if bad_fonts:
+        issues.append(f"non-Times text fonts present: {sorted(bad_fonts)}")
+    bad_colors = colors - {_LAYOUT_BLACK, "auto"} - link_blues
+    if bad_colors:
+        issues.append(f"non-black text colours present: "
+                      f"{sorted(bad_colors)}")
+    doc_root = _etree.fromstring(z.read("word/document.xml"))
+    for pg in doc_root.iter(_wq("pgMar")):
+        for a in ("top", "right", "bottom", "left"):
+            if pg.get(_wq(a)) != _MARGIN_TWIPS:
+                issues.append(f"margin {a} = {pg.get(_wq(a))} twips "
+                              f"(expect {_MARGIN_TWIPS})")
+    print(f"layout: fonts={sorted(fonts)} colours={sorted(colors)} "
+          f"hyperlink blues={sorted(link_blues)}")
+    return issues
+
 
 def verify(docx_path, md_path):
     import zipfile
@@ -880,6 +1090,7 @@ def verify(docx_path, md_path):
     md = md_path.read_text(encoding="utf-8")
     abs_words = len(ABSTRACT_ESIN.split())
     issues = []
+    issues.extend(_layout_issues(z))
     if "[Co-authors to be added]" in md or "[Co-authors to be added]" in xml:
         issues.append("co-author placeholder still present")
     for name, _a, email in AUTHORS:
