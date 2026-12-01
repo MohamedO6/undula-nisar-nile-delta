@@ -1,0 +1,527 @@
+{
+ "validated_short_name": "NISAR_L2_GCOV_V1",
+ "temporal_search_window": [
+  "2026-06-01",
+  "2026-11-30"
+ ],
+ "method": "earthaccess search_data (search only, no downloads) per site bounding box; like-for-like = Validated granule with same track (NNN_A/D) and same acquisition date as a processed Provisional granule in per_block_nisar_<site>.csv",
+ "sites": {
+  "S0": {
+   "n_validated_granules_found": 10,
+   "validated_crids": [
+    "P05036"
+   ],
+   "validated_granules": [
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_007_D_073_4005_DHDH_A_20261024T164220_20261024T164257_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-10-24",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_028_A_017_2005_DHDH_A_20261026T030757_20261026T030832_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-10-26",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_129_A_017_4005_DHDH_A_20261102T031617_20261102T031650_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-02",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_007_D_073_4005_DHDH_A_20261105T164221_20261105T164258_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-11-05",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_028_A_017_2005_DHDH_A_20261107T030758_20261107T030833_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-11-07",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_129_A_017_4005_DHDH_A_20261114T031617_20261114T031650_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-14",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_007_D_073_4005_DHDH_A_20261117T164221_20261117T164258_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-11-17",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_028_A_017_2005_DHDH_A_20261119T030758_20261119T030833_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-11-19",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_028_A_017_2005_DHDH_A_20261119T030758_20261119T030833_P05036_N_F_J_002",
+     "track": "028_A",
+     "date": "2026-11-19",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_129_A_017_4005_DHDH_A_20261126T031618_20261126T031651_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-26",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    }
+   ],
+   "n_processed_provisional_granules": 26,
+   "provisional_crids": [
+    "P05023"
+   ],
+   "provisional_track_dates": [
+    "007_D 2026-06-26",
+    "007_D 2026-07-08",
+    "007_D 2026-07-20",
+    "007_D 2026-08-13",
+    "007_D 2026-08-25",
+    "007_D 2026-09-06",
+    "007_D 2026-09-18",
+    "007_D 2026-09-30",
+    "007_D 2026-10-12",
+    "028_A 2026-06-28",
+    "028_A 2026-07-10",
+    "028_A 2026-07-22",
+    "028_A 2026-08-15",
+    "028_A 2026-08-27",
+    "028_A 2026-09-20",
+    "028_A 2026-10-02",
+    "129_A 2026-06-23",
+    "129_A 2026-07-05",
+    "129_A 2026-07-17",
+    "129_A 2026-08-10",
+    "129_A 2026-08-22",
+    "129_A 2026-09-03",
+    "129_A 2026-09-15",
+    "129_A 2026-09-27",
+    "129_A 2026-10-09",
+    "129_A 2026-10-21"
+   ],
+   "like_for_like_pairs": [],
+   "status": "no_like_for_like_pair"
+  },
+  "S1": {
+   "n_validated_granules_found": 10,
+   "validated_crids": [
+    "P05036"
+   ],
+   "validated_granules": [
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_007_D_073_4005_DHDH_A_20261024T164220_20261024T164257_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-10-24",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_028_A_017_2005_DHDH_A_20261026T030757_20261026T030832_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-10-26",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_129_A_017_4005_DHDH_A_20261102T031617_20261102T031650_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-02",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_007_D_073_4005_DHDH_A_20261105T164221_20261105T164258_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-11-05",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_028_A_017_2005_DHDH_A_20261107T030758_20261107T030833_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-11-07",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_129_A_017_4005_DHDH_A_20261114T031617_20261114T031650_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-14",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_007_D_073_4005_DHDH_A_20261117T164221_20261117T164258_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-11-17",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_028_A_017_2005_DHDH_A_20261119T030758_20261119T030833_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-11-19",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_028_A_017_2005_DHDH_A_20261119T030758_20261119T030833_P05036_N_F_J_002",
+     "track": "028_A",
+     "date": "2026-11-19",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_129_A_017_4005_DHDH_A_20261126T031618_20261126T031651_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-26",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    }
+   ],
+   "n_processed_provisional_granules": 26,
+   "provisional_crids": [
+    "P05023"
+   ],
+   "provisional_track_dates": [
+    "007_D 2026-06-26",
+    "007_D 2026-07-08",
+    "007_D 2026-07-20",
+    "007_D 2026-08-13",
+    "007_D 2026-08-25",
+    "007_D 2026-09-06",
+    "007_D 2026-09-18",
+    "007_D 2026-09-30",
+    "007_D 2026-10-12",
+    "028_A 2026-06-28",
+    "028_A 2026-07-10",
+    "028_A 2026-07-22",
+    "028_A 2026-08-15",
+    "028_A 2026-08-27",
+    "028_A 2026-09-20",
+    "028_A 2026-10-02",
+    "129_A 2026-06-23",
+    "129_A 2026-07-05",
+    "129_A 2026-07-17",
+    "129_A 2026-08-10",
+    "129_A 2026-08-22",
+    "129_A 2026-09-03",
+    "129_A 2026-09-15",
+    "129_A 2026-09-27",
+    "129_A 2026-10-09",
+    "129_A 2026-10-21"
+   ],
+   "like_for_like_pairs": [],
+   "status": "no_like_for_like_pair"
+  },
+  "S2": {
+   "n_validated_granules_found": 10,
+   "validated_crids": [
+    "P05036"
+   ],
+   "validated_granules": [
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_007_D_073_4005_DHDH_A_20261024T164220_20261024T164257_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-10-24",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_028_A_017_2005_DHDH_A_20261026T030757_20261026T030832_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-10-26",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_079_D_073_2005_DHDH_A_20261029T163400_20261029T163438_P05036_N_F_J_001",
+     "track": "079_D",
+     "date": "2026-10-29",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_007_D_073_4005_DHDH_A_20261105T164221_20261105T164258_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-11-05",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_028_A_017_2005_DHDH_A_20261107T030758_20261107T030833_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-11-07",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_079_D_073_2005_DHDH_A_20261110T163401_20261110T163438_P05036_N_F_J_001",
+     "track": "079_D",
+     "date": "2026-11-10",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_007_D_073_4005_DHDH_A_20261117T164221_20261117T164258_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-11-17",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_028_A_017_2005_DHDH_A_20261119T030758_20261119T030833_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-11-19",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_028_A_017_2005_DHDH_A_20261119T030758_20261119T030833_P05036_N_F_J_002",
+     "track": "028_A",
+     "date": "2026-11-19",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_079_D_073_2005_DHDH_A_20261122T163401_20261122T163439_P05036_N_F_J_001",
+     "track": "079_D",
+     "date": "2026-11-22",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    }
+   ],
+   "n_processed_provisional_granules": 16,
+   "provisional_crids": [
+    "P05023"
+   ],
+   "provisional_track_dates": [
+    "007_D 2026-06-26",
+    "007_D 2026-07-08",
+    "007_D 2026-07-20",
+    "007_D 2026-08-13",
+    "007_D 2026-08-25",
+    "007_D 2026-09-06",
+    "007_D 2026-09-18",
+    "007_D 2026-09-30",
+    "007_D 2026-10-12",
+    "028_A 2026-06-28",
+    "028_A 2026-07-10",
+    "028_A 2026-07-22",
+    "028_A 2026-08-15",
+    "028_A 2026-08-27",
+    "028_A 2026-09-20",
+    "028_A 2026-10-02"
+   ],
+   "like_for_like_pairs": [],
+   "status": "no_like_for_like_pair"
+  },
+  "S3": {
+   "n_validated_granules_found": 6,
+   "validated_crids": [
+    "P05036"
+   ],
+   "validated_granules": [
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_007_D_073_4005_DHDH_A_20261024T164220_20261024T164257_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-10-24",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_129_A_017_4005_DHDH_A_20261102T031617_20261102T031650_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-02",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_007_D_073_4005_DHDH_A_20261105T164221_20261105T164258_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-11-05",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_129_A_017_4005_DHDH_A_20261114T031617_20261114T031650_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-14",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_007_D_073_4005_DHDH_A_20261117T164221_20261117T164258_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-11-17",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_129_A_017_4005_DHDH_A_20261126T031618_20261126T031651_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-26",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    }
+   ],
+   "n_processed_provisional_granules": 19,
+   "provisional_crids": [
+    "P05023"
+   ],
+   "provisional_track_dates": [
+    "007_D 2026-06-26",
+    "007_D 2026-07-08",
+    "007_D 2026-07-20",
+    "007_D 2026-08-13",
+    "007_D 2026-08-25",
+    "007_D 2026-09-06",
+    "007_D 2026-09-18",
+    "007_D 2026-09-30",
+    "007_D 2026-10-12",
+    "129_A 2026-06-23",
+    "129_A 2026-07-05",
+    "129_A 2026-07-17",
+    "129_A 2026-08-10",
+    "129_A 2026-08-22",
+    "129_A 2026-09-03",
+    "129_A 2026-09-15",
+    "129_A 2026-09-27",
+    "129_A 2026-10-09",
+    "129_A 2026-10-21"
+   ],
+   "like_for_like_pairs": [],
+   "status": "no_like_for_like_pair"
+  },
+  "S4": {
+   "n_validated_granules_found": 10,
+   "validated_crids": [
+    "P05036"
+   ],
+   "validated_granules": [
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_007_D_073_4005_DHDH_A_20261024T164220_20261024T164257_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-10-24",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_028_A_017_2005_DHDH_A_20261026T030757_20261026T030832_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-10-26",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_034_129_A_017_4005_DHDH_A_20261102T031617_20261102T031650_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-02",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_007_D_073_4005_DHDH_A_20261105T164221_20261105T164258_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-11-05",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_028_A_017_2005_DHDH_A_20261107T030758_20261107T030833_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-11-07",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_035_129_A_017_4005_DHDH_A_20261114T031617_20261114T031650_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-14",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_007_D_073_4005_DHDH_A_20261117T164221_20261117T164258_P05036_N_F_J_001",
+     "track": "007_D",
+     "date": "2026-11-17",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_028_A_017_2005_DHDH_A_20261119T030758_20261119T030833_P05036_N_F_J_001",
+     "track": "028_A",
+     "date": "2026-11-19",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_028_A_017_2005_DHDH_A_20261119T030758_20261119T030833_P05036_N_F_J_002",
+     "track": "028_A",
+     "date": "2026-11-19",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    },
+    {
+     "granule": "NISAR_L2_PR_GCOV_036_129_A_017_4005_DHDH_A_20261126T031618_20261126T031651_P05036_N_F_J_001",
+     "track": "129_A",
+     "date": "2026-11-26",
+     "crid": "P05036",
+     "polarisation_code": "DHDH"
+    }
+   ],
+   "n_processed_provisional_granules": 26,
+   "provisional_crids": [
+    "P05023"
+   ],
+   "provisional_track_dates": [
+    "007_D 2026-06-26",
+    "007_D 2026-07-08",
+    "007_D 2026-07-20",
+    "007_D 2026-08-13",
+    "007_D 2026-08-25",
+    "007_D 2026-09-06",
+    "007_D 2026-09-18",
+    "007_D 2026-09-30",
+    "007_D 2026-10-12",
+    "028_A 2026-06-28",
+    "028_A 2026-07-10",
+    "028_A 2026-07-22",
+    "028_A 2026-08-15",
+    "028_A 2026-08-27",
+    "028_A 2026-09-20",
+    "028_A 2026-10-02",
+    "129_A 2026-06-23",
+    "129_A 2026-07-05",
+    "129_A 2026-07-17",
+    "129_A 2026-08-10",
+    "129_A 2026-08-22",
+    "129_A 2026-09-03",
+    "129_A 2026-09-15",
+    "129_A 2026-09-27",
+    "129_A 2026-10-09",
+    "129_A 2026-10-21"
+   ],
+   "like_for_like_pairs": [],
+   "status": "no_like_for_like_pair"
+  }
+ },
+ "any_like_for_like_pair_any_site": false,
+ "overall_status": "no_like_for_like_pair_any_site"
+}

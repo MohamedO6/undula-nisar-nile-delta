@@ -1,0 +1,93 @@
+{
+ "label": "POST HOC / exploratory (WP-C)",
+ "soilgrids": {
+  "S0": {
+   "status_code": 200,
+   "body_head": "{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[30.95,31.1]},\"properties\":{\"layers\":[{\"name\":\"clay\",\"unit_measure\":{\"d_factor\":10,\"mapped_units\":\"g/kg\",\"target_units\":\"%\",\"uncertainty_unit\":\"\"},\"depths\":[{\"range\":{\"top_depth\":0,\"bottom_depth\":5,\"unit_depth\":\"cm\"},\"label\":\"0-5cm\",\"values\":{\"mean\":null}},{\"range\":{\"top_depth\":5,\"bottom_depth\":15,\"unit_depth\":\"cm\"},\"label\":\"5-15cm\",\"values\":{\"mean\":null}},{\"range\":{\"top_depth\":15,\"bottom_depth\":30,\"unit_depth\":\"cm\"},\"label\":\"15-30cm\",\"values\":{\"mean\":null}}]},{\"name\":\"sand\",\"unit_measure\":{\"d_factor\":10,\"mapped_units\":\"g/kg\",\"target_units\":\"%\",\"uncertainty_unit\":\"\"},\"depths\":[{\"range\":{\"top_depth\":0,\"bottom_depth\":5,\"unit_depth\":\"cm\"},\"label\":\"0-5cm\",\"values\":{\"mean\":null}},{\"range\":{\"top_depth\":5,\"bottom_depth\":15,\"unit_depth\":\"c"
+  },
+  "S1": {
+   "error": "ReadTimeout: HTTPSConnectionPool(host='rest.isric.org', port=443): Read timed out. (read timeout=25)"
+  },
+  "S2": {
+   "error": "ReadTimeout: HTTPSConnectionPool(host='rest.isric.org', port=443): Read timed out. (read timeout=25)"
+  },
+  "S3": {
+   "error": "ReadTimeout: HTTPSConnectionPool(host='rest.isric.org', port=443): Read timed out. (read timeout=25)"
+  },
+  "S4": {
+   "error": "ReadTimeout: HTTPSConnectionPool(host='rest.isric.org', port=443): Read timed out. (read timeout=25)"
+  }
+ },
+ "elevation": {
+  "S0": {
+   "status_code": 200,
+   "grid_3x3_m": [
+    5.0,
+    4.0,
+    2.0,
+    4.0,
+    6.0,
+    4.0,
+    5.0,
+    3.0,
+    3.0
+   ]
+  },
+  "S1": {
+   "status_code": 200,
+   "grid_3x3_m": [
+    4.0,
+    4.0,
+    3.0,
+    3.0,
+    13.0,
+    15.0,
+    3.0,
+    6.0,
+    5.0
+   ]
+  },
+  "S2": {
+   "status_code": 200,
+   "grid_3x3_m": [
+    2.0,
+    0.0,
+    -1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "S3": {
+   "status_code": 200,
+   "grid_3x3_m": [
+    3.0,
+    3.0,
+    4.0,
+    1.0,
+    3.0,
+    3.0,
+    1.0,
+    2.0,
+    4.0
+   ]
+  },
+  "S4": {
+   "status_code": 200,
+   "grid_3x3_m": [
+    12.0,
+    11.0,
+    16.0,
+    10.0,
+    11.0,
+    11.0,
+    10.0,
+    17.0,
+    10.0
+   ]
+  }
+ }
+}

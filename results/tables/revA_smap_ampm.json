@@ -1,0 +1,246 @@
+{
+ "product": "SPL3SMP_E v006, 9 km EASE-Grid 2.0 (header of confounders_smap.csv)",
+ "rule": "sm_daily = sm_am where available, else sm_pm (AM-preferred); sm_node records node",
+ "note": "Light sensitivity only (WP-A): D2-style site-date covariate rebuilt as AM-only and PM-only on primary-track NISAR dates; NOT a D2 refit (WP-B owns D2). SMAP and NISAR dates rarely coincide with both nodes: AM and PM are available on largely disjoint days (2-3 d revisit), so AM-vs-PM contrasts rest on few paired dates and are reported with n.",
+ "sites": {
+  "S0": {
+   "n_pixels_window_nonzero": 6,
+   "on_primary_nisar_dates": {
+    "sm_am": {
+     "n_nisar_dates_available": 0,
+     "mean_on_nisar_dates": null
+    },
+    "sm_pm": {
+     "n_nisar_dates_available": 5,
+     "mean_on_nisar_dates": 0.12034255117177964
+    },
+    "sm_daily": {
+     "n_nisar_dates_available": 5,
+     "mean_on_nisar_dates": 0.12034255117177964
+    }
+   },
+   "sm_vs_regional_hh_db": {
+    "sm_am": {
+     "n": 0
+    },
+    "sm_pm": {
+     "n": 5,
+     "pearson_r_vs_regional_HH": -0.19302419152941533,
+     "spearman_rho_vs_regional_HH": -0.3
+    },
+    "sm_daily": {
+     "n": 5,
+     "pearson_r_vs_regional_HH": -0.19302419152941533,
+     "spearman_rho_vs_regional_HH": -0.3
+    }
+   },
+   "paired_am_pm": {
+    "n_dates_both_nodes_on_nisar_dates": 0,
+    "mean_am_minus_pm_paired": null
+   },
+   "full_season_daily_means_jun1_oct31": {
+    "sm_am": 0.1442792435908424,
+    "sm_pm": 0.11945735307893267,
+    "sm_daily": 0.13325724364055888
+   },
+   "full_season_n_days_available": {
+    "sm_am": 56,
+    "sm_pm": 54,
+    "sm_daily": 92
+   },
+   "full_season_am_minus_pm_unpaired_mean_diff": 0.024821890511909736
+  },
+  "S1": {
+   "n_pixels_window_nonzero": 9,
+   "on_primary_nisar_dates": {
+    "sm_am": {
+     "n_nisar_dates_available": 0,
+     "mean_on_nisar_dates": null
+    },
+    "sm_pm": {
+     "n_nisar_dates_available": 6,
+     "mean_on_nisar_dates": 0.11736564462383588
+    },
+    "sm_daily": {
+     "n_nisar_dates_available": 6,
+     "mean_on_nisar_dates": 0.11736564462383588
+    }
+   },
+   "sm_vs_regional_hh_db": {
+    "sm_am": {
+     "n": 0
+    },
+    "sm_pm": {
+     "n": 6,
+     "pearson_r_vs_regional_HH": -0.23415194443618279,
+     "spearman_rho_vs_regional_HH": -0.48571428571428577
+    },
+    "sm_daily": {
+     "n": 6,
+     "pearson_r_vs_regional_HH": -0.23415194443618279,
+     "spearman_rho_vs_regional_HH": -0.48571428571428577
+    }
+   },
+   "paired_am_pm": {
+    "n_dates_both_nodes_on_nisar_dates": 0,
+    "mean_am_minus_pm_paired": null
+   },
+   "full_season_daily_means_jun1_oct31": {
+    "sm_am": 0.14682982097330846,
+    "sm_pm": 0.12789259924781773,
+    "sm_daily": 0.13764457767019453
+   },
+   "full_season_n_days_available": {
+    "sm_am": 57,
+    "sm_pm": 53,
+    "sm_daily": 92
+   },
+   "full_season_am_minus_pm_unpaired_mean_diff": 0.018937221725490727
+  },
+  "S2": {
+   "n_pixels_window_nonzero": 6,
+   "on_primary_nisar_dates": {
+    "sm_am": {
+     "n_nisar_dates_available": 4,
+     "mean_on_nisar_dates": 0.14124112762510777
+    },
+    "sm_pm": {
+     "n_nisar_dates_available": 5,
+     "mean_on_nisar_dates": 0.14752628058195114
+    },
+    "sm_daily": {
+     "n_nisar_dates_available": 9,
+     "mean_on_nisar_dates": 0.14473287926779854
+    }
+   },
+   "sm_vs_regional_hh_db": {
+    "sm_am": {
+     "n": 4,
+     "pearson_r_vs_regional_HH": -0.664509094863155,
+     "spearman_rho_vs_regional_HH": -0.39999999999999997
+    },
+    "sm_pm": {
+     "n": 5,
+     "pearson_r_vs_regional_HH": -0.8439519688735593,
+     "spearman_rho_vs_regional_HH": -0.7
+    },
+    "sm_daily": {
+     "n": 9,
+     "pearson_r_vs_regional_HH": -0.758108356104315,
+     "spearman_rho_vs_regional_HH": -0.6666666666666667
+    }
+   },
+   "paired_am_pm": {
+    "n_dates_both_nodes_on_nisar_dates": 0,
+    "mean_am_minus_pm_paired": null
+   },
+   "full_season_daily_means_jun1_oct31": {
+    "sm_am": 0.17841255390330366,
+    "sm_pm": 0.16540389376836764,
+    "sm_daily": 0.16909168623387813
+   },
+   "full_season_n_days_available": {
+    "sm_am": 57,
+    "sm_pm": 71,
+    "sm_daily": 90
+   },
+   "full_season_am_minus_pm_unpaired_mean_diff": 0.013008660134936012
+  },
+  "S3": {
+   "n_pixels_window_nonzero": 4,
+   "on_primary_nisar_dates": {
+    "sm_am": {
+     "n_nisar_dates_available": 6,
+     "mean_on_nisar_dates": 0.16764600512882075
+    },
+    "sm_pm": {
+     "n_nisar_dates_available": 6,
+     "mean_on_nisar_dates": 0.1195782811070482
+    },
+    "sm_daily": {
+     "n_nisar_dates_available": 6,
+     "mean_on_nisar_dates": 0.16764600512882075
+    }
+   },
+   "sm_vs_regional_hh_db": {
+    "sm_am": {
+     "n": 6,
+     "pearson_r_vs_regional_HH": -0.2823096168993898,
+     "spearman_rho_vs_regional_HH": -0.14285714285714288
+    },
+    "sm_pm": {
+     "n": 6,
+     "pearson_r_vs_regional_HH": 0.18126395886416666,
+     "spearman_rho_vs_regional_HH": -0.2571428571428572
+    },
+    "sm_daily": {
+     "n": 6,
+     "pearson_r_vs_regional_HH": -0.2823096168993898,
+     "spearman_rho_vs_regional_HH": -0.14285714285714288
+    }
+   },
+   "paired_am_pm": {
+    "n_dates_both_nodes_on_nisar_dates": 6,
+    "mean_am_minus_pm_paired": 0.04806772402177254
+   },
+   "full_season_daily_means_jun1_oct31": {
+    "sm_am": 0.14031299375193684,
+    "sm_pm": 0.11465732346254366,
+    "sm_daily": 0.13412026908769403
+   },
+   "full_season_n_days_available": {
+    "sm_am": 76,
+    "sm_pm": 54,
+    "sm_daily": 93
+   },
+   "full_season_am_minus_pm_unpaired_mean_diff": 0.02565567028939318
+  },
+  "S4": {
+   "n_pixels_window_nonzero": 6,
+   "on_primary_nisar_dates": {
+    "sm_am": {
+     "n_nisar_dates_available": 0,
+     "mean_on_nisar_dates": null
+    },
+    "sm_pm": {
+     "n_nisar_dates_available": 4,
+     "mean_on_nisar_dates": 0.04776330757886171
+    },
+    "sm_daily": {
+     "n_nisar_dates_available": 4,
+     "mean_on_nisar_dates": 0.04776330757886171
+    }
+   },
+   "sm_vs_regional_hh_db": {
+    "sm_am": {
+     "n": 0
+    },
+    "sm_pm": {
+     "n": 4,
+     "pearson_r_vs_regional_HH": 0.9850042772188226,
+     "spearman_rho_vs_regional_HH": 1.0
+    },
+    "sm_daily": {
+     "n": 4,
+     "pearson_r_vs_regional_HH": 0.9850042772188226,
+     "spearman_rho_vs_regional_HH": 1.0
+    }
+   },
+   "paired_am_pm": {
+    "n_dates_both_nodes_on_nisar_dates": 0,
+    "mean_am_minus_pm_paired": null
+   },
+   "full_season_daily_means_jun1_oct31": {
+    "sm_am": 0.042600767654285096,
+    "sm_pm": 0.04355987561866641,
+    "sm_daily": 0.04372649717455109
+   },
+   "full_season_n_days_available": {
+    "sm_am": 57,
+    "sm_pm": 50,
+    "sm_daily": 90
+   },
+   "full_season_am_minus_pm_unpaired_mean_diff": -0.0009591079643813116
+  }
+ }
+}
