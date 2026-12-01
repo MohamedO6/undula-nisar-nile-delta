@@ -1,0 +1,446 @@
+{
+ "D1_ratio_trajectories_by_stratum": {
+  "low_rice": {
+   "rvi": {
+    "n_blocks": 33,
+    "median_rho": -0.5393939393939393,
+    "random_effects_rho": -0.3633990127458947,
+    "random_effects_95ci": [
+     -0.6263214034772331,
+     -0.02624710168922389
+    ],
+    "tau2_fisher_z": 0.9264896720893886
+   },
+   "hv_db": {
+    "n_blocks": 33,
+    "median_rho": 0.5757575757575757,
+    "random_effects_rho": 0.6122797256836142,
+    "random_effects_95ci": [
+     0.503162607717337,
+     0.7021802618432996
+    ],
+    "tau2_fisher_z": 0.06477416177945065
+   },
+   "hh_db": {
+    "n_blocks": 33,
+    "median_rho": 0.6333333333333333,
+    "random_effects_rho": 0.606086385304419,
+    "random_effects_95ci": [
+     0.5091692787003057,
+     0.6878251850593189
+    ],
+    "tau2_fisher_z": 0.01881705712883375
+   },
+   "trajectory_median": {
+    "2026-06-23": {
+     "hh_db": -9.251,
+     "hv_db": -17.267,
+     "rvi": 0.59
+    },
+    "2026-07-05": {
+     "hh_db": -8.953,
+     "hv_db": -17.218,
+     "rvi": 0.543
+    },
+    "2026-07-17": {
+     "hh_db": -8.83,
+     "hv_db": -16.769,
+     "rvi": 0.557
+    },
+    "2026-08-10": {
+     "hh_db": -7.2,
+     "hv_db": -15.795,
+     "rvi": 0.477
+    },
+    "2026-08-22": {
+     "hh_db": -7.126,
+     "hv_db": -15.921,
+     "rvi": 0.444
+    },
+    "2026-09-03": {
+     "hh_db": -7.338,
+     "hv_db": -16.461,
+     "rvi": 0.457
+    },
+    "2026-09-15": {
+     "hh_db": -7.6,
+     "hv_db": -16.338,
+     "rvi": 0.507
+    },
+    "2026-09-27": {
+     "hh_db": -8.714,
+     "hv_db": -16.847,
+     "rvi": 0.579
+    },
+    "2026-10-09": {
+     "hh_db": -9.497,
+     "hv_db": -17.121,
+     "rvi": 0.6
+    },
+    "2026-10-21": {
+     "hh_db": -9.094,
+     "hv_db": -16.645,
+     "rvi": 0.596
+    }
+   },
+   "n_blocks": 33
+  },
+  "mixed": {
+   "rvi": {
+    "n_blocks": 74,
+    "median_rho": -0.6181818181818182,
+    "random_effects_rho": -0.45611617878360855,
+    "random_effects_95ci": [
+     -0.6152216189801576,
+     -0.26130860482141943
+    ],
+    "tau2_fisher_z": 0.8252094097693206
+   },
+   "hv_db": {
+    "n_blocks": 74,
+    "median_rho": 0.5856060606060606,
+    "random_effects_rho": 0.5821937068073636,
+    "random_effects_95ci": [
+     0.5125510637961054,
+     0.6442267595848034
+    ],
+    "tau2_fisher_z": 0.04259696723030628
+   },
+   "hh_db": {
+    "n_blocks": 74,
+    "median_rho": 0.7212121212121211,
+    "random_effects_rho": 0.7011457325206402,
+    "random_effects_95ci": [
+     0.6537437728144733,
+     0.7430666361951835
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "trajectory_median": {
+    "2026-06-23": {
+     "hh_db": -9.645,
+     "hv_db": -17.635,
+     "rvi": 0.579
+    },
+    "2026-07-05": {
+     "hh_db": -9.196,
+     "hv_db": -17.468,
+     "rvi": 0.551
+    },
+    "2026-07-17": {
+     "hh_db": -8.754,
+     "hv_db": -17.086,
+     "rvi": 0.556
+    },
+    "2026-08-10": {
+     "hh_db": -7.264,
+     "hv_db": -15.952,
+     "rvi": 0.524
+    },
+    "2026-08-22": {
+     "hh_db": -7.362,
+     "hv_db": -16.048,
+     "rvi": 0.494
+    },
+    "2026-09-03": {
+     "hh_db": -7.601,
+     "hv_db": -16.387,
+     "rvi": 0.482
+    },
+    "2026-09-15": {
+     "hh_db": -7.767,
+     "hv_db": -16.274,
+     "rvi": 0.508
+    },
+    "2026-09-27": {
+     "hh_db": -8.76,
+     "hv_db": -17.079,
+     "rvi": 0.551
+    },
+    "2026-10-09": {
+     "hh_db": -9.099,
+     "hv_db": -17.332,
+     "rvi": 0.592
+    },
+    "2026-10-21": {
+     "hh_db": -8.871,
+     "hv_db": -16.765,
+     "rvi": 0.576
+    }
+   },
+   "n_blocks": 74
+  },
+  "rice_dominant": {
+   "rvi": {
+    "n_blocks": 211,
+    "median_rho": -0.7575757575757575,
+    "random_effects_rho": -0.6277447570198877,
+    "random_effects_95ci": [
+     -0.6928505958429669,
+     -0.5524867551625944
+    ],
+    "tau2_fisher_z": 0.5852854897198678
+   },
+   "hv_db": {
+    "n_blocks": 211,
+    "median_rho": 0.5333333333333333,
+    "random_effects_rho": 0.5597926447066213,
+    "random_effects_95ci": [
+     0.5199506138823037,
+     0.5972042578148884
+    ],
+    "tau2_fisher_z": 0.02416983919131809
+   },
+   "hh_db": {
+    "n_blocks": 211,
+    "median_rho": 0.7212121212121211,
+    "random_effects_rho": 0.7167389423634901,
+    "random_effects_95ci": [
+     0.6904042679151887,
+     0.7411765342673827
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "trajectory_median": {
+    "2026-06-23": {
+     "hh_db": -10.781,
+     "hv_db": -18.804,
+     "rvi": 0.567
+    },
+    "2026-07-05": {
+     "hh_db": -10.289,
+     "hv_db": -18.971,
+     "rvi": 0.524
+    },
+    "2026-07-17": {
+     "hh_db": -9.723,
+     "hv_db": -18.474,
+     "rvi": 0.537
+    },
+    "2026-08-10": {
+     "hh_db": -7.921,
+     "hv_db": -17.157,
+     "rvi": 0.46
+    },
+    "2026-08-22": {
+     "hh_db": -7.602,
+     "hv_db": -16.963,
+     "rvi": 0.422
+    },
+    "2026-09-03": {
+     "hh_db": -7.768,
+     "hv_db": -17.01,
+     "rvi": 0.433
+    },
+    "2026-09-15": {
+     "hh_db": -8.102,
+     "hv_db": -16.915,
+     "rvi": 0.474
+    },
+    "2026-09-27": {
+     "hh_db": -9.232,
+     "hv_db": -17.446,
+     "rvi": 0.555
+    },
+    "2026-10-09": {
+     "hh_db": -9.792,
+     "hv_db": -17.757,
+     "rvi": 0.585
+    },
+    "2026-10-21": {
+     "hh_db": -9.469,
+     "hv_db": -17.382,
+     "rvi": 0.567
+    }
+   },
+   "n_blocks": 211
+  }
+ },
+ "D2_moisture_attenuation": {
+  "status": "fitted",
+  "n_block_dates": 1908,
+  "hv_db": {
+   "beta_unadjusted": -0.012344284403439777,
+   "beta_adjusted": 0.00016473408944741092,
+   "attenuation_frac": 1.0133449687372325
+  },
+  "hh_db": {
+   "beta_unadjusted": 0.07227144252992844,
+   "beta_adjusted": 0.02386996492116626,
+   "attenuation_frac": 0.6697178846086899,
+   "attenuation_bootstrap_95ci": [
+    0.31973094236014343,
+    0.8441992223711321
+   ],
+   "n_boot_ok": 60
+  },
+  "note": "Attenuation/consistency test at site-date level (SMAP 9 km); NOT proof of mediation (audit M5). Irrigation is unobserved."
+ },
+ "D3_flooding_window": {
+  "status": "bounded_consistency_only_left_censored",
+  "window_dates": [
+   "2026-06-23",
+   "2026-07-05"
+  ],
+  "mean_hh_excess_in_window_db": -0.8596538419692705,
+  "mean_hh_excess_outside_db": 0.22365839784896535,
+  "n_rice_blocks": 211,
+  "shift_-15d": -0.9459945187554584,
+  "shift_+15d": -1.3048580878565994,
+  "in_minus_out_db": -1.0833122398182358
+ },
+ "D5_non_crop_controls": {
+  "water": {
+   "n_blocks": 1,
+   "rvi_regional_range": NaN,
+   "rvi_ndvi_e1": {},
+   "fail": false
+  },
+  "urban": {
+   "n_blocks": 266,
+   "rvi_regional_range": 0.09115305207982582,
+   "rvi_ndvi_e1": {
+    "n_blocks": 34,
+    "median_rho": -0.10303030303030303,
+    "random_effects_rho": -0.1312944690823402,
+    "random_effects_95ci": [
+     -0.25935606158764796,
+     0.0013043095827507728
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "fail": false
+  }
+ },
+ "D6_wcm_term_shares": {
+  "low_rice": {
+   "hv_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.9999997405010885,
+     0.0013341009343042947,
+     0.023986066641592117,
+     2.796351234366325e-32
+    ],
+    "peak_veg_share": 0.052574482540692975,
+    "peak_soil_share": 0.947425517459307,
+    "rmse": 0.009589911644556273
+   },
+   "hh_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.0114224335551265,
+     0.3207372736459733,
+     0.16633740898772972,
+     6.317300434038211e-15
+    ],
+    "peak_veg_share": 0.5445055320430684,
+    "peak_soil_share": 0.4554944679569316,
+    "rmse": 0.18719826146945953
+   }
+  },
+  "mixed": {
+   "hv_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.9999999999623905,
+     0.0019506815962975663,
+     0.02243123670362373,
+     5.0932599430935915e-45
+    ],
+    "peak_veg_share": 0.009597050589595814,
+    "peak_soil_share": 0.9904029494104041,
+    "rmse": 0.008174126954834918
+   },
+   "hh_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.999999864114531,
+     0.0787984932418125,
+     0.1463897041996261,
+     4.609576292575784e-31
+    ],
+    "peak_veg_share": 0.05744943443931084,
+    "peak_soil_share": 0.9425505655606892,
+    "rmse": 0.13814931670640015
+   }
+  },
+  "rice_dominant": {
+   "hv_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.9999999999412972,
+     0.0031429904134623985,
+     0.016601654060781304,
+     6.238962653096115e-99
+    ],
+    "peak_veg_share": 0.16591318122846022,
+    "peak_soil_share": 0.8340868187715399,
+    "rmse": 0.006052087917975153
+   },
+   "hh_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.9999999198853349,
+     0.07004282387985371,
+     0.12812226129362173,
+     4.865573564170105e-28
+    ],
+    "peak_veg_share": 0.3748951299612364,
+    "peak_soil_share": 0.6251048700387636,
+    "rmse": 0.15934984965892773
+   }
+  },
+  "_identifiability": "NDVI is a VWC proxy and SM is site-date level; parameter intervals are wide by construction. D6 is exploratory; if veg/soil shares are near 0.5 or fits fail, D6 is recorded as inconclusive."
+ },
+ "decision_table": {
+  "checks": {
+   "rvi_down_rice_only": false,
+   "rvi_down_all_strata": true,
+   "rvi_up_nonrice_down_rice": false,
+   "d3_hh_excess_in_window": false,
+   "d2_hh_attenuation_ge50": true,
+   "d2_hh_attenuation_partial_20_50": false,
+   "d2_hv_robust_lt20": false,
+   "d6_soil_dominant": true,
+   "d5_controls_fail": false
+  },
+  "conclusion": "Row 2: The seasonal L-band signal is substantially soil-moisture/irrigation-driven; NDVI agreement is partly a shared-seasonality artefact \u2014 report as such."
+ },
+ "D4_band_comparison": {
+  "status": "see paired_benchmark + D1 trajectories",
+  "l_band_rvi_by_stratum": {
+   "low_rice": {
+    "n_blocks": 33,
+    "median_rho": -0.5393939393939393,
+    "random_effects_rho": -0.3633990127458947,
+    "random_effects_95ci": [
+     -0.6263214034772331,
+     -0.02624710168922389
+    ],
+    "tau2_fisher_z": 0.9264896720893886
+   },
+   "mixed": {
+    "n_blocks": 74,
+    "median_rho": -0.6181818181818182,
+    "random_effects_rho": -0.45611617878360855,
+    "random_effects_95ci": [
+     -0.6152216189801576,
+     -0.26130860482141943
+    ],
+    "tau2_fisher_z": 0.8252094097693206
+   },
+   "rice_dominant": {
+    "n_blocks": 211,
+    "median_rho": -0.7575757575757575,
+    "random_effects_rho": -0.6277447570198877,
+    "random_effects_95ci": [
+     -0.6928505958429669,
+     -0.5524867551625944
+    ],
+    "tau2_fisher_z": 0.5852854897198678
+   }
+  },
+  "paired_benchmark_status": "too_few_paired_blocks"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "site": "S0",
+ "plan_item": "Analysis Plan v2.0 item 11",
+ "validated_short_name": "NISAR_L2_GCOV_V1",
+ "target": {
+  "track": "129_A",
+  "date": "2026-10-21"
+ },
+ "validated_granules_over_site_oct_nov_2026": [
+  {
+   "granule": "NISAR_L2_PR_GCOV_034_007_D_073_4005_DHDH_A_20261024T164220_20261024T164257_P05036_N_F_J_001",
+   "track": "007_D",
+   "date": "2026-10-24",
+   "crid": "P05036"
+  },
+  {
+   "granule": "NISAR_L2_PR_GCOV_034_028_A_017_2005_DHDH_A_20261026T030757_20261026T030832_P05036_N_F_J_001",
+   "track": "028_A",
+   "date": "2026-10-26",
+   "crid": "P05036"
+  },
+  {
+   "granule": "NISAR_L2_PR_GCOV_034_129_A_017_4005_DHDH_A_20261102T031617_20261102T031650_P05036_N_F_J_001",
+   "track": "129_A",
+   "date": "2026-11-02",
+   "crid": "P05036"
+  },
+  {
+   "granule": "NISAR_L2_PR_GCOV_035_007_D_073_4005_DHDH_A_20261105T164221_20261105T164258_P05036_N_F_J_001",
+   "track": "007_D",
+   "date": "2026-11-05",
+   "crid": "P05036"
+  },
+  {
+   "granule": "NISAR_L2_PR_GCOV_035_028_A_017_2005_DHDH_A_20261107T030758_20261107T030833_P05036_N_F_J_001",
+   "track": "028_A",
+   "date": "2026-11-07",
+   "crid": "P05036"
+  },
+  {
+   "granule": "NISAR_L2_PR_GCOV_035_129_A_017_4005_DHDH_A_20261114T031617_20261114T031650_P05036_N_F_J_001",
+   "track": "129_A",
+   "date": "2026-11-14",
+   "crid": "P05036"
+  },
+  {
+   "granule": "NISAR_L2_PR_GCOV_036_007_D_073_4005_DHDH_A_20261117T164221_20261117T164258_P05036_N_F_J_001",
+   "track": "007_D",
+   "date": "2026-11-17",
+   "crid": "P05036"
+  },
+  {
+   "granule": "NISAR_L2_PR_GCOV_036_028_A_017_2005_DHDH_A_20261119T030758_20261119T030833_P05036_N_F_J_001",
+   "track": "028_A",
+   "date": "2026-11-19",
+   "crid": "P05036"
+  },
+  {
+   "granule": "NISAR_L2_PR_GCOV_036_028_A_017_2005_DHDH_A_20261119T030758_20261119T030833_P05036_N_F_J_002",
+   "track": "028_A",
+   "date": "2026-11-19",
+   "crid": "P05036"
+  },
+  {
+   "granule": "NISAR_L2_PR_GCOV_036_129_A_017_4005_DHDH_A_20261126T031618_20261126T031651_P05036_N_F_J_001",
+   "track": "129_A",
+   "date": "2026-11-26",
+   "crid": "P05036"
+  }
+ ],
+ "validated_129A_on_2026-10-21_exists": false,
+ "like_for_like_pairs": [],
+ "status": "no_like_for_like_pair",
+ "limitation_sentence": "The seasonal analysis uses Provisional GCOV throughout: no Validated granule shares a track and acquisition date with any processed Provisional granule over the study window (Validated coverage of the window begins after the final Provisional acquisition), so a like-for-like Provisional-vs-Validated comparison is not possible for summer 2026; product-maturity effects therefore cannot be bounded empirically in this study and are carried as a stated limitation."
+}

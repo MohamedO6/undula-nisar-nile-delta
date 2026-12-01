@@ -1,0 +1,347 @@
+{
+ "site": "S1",
+ "status": null,
+ "analysis_set_flow": {
+  "gross_blocks_window": 1600,
+  "primary_track": "129_A",
+  "blocks_with_matched_dates": 1600,
+  "blocks_cropland_ge50": 1259,
+  "blocks_crop_panel": 318,
+  "blocks_primary_panel_ge4dates": 318,
+  "block_dates_primary": 3180,
+  "dates_primary": 10
+ },
+ "E1_hv_db": {
+  "n_blocks": 318,
+  "median_rho": 0.5507575757575758,
+  "random_effects_rho": 0.5706519791225383,
+  "random_effects_95ci": [
+   0.5382129193481262,
+   0.6014027890864225
+  ],
+  "tau2_fisher_z": 0.03203957296156725,
+  "superblock_bootstrap_95ci_median": [
+   0.5098484848484848,
+   0.5915584415584416
+  ]
+ },
+ "E1_hh_db": {
+  "n_blocks": 318,
+  "median_rho": 0.709090909090909,
+  "random_effects_rho": 0.7030596682459748,
+  "random_effects_95ci": [
+   0.6809197492139445,
+   0.7239156890299026
+  ],
+  "tau2_fisher_z": 0.0,
+  "superblock_bootstrap_95ci_median": [
+   0.6666666666666667,
+   0.7333333333333332
+  ]
+ },
+ "E1_rvi": {
+  "n_blocks": 318,
+  "median_rho": -0.709090909090909,
+  "random_effects_rho": -0.5673317572242038,
+  "random_effects_95ci": [
+   -0.6316933102916024,
+   -0.4952025714446262
+  ],
+  "tau2_fisher_z": 0.688211507014769,
+  "superblock_bootstrap_95ci_median": [
+   -0.7818181818181817,
+   -0.6
+  ]
+ },
+ "E1_double_anomaly_hv_db": {
+  "n_blocks": 318,
+  "median_rho": 0.2121212121212121,
+  "random_effects_rho": 0.22668276419299063,
+  "random_effects_95ci": [
+   0.1682511020089973,
+   0.28352700134002917
+  ],
+  "tau2_fisher_z": 0.15622516686546023,
+  "pooled_anomaly_spearman": 0.243465262425497,
+  "n_block_dates": 3081
+ },
+ "paired_benchmark_s1": {
+  "status": "too_few_paired_blocks",
+  "n": 0
+ }
+}
+{
+ "site": "S2",
+ "status": null,
+ "analysis_set_flow": {
+  "gross_blocks_window": 1600,
+  "primary_track": "007_D",
+  "blocks_with_matched_dates": 1600,
+  "blocks_cropland_ge50": 1299,
+  "blocks_crop_panel": 1188,
+  "blocks_primary_panel_ge4dates": 1188,
+  "block_dates_primary": 10692,
+  "dates_primary": 9
+ },
+ "E1_hv_db": {
+  "n_blocks": 1187,
+  "median_rho": 0.5333333333333333,
+  "random_effects_rho": 0.5210281884743995,
+  "random_effects_95ci": [
+   0.5027322425876982,
+   0.5388575453115595
+  ],
+  "tau2_fisher_z": 0.0,
+  "superblock_bootstrap_95ci_median": [
+   0.5,
+   0.5666666666666667
+  ]
+ },
+ "E1_hh_db": {
+  "n_blocks": 1187,
+  "median_rho": 0.4666666666666666,
+  "random_effects_rho": 0.4572924773466779,
+  "random_effects_95ci": [
+   0.43746074001570057,
+   0.4766795981863744
+  ],
+  "tau2_fisher_z": 0.0,
+  "superblock_bootstrap_95ci_median": [
+   0.4285714285714286,
+   0.5166666666666667
+  ]
+ },
+ "E1_rvi": {
+  "n_blocks": 1187,
+  "median_rho": -0.3,
+  "random_effects_rho": -0.23214979352394993,
+  "random_effects_95ci": [
+   -0.2667533846640892,
+   -0.1969484256675581
+  ],
+  "tau2_fisher_z": 0.2285172485339382,
+  "superblock_bootstrap_95ci_median": [
+   -0.38095238095238104,
+   -0.2142857142857143
+  ]
+ },
+ "E1_double_anomaly_hv_db": {
+  "n_blocks": 1185,
+  "median_rho": 0.3571428571428572,
+  "random_effects_rho": 0.3733568136898063,
+  "random_effects_95ci": [
+   0.34608927593940125,
+   0.3999941390925184
+  ],
+  "tau2_fisher_z": 0.11117567332975666,
+  "pooled_anomaly_spearman": 0.3613352744230297,
+  "n_block_dates": 9816
+ },
+ "paired_benchmark_s1": {
+  "status": "paired",
+  "n_paired_blocks": 518,
+  "n_paired_block_dates": 10692,
+  "paired_optical_dates": [
+   "2026-06-26",
+   "2026-07-08",
+   "2026-07-21",
+   "2026-08-15",
+   "2026-08-25",
+   "2026-09-06",
+   "2026-09-19",
+   "2026-09-29",
+   "2026-10-14"
+  ],
+  "nisar_hv_median_rho": 0.5166666666666667,
+  "s1_vh_median_rho": 0.3,
+  "paired_fisher_z_diff_mean": 0.23221498192192255,
+  "paired_fisher_z_diff_bootstrap_95ci": [
+   0.16815188825139268,
+   0.299316685500825
+  ],
+  "note": "Positive diff = NISAR HV tracks NDVI more strongly than Sentinel-1 VH on identical block-dates. Geometry: this variant uses the as-processed Sentinel-1 series (first item per date, all dates) and is the labelled sensitivity of Analysis Plan v2.0 item 4; the confirmatory primary-geometry benchmark is computed by src/05c_pooled_analysis.py. NISAR: frozen primary track only."
+ }
+}
+{
+ "site": "S3",
+ "status": null,
+ "analysis_set_flow": {
+  "gross_blocks_window": 1600,
+  "primary_track": "129_A",
+  "blocks_with_matched_dates": 1600,
+  "blocks_cropland_ge50": 1496,
+  "blocks_crop_panel": 1488,
+  "blocks_primary_panel_ge4dates": 1488,
+  "block_dates_primary": 14880,
+  "dates_primary": 10
+ },
+ "E1_hv_db": {
+  "n_blocks": 1488,
+  "median_rho": 0.65,
+  "random_effects_rho": 0.6524208741493572,
+  "random_effects_95ci": [
+   0.6407460217223421,
+   0.6637940668846322
+  ],
+  "tau2_fisher_z": 0.0,
+  "superblock_bootstrap_95ci_median": [
+   0.6242424242424242,
+   0.6727272727272726
+  ]
+ },
+ "E1_hh_db": {
+  "n_blocks": 1485,
+  "median_rho": 0.8333333333333333,
+  "random_effects_rho": 0.8261791964754469,
+  "random_effects_95ci": [
+   0.8181582718553287,
+   0.833878648925009
+  ],
+  "tau2_fisher_z": 0.08050667512305482,
+  "superblock_bootstrap_95ci_median": [
+   0.8181818181818182,
+   0.8424242424242423
+  ]
+ },
+ "E1_rvi": {
+  "n_blocks": 1483,
+  "median_rho": -0.7142857142857144,
+  "random_effects_rho": -0.6599642176434051,
+  "random_effects_95ci": [
+   -0.6820009659010601,
+   -0.6367301796963443
+  ],
+  "tau2_fisher_z": 0.46354128948223905,
+  "superblock_bootstrap_95ci_median": [
+   -0.7696969696969697,
+   -0.6484848484848483
+  ]
+ },
+ "E1_double_anomaly_hv_db": {
+  "n_blocks": 1487,
+  "median_rho": 0.5393939393939393,
+  "random_effects_rho": 0.523414170971876,
+  "random_effects_95ci": [
+   0.505639298223796,
+   0.5407448838832706
+  ],
+  "tau2_fisher_z": 0.06989343234052783,
+  "pooled_anomaly_spearman": 0.5234554239097741,
+  "n_block_dates": 14007
+ },
+ "paired_benchmark_s1": {
+  "status": "paired",
+  "n_paired_blocks": 722,
+  "n_paired_block_dates": 14880,
+  "paired_optical_dates": [
+   "2026-06-24",
+   "2026-07-04",
+   "2026-07-19",
+   "2026-08-10",
+   "2026-08-23",
+   "2026-09-02",
+   "2026-09-17",
+   "2026-09-27",
+   "2026-10-09",
+   "2026-10-22"
+  ],
+  "nisar_hv_median_rho": 0.6363636363636362,
+  "s1_vh_median_rho": 0.6242424242424242,
+  "paired_fisher_z_diff_mean": 0.04157967821270302,
+  "paired_fisher_z_diff_bootstrap_95ci": [
+   0.0004941759076257763,
+   0.07925762925884848
+  ],
+  "note": "Positive diff = NISAR HV tracks NDVI more strongly than Sentinel-1 VH on identical block-dates. Geometry: this variant uses the as-processed Sentinel-1 series (first item per date, all dates) and is the labelled sensitivity of Analysis Plan v2.0 item 4; the confirmatory primary-geometry benchmark is computed by src/05c_pooled_analysis.py. NISAR: frozen primary track only."
+ }
+}
+{
+ "site": "S4",
+ "status": null,
+ "analysis_set_flow": {
+  "gross_blocks_window": 1600,
+  "primary_track": "129_A",
+  "blocks_with_matched_dates": 1600,
+  "blocks_cropland_ge50": 1286,
+  "blocks_crop_panel": 1286,
+  "blocks_primary_panel_ge4dates": 1286,
+  "block_dates_primary": 12860,
+  "dates_primary": 10
+ },
+ "E1_hv_db": {
+  "n_blocks": 1286,
+  "median_rho": 0.7696969696969697,
+  "random_effects_rho": 0.7734140935461695,
+  "random_effects_95ci": [
+   0.7647799568462278,
+   0.7817704911333723
+  ],
+  "tau2_fisher_z": 0.0,
+  "superblock_bootstrap_95ci_median": [
+   0.7575757575757575,
+   0.7818181818181817
+  ]
+ },
+ "E1_hh_db": {
+  "n_blocks": 1286,
+  "median_rho": 0.6727272727272726,
+  "random_effects_rho": 0.6747356310241456,
+  "random_effects_95ci": [
+   0.6630557407962328,
+   0.6860870702594185
+  ],
+  "tau2_fisher_z": 0.0,
+  "superblock_bootstrap_95ci_median": [
+   0.65,
+   0.6969696969696969
+  ]
+ },
+ "E1_rvi": {
+  "n_blocks": 1286,
+  "median_rho": 0.6848484848484848,
+  "random_effects_rho": 0.6774405751213526,
+  "random_effects_95ci": [
+   0.6658384357383996,
+   0.6887151604515547
+  ],
+  "tau2_fisher_z": 0.0,
+  "superblock_bootstrap_95ci_median": [
+   0.6666666666666667,
+   0.6969696969696969
+  ]
+ },
+ "E1_double_anomaly_hv_db": {
+  "n_blocks": 1285,
+  "median_rho": 0.6363636363636362,
+  "random_effects_rho": 0.6515269340278608,
+  "random_effects_95ci": [
+   0.6370767161474623,
+   0.6655193530653695
+  ],
+  "tau2_fisher_z": 0.054401074289634636,
+  "pooled_anomaly_spearman": 0.6241918223068507,
+  "n_block_dates": 12455
+ },
+ "paired_benchmark_s1": {
+  "status": "paired",
+  "n_paired_blocks": 649,
+  "n_paired_block_dates": 4671,
+  "paired_optical_dates": [
+   "2026-07-04",
+   "2026-07-16",
+   "2026-08-10",
+   "2026-08-23",
+   "2026-09-02",
+   "2026-09-14",
+   "2026-10-22"
+  ],
+  "nisar_hv_median_rho": 0.5,
+  "s1_vh_median_rho": 0.7,
+  "paired_fisher_z_diff_mean": -0.38158396259042604,
+  "paired_fisher_z_diff_bootstrap_95ci": [
+   -0.42547476776874016,
+   -0.33931865638333214
+  ],
+  "note": "Positive diff = NISAR HV tracks NDVI more strongly than Sentinel-1 VH on identical block-dates. Geometry: this variant uses the as-processed Sentinel-1 series (first item per date, all dates) and is the labelled sensitivity of Analysis Plan v2.0 item 4; the confirmatory primary-geometry benchmark is computed by src/05c_pooled_analysis.py. NISAR: frozen primary track only."
+ }
+}

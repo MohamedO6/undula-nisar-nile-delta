@@ -1,0 +1,287 @@
+{
+ "site": "S2",
+ "sensor": "nisar",
+ "analysis_set_flow": {
+  "gross_blocks_window": 1600,
+  "primary_track": "007_D",
+  "blocks_with_matched_dates": 1600,
+  "blocks_cropland_ge50": 1299,
+  "blocks_crop_panel": 1188,
+  "blocks_primary_panel_ge4dates": 1188,
+  "block_dates_primary": 10692,
+  "dates_primary": 9
+ },
+ "primary_track": "007_D",
+ "E1_hv_db": {
+  "n_blocks": 1187,
+  "median_rho": 0.5333333333333333,
+  "random_effects_rho": 0.5210281884743995,
+  "random_effects_95ci": [
+   0.5027322425876982,
+   0.5388575453115595
+  ],
+  "tau2_fisher_z": 0.0,
+  "superblock_bootstrap_95ci_median": [
+   0.5,
+   0.5666666666666667
+  ]
+ },
+ "E1_double_anomaly_hv_db": {
+  "n_blocks": 1185,
+  "median_rho": 0.3571428571428572,
+  "random_effects_rho": 0.3733568136898063,
+  "random_effects_95ci": [
+   0.34608927593940125,
+   0.3999941390925184
+  ],
+  "tau2_fisher_z": 0.11117567332975666,
+  "pooled_anomaly_spearman": 0.3613352744230297,
+  "n_block_dates": 9816
+ },
+ "E3_hv_db": {
+  "per_date": {
+   "2026-06-26": 0.048421602725661615,
+   "2026-07-08": 0.02983920684880988,
+   "2026-07-20": -0.06347628697744402,
+   "2026-08-13": -0.10017870452162529,
+   "2026-08-25": 0.04559840172004948,
+   "2026-09-06": 0.1336063582732456,
+   "2026-09-18": 0.32274703827164913,
+   "2026-09-30": 0.5054166427292145,
+   "2026-10-12": 0.5211638413864945
+  },
+  "early": {
+   "n_dates": 3,
+   "median_rho": 0.02983920684880988
+  },
+  "mid": {
+   "n_dates": 3,
+   "median_rho": 0.04559840172004948
+  },
+  "late": {
+   "n_dates": 3,
+   "median_rho": 0.5054166427292145
+  },
+  "overall_median_rho": 0.048421602725661615
+ },
+ "E1_hh_db": {
+  "n_blocks": 1187,
+  "median_rho": 0.4666666666666666,
+  "random_effects_rho": 0.4572924773466779,
+  "random_effects_95ci": [
+   0.43746074001570057,
+   0.4766795981863744
+  ],
+  "tau2_fisher_z": 0.0,
+  "superblock_bootstrap_95ci_median": [
+   0.4285714285714286,
+   0.5166666666666667
+  ]
+ },
+ "E1_double_anomaly_hh_db": {
+  "n_blocks": 1188,
+  "median_rho": 0.4047619047619048,
+  "random_effects_rho": 0.41105520171178295,
+  "random_effects_95ci": [
+   0.38491154525781635,
+   0.43653975277303014
+  ],
+  "tau2_fisher_z": 0.10694547257758652,
+  "pooled_anomaly_spearman": 0.39724275041056367,
+  "n_block_dates": 9816
+ },
+ "E3_hh_db": {
+  "per_date": {
+   "2026-06-26": -0.03677509957672653,
+   "2026-07-08": -0.05862584823459344,
+   "2026-07-20": -0.05658827070305323,
+   "2026-08-13": -0.10885672789950172,
+   "2026-08-25": -0.08900206745911506,
+   "2026-09-06": 0.04244267244717598,
+   "2026-09-18": 0.2505317485646146,
+   "2026-09-30": 0.26605987466602216,
+   "2026-10-12": 0.27192087696798456
+  },
+  "early": {
+   "n_dates": 3,
+   "median_rho": -0.05658827070305323
+  },
+  "mid": {
+   "n_dates": 3,
+   "median_rho": -0.08900206745911506
+  },
+  "late": {
+   "n_dates": 3,
+   "median_rho": 0.26605987466602216
+  },
+  "overall_median_rho": -0.03677509957672653
+ },
+ "E1_rvi": {
+  "n_blocks": 1187,
+  "median_rho": -0.3,
+  "random_effects_rho": -0.23214979352394993,
+  "random_effects_95ci": [
+   -0.2667533846640892,
+   -0.1969484256675581
+  ],
+  "tau2_fisher_z": 0.2285172485339382,
+  "superblock_bootstrap_95ci_median": [
+   -0.38095238095238104,
+   -0.2142857142857143
+  ]
+ },
+ "E1_double_anomaly_rvi": {
+  "n_blocks": 1186,
+  "median_rho": -0.11904761904761905,
+  "random_effects_rho": -0.12563165579667562,
+  "random_effects_95ci": [
+   -0.15722910785370275,
+   -0.09377724702691011
+  ],
+  "tau2_fisher_z": 0.12934511157490097,
+  "pooled_anomaly_spearman": -0.11431120767653619,
+  "n_block_dates": 9816
+ },
+ "E3_rvi": {
+  "per_date": {
+   "2026-06-26": 0.12385274614014576,
+   "2026-07-08": 0.11908310748211585,
+   "2026-07-20": -0.04632485348546705,
+   "2026-08-13": -0.020635444255761897,
+   "2026-08-25": 0.05068839555601516,
+   "2026-09-06": 0.037253823835126904,
+   "2026-09-18": 0.08714155723575662,
+   "2026-09-30": 0.33749240606073866,
+   "2026-10-12": 0.39911318223819153
+  },
+  "early": {
+   "n_dates": 3,
+   "median_rho": 0.11908310748211585
+  },
+  "mid": {
+   "n_dates": 3,
+   "median_rho": 0.037253823835126904
+  },
+  "late": {
+   "n_dates": 3,
+   "median_rho": 0.33749240606073866
+  },
+  "overall_median_rho": 0.08714155723575662
+ },
+ "ESS_ndvi": {
+  "mean_lag1_autocorr": 0.5043388745869609,
+  "mean_T_eff_per_block": 3.036346303226214,
+  "n_blocks_used": 1188
+ },
+ "E4_hv_db": 0.2729271830719092,
+ "E4_hh_db": 0.23898293838180365,
+ "E4_rvi": -0.06784765992936288,
+ "regional_db_csv": "regional_db_S2_007_D.csv",
+ "regional_db": {
+  "2026-06-26": {
+   "hh_db": -9.032,
+   "hv_db": -16.476,
+   "ndvi": 0.257,
+   "rvi": 0.623
+  },
+  "2026-07-08": {
+   "hh_db": -9.041,
+   "hv_db": -16.673,
+   "ndvi": 0.36,
+   "rvi": 0.612
+  },
+  "2026-07-20": {
+   "hh_db": -8.371,
+   "hv_db": -16.024,
+   "ndvi": 0.487,
+   "rvi": 0.603
+  },
+  "2026-08-13": {
+   "hh_db": -6.747,
+   "hv_db": -15.473,
+   "ndvi": 0.48,
+   "rvi": 0.461
+  },
+  "2026-08-25": {
+   "hh_db": -7.386,
+   "hv_db": -15.407,
+   "ndvi": 0.549,
+   "rvi": 0.516
+  },
+  "2026-09-06": {
+   "hh_db": -7.065,
+   "hv_db": -15.253,
+   "ndvi": 0.529,
+   "rvi": 0.515
+  },
+  "2026-09-18": {
+   "hh_db": -6.809,
+   "hv_db": -14.869,
+   "ndvi": 0.418,
+   "rvi": 0.541
+  },
+  "2026-09-30": {
+   "hh_db": -7.032,
+   "hv_db": -15.388,
+   "ndvi": 0.309,
+   "rvi": 0.513
+  },
+  "2026-10-12": {
+   "hh_db": -8.144,
+   "hv_db": -16.339,
+   "ndvi": 0.216,
+   "rvi": 0.562
+  }
+ },
+ "hh_minus_hv_db_by_date": {
+  "2026-06-26": 7.443999999999999,
+  "2026-07-08": 7.631999999999998,
+  "2026-07-20": 7.6530000000000005,
+  "2026-08-13": 8.726,
+  "2026-08-25": 8.021,
+  "2026-09-06": 8.187999999999999,
+  "2026-09-18": 8.059999999999999,
+  "2026-09-30": 8.356,
+  "2026-10-12": 8.194999999999999
+ },
+ "sensitivity_full_window_E1_rvi": {
+  "n_blocks": 1424,
+  "median_rho": -0.26666666666666666,
+  "random_effects_rho": -0.21203402026071513,
+  "random_effects_95ci": [
+   -0.24315725465602456,
+   -0.1804746454011417
+  ],
+  "tau2_fisher_z": 0.2071915334659122
+ },
+ "paired_benchmark_s1": {
+  "status": "paired",
+  "n_paired_blocks": 518,
+  "n_paired_block_dates": 10692,
+  "paired_optical_dates": [
+   "2026-06-26",
+   "2026-07-08",
+   "2026-07-21",
+   "2026-08-15",
+   "2026-08-25",
+   "2026-09-06",
+   "2026-09-19",
+   "2026-09-29",
+   "2026-10-14"
+  ],
+  "nisar_hv_median_rho": 0.5166666666666667,
+  "s1_vh_median_rho": 0.3,
+  "paired_fisher_z_diff_mean": 0.23221498192192255,
+  "paired_fisher_z_diff_bootstrap_95ci": [
+   0.16815188825139268,
+   0.299316685500825
+  ],
+  "note": "Positive diff = NISAR HV tracks NDVI more strongly than Sentinel-1 VH on identical block-dates. Geometry: this variant uses the as-processed Sentinel-1 series (first item per date, all dates) and is the labelled sensitivity of Analysis Plan v2.0 item 4; the confirmatory primary-geometry benchmark is computed by src/05c_pooled_analysis.py. NISAR: frozen primary track only."
+ },
+ "pooled_cross_site": {
+  "status": "Pooled five-site estimates are computed by src/05c_pooled_analysis.py (Analysis Plan v2.0 item 13); this file is the per-site record.",
+  "sites_included": [
+   "S2"
+  ]
+ }
+}

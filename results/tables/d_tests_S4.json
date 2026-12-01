@@ -1,0 +1,443 @@
+{
+ "D1_ratio_trajectories_by_stratum": {
+  "low_rice": {
+   "rvi": {
+    "n_blocks": 1019,
+    "median_rho": 0.6848484848484848,
+    "random_effects_rho": 0.6826804702735358,
+    "random_effects_95ci": [
+     0.6697631729883282,
+     0.695184740022069
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "hv_db": {
+    "n_blocks": 1019,
+    "median_rho": 0.7575757575757575,
+    "random_effects_rho": 0.7588482639886182,
+    "random_effects_95ci": [
+     0.7485682676536987,
+     0.768763536778599
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "hh_db": {
+    "n_blocks": 1019,
+    "median_rho": 0.6606060606060605,
+    "random_effects_rho": 0.6588110854059556,
+    "random_effects_95ci": [
+     0.6451270456001742,
+     0.6720726434816598
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "trajectory_median": {
+    "2026-06-23": {
+     "hh_db": -7.452,
+     "hv_db": -17.101,
+     "rvi": 0.389
+    },
+    "2026-07-05": {
+     "hh_db": -8.061,
+     "hv_db": -16.232,
+     "rvi": 0.549
+    },
+    "2026-07-17": {
+     "hh_db": -7.268,
+     "hv_db": -14.77,
+     "rvi": 0.62
+    },
+    "2026-08-10": {
+     "hh_db": -6.237,
+     "hv_db": -13.393,
+     "rvi": 0.636
+    },
+    "2026-08-22": {
+     "hh_db": -6.939,
+     "hv_db": -13.966,
+     "rvi": 0.669
+    },
+    "2026-09-03": {
+     "hh_db": -8.047,
+     "hv_db": -16.186,
+     "rvi": 0.542
+    },
+    "2026-09-15": {
+     "hh_db": -8.497,
+     "hv_db": -18.075,
+     "rvi": 0.431
+    },
+    "2026-09-27": {
+     "hh_db": -9.402,
+     "hv_db": -19.272,
+     "rvi": 0.428
+    },
+    "2026-10-09": {
+     "hh_db": -9.109,
+     "hv_db": -18.852,
+     "rvi": 0.436
+    },
+    "2026-10-21": {
+     "hh_db": -8.769,
+     "hv_db": -17.947,
+     "rvi": 0.463
+    }
+   },
+   "n_blocks": 1019
+  },
+  "mixed": {
+   "rvi": {
+    "n_blocks": 211,
+    "median_rho": 0.6904761904761906,
+    "random_effects_rho": 0.679452287880078,
+    "random_effects_95ci": [
+     0.6505890592844851,
+     0.7063554245651934
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "hv_db": {
+    "n_blocks": 211,
+    "median_rho": 0.8181818181818182,
+    "random_effects_rho": 0.8205520739241737,
+    "random_effects_95ci": [
+     0.8029029135536209,
+     0.8367639219147417
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "hh_db": {
+    "n_blocks": 211,
+    "median_rho": 0.7212121212121211,
+    "random_effects_rho": 0.7196438923167506,
+    "random_effects_95ci": [
+     0.6937397059513257,
+     0.7436886105322674
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "trajectory_median": {
+    "2026-06-23": {
+     "hh_db": -6.766,
+     "hv_db": -16.648,
+     "rvi": 0.358
+    },
+    "2026-07-05": {
+     "hh_db": -8.182,
+     "hv_db": -16.058,
+     "rvi": 0.545
+    },
+    "2026-07-17": {
+     "hh_db": -7.343,
+     "hv_db": -14.674,
+     "rvi": 0.608
+    },
+    "2026-08-10": {
+     "hh_db": -6.258,
+     "hv_db": -13.539,
+     "rvi": 0.618
+    },
+    "2026-08-22": {
+     "hh_db": -7.111,
+     "hv_db": -14.179,
+     "rvi": 0.649
+    },
+    "2026-09-03": {
+     "hh_db": -8.264,
+     "hv_db": -16.46,
+     "rvi": 0.526
+    },
+    "2026-09-15": {
+     "hh_db": -8.534,
+     "hv_db": -17.983,
+     "rvi": 0.423
+    },
+    "2026-09-27": {
+     "hh_db": -9.472,
+     "hv_db": -19.069,
+     "rvi": 0.425
+    },
+    "2026-10-09": {
+     "hh_db": -9.566,
+     "hv_db": -19.113,
+     "rvi": 0.432
+    },
+    "2026-10-21": {
+     "hh_db": -9.29,
+     "hv_db": -18.582,
+     "rvi": 0.445
+    }
+   },
+   "n_blocks": 211
+  },
+  "rice_dominant": {
+   "rvi": {
+    "n_blocks": 56,
+    "median_rho": 0.6606060606060605,
+    "random_effects_rho": 0.5663813204988076,
+    "random_effects_95ci": [
+     0.4557859613114543,
+     0.6597543535497723
+    ],
+    "tau2_fisher_z": 0.18280394360418517
+   },
+   "hv_db": {
+    "n_blocks": 56,
+    "median_rho": 0.812121212121212,
+    "random_effects_rho": 0.8234508765173685,
+    "random_effects_95ci": [
+     0.7884882148852055,
+     0.8531089105099832
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "hh_db": {
+    "n_blocks": 56,
+    "median_rho": 0.7515151515151515,
+    "random_effects_rho": 0.76121376880592,
+    "random_effects_95ci": [
+     0.7158467118735953,
+     0.8001811609518281
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "trajectory_median": {
+    "2026-06-23": {
+     "hh_db": -5.849,
+     "hv_db": -16.314,
+     "rvi": 0.306
+    },
+    "2026-07-05": {
+     "hh_db": -8.006,
+     "hv_db": -16.216,
+     "rvi": 0.532
+    },
+    "2026-07-17": {
+     "hh_db": -7.244,
+     "hv_db": -14.796,
+     "rvi": 0.592
+    },
+    "2026-08-10": {
+     "hh_db": -6.195,
+     "hv_db": -13.897,
+     "rvi": 0.609
+    },
+    "2026-08-22": {
+     "hh_db": -7.161,
+     "hv_db": -14.718,
+     "rvi": 0.622
+    },
+    "2026-09-03": {
+     "hh_db": -8.31,
+     "hv_db": -16.611,
+     "rvi": 0.489
+    },
+    "2026-09-15": {
+     "hh_db": -8.687,
+     "hv_db": -18.448,
+     "rvi": 0.408
+    },
+    "2026-09-27": {
+     "hh_db": -9.666,
+     "hv_db": -19.551,
+     "rvi": 0.416
+    },
+    "2026-10-09": {
+     "hh_db": -9.9,
+     "hv_db": -19.574,
+     "rvi": 0.419
+    },
+    "2026-10-21": {
+     "hh_db": -9.707,
+     "hv_db": -19.166,
+     "rvi": 0.431
+    }
+   },
+   "n_blocks": 56
+  }
+ },
+ "D2_moisture_attenuation": {
+  "status": "fitted",
+  "n_block_dates": 5144,
+  "hv_db": {
+   "beta_unadjusted": 0.04197467141010746,
+   "beta_adjusted": 0.037519889591017076,
+   "attenuation_frac": 0.10613023686512235
+  },
+  "hh_db": {
+   "beta_unadjusted": -4.529861147454877e-05,
+   "beta_adjusted": 0.002789853622113778,
+   "attenuation_frac": 62.58806045702461,
+   "attenuation_bootstrap_95ci": [
+    -39.32256055199347,
+    58.09040930361111
+   ],
+   "n_boot_ok": 60
+  },
+  "note": "Attenuation/consistency test at site-date level (SMAP 9 km); NOT proof of mediation (audit M5). Irrigation is unobserved."
+ },
+ "D3_flooding_window": {
+  "status": "bounded_consistency_only_left_censored",
+  "window_dates": [
+   "2026-06-23",
+   "2026-07-05"
+  ],
+  "mean_hh_excess_in_window_db": 0.4192113495642861,
+  "mean_hh_excess_outside_db": -0.10670834352546087,
+  "n_rice_blocks": 56,
+  "shift_-15d": 2.0377352160615154,
+  "shift_+15d": 0.008790529103020235,
+  "in_minus_out_db": 0.525919693089747
+ },
+ "D5_non_crop_controls": {
+  "water": {
+   "status": "no_blocks"
+  },
+  "urban": {
+   "n_blocks": 195,
+   "rvi_regional_range": 0.07888188867312829,
+   "rvi_ndvi_e1": {
+    "n_blocks": 195,
+    "median_rho": 0.23636363636363633,
+    "random_effects_rho": 0.2456881738352355,
+    "random_effects_95ci": [
+     0.19392880470428775,
+     0.2960834841773459
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "fail": false
+  }
+ },
+ "D6_wcm_term_shares": {
+  "low_rice": {
+   "hv_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.9999999993297266,
+     0.010663024514861667,
+     0.00016666198527681578,
+     0.5204491428450349
+    ],
+    "peak_veg_share": 0.2475066396954019,
+    "peak_soil_share": 0.7524933603045982,
+    "rmse": 0.0072708722080894695
+   },
+   "hh_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.999999999452028,
+     0.01918256665542191,
+     0.08194986229756687,
+     2.1761406776668744
+    ],
+    "peak_veg_share": 0.07736344170964075,
+    "peak_soil_share": 0.9226365582903593,
+    "rmse": 0.08367301613885242
+   }
+  },
+  "mixed": {
+   "hv_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.9999999999548295,
+     0.014220623659832099,
+     0.0016060438837292013,
+     0.43875846140553426
+    ],
+    "peak_veg_share": 0.32229398953185795,
+    "peak_soil_share": 0.677706010468142,
+    "rmse": 0.006763101341253206
+   },
+   "hh_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.9999999847028485,
+     0.04708671574458574,
+     0.0808118590029744,
+     2.068584474345457
+    ],
+    "peak_veg_share": 0.17349359576183576,
+    "peak_soil_share": 0.8265064042381642,
+    "rmse": 0.09687221223710071
+   }
+  },
+  "rice_dominant": {
+   "hv_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.9999999999994904,
+     0.013404859992000777,
+     0.000738829121484666,
+     0.4165561920204723
+    ],
+    "peak_veg_share": 0.35243110165913966,
+    "peak_soil_share": 0.6475688983408603,
+    "rmse": 0.006505378497512258
+   },
+   "hh_lin": {
+    "status": "fitted",
+    "params_ABCD": [
+     1.9999999999999998,
+     0.13000192599629617,
+     0.07887548115693462,
+     1.4469100812705797
+    ],
+    "peak_veg_share": 0.45460746397135693,
+    "peak_soil_share": 0.545392536028643,
+    "rmse": 0.07603433560216465
+   }
+  },
+  "_identifiability": "NDVI is a VWC proxy and SM is site-date level; parameter intervals are wide by construction. D6 is exploratory; if veg/soil shares are near 0.5 or fits fail, D6 is recorded as inconclusive."
+ },
+ "decision_table": {
+  "checks": {
+   "rvi_down_rice_only": false,
+   "rvi_down_all_strata": false,
+   "rvi_up_nonrice_down_rice": false,
+   "d3_hh_excess_in_window": true,
+   "d2_hh_attenuation_ge50": true,
+   "d2_hh_attenuation_partial_20_50": false,
+   "d2_hv_robust_lt20": true,
+   "d6_soil_dominant": true,
+   "d5_controls_fail": false
+  },
+  "conclusion": "No decision-table row fully matched at this site alone; mechanism conclusions are bounded accordingly and the pooled multi-site table governs (Analysis Plan v2.0 item 13)."
+ },
+ "D4_band_comparison": {
+  "status": "see paired_benchmark + D1 trajectories",
+  "l_band_rvi_by_stratum": {
+   "low_rice": {
+    "n_blocks": 1019,
+    "median_rho": 0.6848484848484848,
+    "random_effects_rho": 0.6826804702735358,
+    "random_effects_95ci": [
+     0.6697631729883282,
+     0.695184740022069
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "mixed": {
+    "n_blocks": 211,
+    "median_rho": 0.6904761904761906,
+    "random_effects_rho": 0.679452287880078,
+    "random_effects_95ci": [
+     0.6505890592844851,
+     0.7063554245651934
+    ],
+    "tau2_fisher_z": 0.0
+   },
+   "rice_dominant": {
+    "n_blocks": 56,
+    "median_rho": 0.6606060606060605,
+    "random_effects_rho": 0.5663813204988076,
+    "random_effects_95ci": [
+     0.4557859613114543,
+     0.6597543535497723
+    ],
+    "tau2_fisher_z": 0.18280394360418517
+   }
+  },
+  "paired_benchmark_status": "paired"
+ }
+}
