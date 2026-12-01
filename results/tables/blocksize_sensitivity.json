@@ -1,0 +1,26 @@
+{
+ "method": "Sensitivity analysis (not confirmatory). Coarse panels are built from each site's frozen 500 m primary crop panel: a coarse block-date value is the median of the constituent 500 m block medians available on that date (block medians approximated by medians of constituent 500 m block medians). A coarse block enters when at least half of its constituent 500 m blocks are in the crop panel (\u22652 of 4 at 1 km; \u22658 of 16 at 2 km), and a coarse block-date is computed when at least half of the coarse block's panel constituents contribute. E1 then uses the identical per-block Spearman (\u22654 dates) and Fisher-z random-effects summary as the confirmatory pipeline (steps 05/05b).",
+ "m250": "Exact 250 m block medians are not computable from the retained products: step 04 streamed the NISAR GCOV rasters and retained only 500 m block medians (data/derived/per_block_nisar_<site>.csv), and step 02 likewise retained only 500 m optical block medians; no per-pixel backscatter or NDVI rasters are stored. A 250 m median cannot be recovered from a 500 m median, so the 250 m scale is reported as not computable from retained products rather than approximated.",
+ "sites": {
+  "S0": {
+   "n_coarse_blocks_1000m": 383,
+   "n_coarse_blocks_2000m": 98
+  },
+  "S1": {
+   "n_coarse_blocks_1000m": 86,
+   "n_coarse_blocks_2000m": 22
+  },
+  "S2": {
+   "n_coarse_blocks_1000m": 335,
+   "n_coarse_blocks_2000m": 87
+  },
+  "S3": {
+   "n_coarse_blocks_1000m": 384,
+   "n_coarse_blocks_2000m": 96
+  },
+  "S4": {
+   "n_coarse_blocks_1000m": 362,
+   "n_coarse_blocks_2000m": 93
+  }
+ }
+}

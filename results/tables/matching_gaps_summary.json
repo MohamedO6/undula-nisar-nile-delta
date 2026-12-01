@@ -1,0 +1,117 @@
+{
+ "method": "Radar dates matched to the nearest unused optical date within +/-4 days by step 05 match_dates over all NISAR dates of the site (the build_panel procedure), then restricted to the frozen primary track. Optical dates are the dates retained in data/derived/per_block_optical_<site>.csv after step-02 processing; dates removed upstream never enter matching. Sensitivity/documentation table; the confirmatory panels are unchanged.",
+ "sites": {
+  "S0": {
+   "primary_track": "129_A",
+   "n_primary_track_dates": 10,
+   "n_matched": 10,
+   "n_unmatched": 0,
+   "unmatched_reasons": {},
+   "n_optical_dates_available": 75,
+   "n_radar_dates_all_tracks": 26,
+   "n_matched_all_tracks": 26,
+   "abs_gap_days": {
+    "min": 0.0,
+    "median": 1.0,
+    "mean": 0.7,
+    "max": 1.0,
+    "counts_by_abs_gap": {
+     "0": 3,
+     "1": 7
+    }
+   },
+   "panel_dates_primary_in_audit": 10,
+   "matches_audit_dates_primary": true
+  },
+  "S1": {
+   "primary_track": "129_A",
+   "n_primary_track_dates": 10,
+   "n_matched": 10,
+   "n_unmatched": 0,
+   "unmatched_reasons": {},
+   "n_optical_dates_available": 73,
+   "n_radar_dates_all_tracks": 26,
+   "n_matched_all_tracks": 26,
+   "abs_gap_days": {
+    "min": 0.0,
+    "median": 1.0,
+    "mean": 0.7,
+    "max": 1.0,
+    "counts_by_abs_gap": {
+     "0": 3,
+     "1": 7
+    }
+   },
+   "panel_dates_primary_in_audit": 10,
+   "matches_audit_dates_primary": true
+  },
+  "S2": {
+   "primary_track": "007_D",
+   "n_primary_track_dates": 9,
+   "n_matched": 9,
+   "n_unmatched": 0,
+   "unmatched_reasons": {},
+   "n_optical_dates_available": 45,
+   "n_radar_dates_all_tracks": 16,
+   "n_matched_all_tracks": 16,
+   "abs_gap_days": {
+    "min": 0.0,
+    "median": 1.0,
+    "mean": 0.7777777777777778,
+    "max": 2.0,
+    "counts_by_abs_gap": {
+     "0": 4,
+     "1": 3,
+     "2": 2
+    }
+   },
+   "panel_dates_primary_in_audit": 9,
+   "matches_audit_dates_primary": true
+  },
+  "S3": {
+   "primary_track": "129_A",
+   "n_primary_track_dates": 10,
+   "n_matched": 10,
+   "n_unmatched": 0,
+   "unmatched_reasons": {},
+   "n_optical_dates_available": 45,
+   "n_radar_dates_all_tracks": 19,
+   "n_matched_all_tracks": 19,
+   "abs_gap_days": {
+    "min": 0.0,
+    "median": 1.0,
+    "mean": 0.9,
+    "max": 2.0,
+    "counts_by_abs_gap": {
+     "0": 3,
+     "1": 5,
+     "2": 2
+    }
+   },
+   "panel_dates_primary_in_audit": 10,
+   "matches_audit_dates_primary": true
+  },
+  "S4": {
+   "primary_track": "129_A",
+   "n_primary_track_dates": 10,
+   "n_matched": 10,
+   "n_unmatched": 0,
+   "unmatched_reasons": {},
+   "n_optical_dates_available": 75,
+   "n_radar_dates_all_tracks": 26,
+   "n_matched_all_tracks": 26,
+   "abs_gap_days": {
+    "min": 0.0,
+    "median": 1.0,
+    "mean": 0.7,
+    "max": 1.0,
+    "counts_by_abs_gap": {
+     "0": 3,
+     "1": 7
+    }
+   },
+   "panel_dates_primary_in_audit": 10,
+   "matches_audit_dates_primary": true
+  }
+ }
+}

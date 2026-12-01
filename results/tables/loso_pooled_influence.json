@@ -1,0 +1,398 @@
+{
+ "method": "DerSimonian-Laird random-effects meta-analysis on the Fisher-z scale (step 05c dl_meta, unchanged), applied to the per-site estimates stored in pooled_panel.json with one site removed at a time. Sensitivity analysis; the confirmatory pooled estimates are those of pooled_panel.json.",
+ "full_pool_machinery_check": {
+  "E1:hv_db": {
+   "stored_pooled_rho": 0.630758385172175,
+   "recomputed_pooled_rho": 0.630758385172175,
+   "abs_diff": 0.0
+  },
+  "E1:hh_db": {
+   "stored_pooled_rho": 0.7131559822900402,
+   "recomputed_pooled_rho": 0.7131559822900402,
+   "abs_diff": 0.0
+  },
+  "E1:rvi": {
+   "stored_pooled_rho": -0.3362647950499707,
+   "recomputed_pooled_rho": -0.3362647950499707,
+   "abs_diff": 0.0
+  },
+  "E1_double_anomaly:hv_db": {
+   "stored_pooled_rho": 0.4662877864294055,
+   "recomputed_pooled_rho": 0.4662877864294055,
+   "abs_diff": 0.0
+  },
+  "E1_double_anomaly:hh_db": {
+   "stored_pooled_rho": 0.534484953369301,
+   "recomputed_pooled_rho": 0.534484953369301,
+   "abs_diff": 0.0
+  },
+  "E1_double_anomaly:rvi": {
+   "stored_pooled_rho": -0.13284025182494338,
+   "recomputed_pooled_rho": -0.13284025182494338,
+   "abs_diff": 0.0
+  }
+ },
+ "max_abs_diff_full_pool": 0.0,
+ "rows": [
+  {
+   "estimand": "E1",
+   "variable": "hv_db",
+   "dropped_site": "S0",
+   "k_sites": 4,
+   "pooled_rho": 0.6404619854,
+   "ci_lo": 0.5028600296,
+   "ci_hi": 0.7464042753,
+   "tau2_fisher_z": 0.0438754827,
+   "I2": 0.9962605286,
+   "cochran_Q": 802.2524232085
+  },
+  {
+   "estimand": "E1",
+   "variable": "hv_db",
+   "dropped_site": "S1",
+   "k_sites": 4,
+   "pooled_rho": 0.6445482648,
+   "ci_lo": 0.5225338736,
+   "ci_hi": 0.7406928082,
+   "tau2_fisher_z": 0.035933992,
+   "I2": 0.9965647892,
+   "cochran_Q": 873.3088471242
+  },
+  {
+   "estimand": "E1",
+   "variable": "hv_db",
+   "dropped_site": "S2",
+   "k_sites": 4,
+   "pooled_rho": 0.6550175006,
+   "ci_lo": 0.5452805887,
+   "ci_hi": 0.7426815967,
+   "tau2_fisher_z": 0.0307184137,
+   "I2": 0.9950597689,
+   "cochran_Q": 607.2590353217
+  },
+  {
+   "estimand": "E1",
+   "variable": "hv_db",
+   "dropped_site": "S3",
+   "k_sites": 4,
+   "pooled_rho": 0.6250918794,
+   "ci_lo": 0.4697980538,
+   "ci_hi": 0.742858417,
+   "tau2_fisher_z": 0.0517737596,
+   "I2": 0.9966745851,
+   "cochran_Q": 902.1430654356
+  },
+  {
+   "estimand": "E1",
+   "variable": "hv_db",
+   "dropped_site": "S4",
+   "k_sites": 4,
+   "pooled_rho": 0.585775654,
+   "ci_lo": 0.52149994,
+   "ci_hi": 0.6434407252,
+   "tau2_fisher_z": 0.008733666,
+   "I2": 0.9811879757,
+   "cochran_Q": 159.472470866
+  },
+  {
+   "estimand": "E1",
+   "variable": "hh_db",
+   "dropped_site": "S0",
+   "k_sites": 4,
+   "pooled_rho": 0.6861332553,
+   "ci_lo": 0.499686883,
+   "ci_hi": 0.8118172102,
+   "tau2_fisher_z": 0.0883853844,
+   "I2": 0.9979464645,
+   "cochran_Q": 1460.8951206272
+  },
+  {
+   "estimand": "E1",
+   "variable": "hh_db",
+   "dropped_site": "S1",
+   "k_sites": 4,
+   "pooled_rho": 0.7156263358,
+   "ci_lo": 0.539954013,
+   "ci_hi": 0.8315544015,
+   "tau2_fisher_z": 0.0901729863,
+   "I2": 0.9983338965,
+   "cochran_Q": 1800.608418462
+  },
+  {
+   "estimand": "E1",
+   "variable": "hh_db",
+   "dropped_site": "S2",
+   "k_sites": 4,
+   "pooled_rho": 0.7589340577,
+   "ci_lo": 0.6689603099,
+   "ci_hi": 0.8269887243,
+   "tau2_fisher_z": 0.0353438871,
+   "I2": 0.9947501735,
+   "cochran_Q": 571.4474564464
+  },
+  {
+   "estimand": "E1",
+   "variable": "hh_db",
+   "dropped_site": "S3",
+   "k_sites": 4,
+   "pooled_rho": 0.6766484107,
+   "ci_lo": 0.5100115958,
+   "ci_hi": 0.7943334641,
+   "tau2_fisher_z": 0.0702441514,
+   "I2": 0.9973491794,
+   "cochran_Q": 1131.7250264342
+  },
+  {
+   "estimand": "E1",
+   "variable": "hh_db",
+   "dropped_site": "S4",
+   "k_sites": 4,
+   "pooled_rho": 0.7221598125,
+   "ci_lo": 0.5184330957,
+   "ci_hi": 0.8483099625,
+   "tau2_fisher_z": 0.1186781416,
+   "I2": 0.9982813623,
+   "cochran_Q": 1745.5686337039
+  },
+  {
+   "estimand": "E1",
+   "variable": "rvi",
+   "dropped_site": "S0",
+   "k_sites": 4,
+   "pooled_rho": -0.2086000173,
+   "ci_lo": -0.7954352059,
+   "ci_hi": 0.5801206437,
+   "tau2_fisher_z": 0.7951328301,
+   "I2": 0.9995287925,
+   "cochran_Q": 6366.6217047632
+  },
+  {
+   "estimand": "E1",
+   "variable": "rvi",
+   "dropped_site": "S1",
+   "k_sites": 4,
+   "pooled_rho": -0.2698007985,
+   "ci_lo": -0.8287351047,
+   "ci_hi": 0.5585933633,
+   "tau2_fisher_z": 0.8570154085,
+   "I2": 0.9996350696,
+   "cochran_Q": 8220.7451103666
+  },
+  {
+   "estimand": "E1",
+   "variable": "rvi",
+   "dropped_site": "S2",
+   "k_sites": 4,
+   "pooled_rho": -0.3612652518,
+   "ci_lo": -0.8949476443,
+   "ci_hi": 0.5977013217,
+   "tau2_fisher_z": 1.1864947834,
+   "I2": 0.9996199386,
+   "cochran_Q": 7893.4614879974
+  },
+  {
+   "estimand": "E1",
+   "variable": "rvi",
+   "dropped_site": "S3",
+   "k_sites": 4,
+   "pooled_rho": -0.2346254782,
+   "ci_lo": -0.8097630398,
+   "ci_hi": 0.5704453079,
+   "tau2_fisher_z": 0.8187634898,
+   "I2": 0.9994854789,
+   "cochran_Q": 5830.6642932657
+  },
+  {
+   "estimand": "E1",
+   "variable": "rvi",
+   "dropped_site": "S4",
+   "k_sites": 4,
+   "pooled_rho": -0.5673555126,
+   "ci_lo": -0.756856685,
+   "ci_hi": -0.2898600858,
+   "tau2_fisher_z": 0.1230780951,
+   "I2": 0.9950861426,
+   "cochran_Q": 610.5183300282
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "hv_db",
+   "dropped_site": "S0",
+   "k_sites": 4,
+   "pooled_rho": 0.4596158727,
+   "ci_lo": 0.2881826076,
+   "ci_hi": 0.602501647,
+   "tau2_fisher_z": 0.0413700946,
+   "I2": 0.9941155924,
+   "cochran_Q": 509.8219225315
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "hv_db",
+   "dropped_site": "S1",
+   "k_sites": 4,
+   "pooled_rho": 0.5170045717,
+   "ci_lo": 0.3979806298,
+   "ci_hi": 0.6189113476,
+   "tau2_fisher_z": 0.0235522836,
+   "I2": 0.9923265676,
+   "cochran_Q": 390.9593305178
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "hv_db",
+   "dropped_site": "S2",
+   "k_sites": 4,
+   "pooled_rho": 0.4883253602,
+   "ci_lo": 0.3566305985,
+   "ci_hi": 0.6009914222,
+   "tau2_fisher_z": 0.0265756636,
+   "I2": 0.9916936542,
+   "cochran_Q": 361.1696473443
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "hv_db",
+   "dropped_site": "S3",
+   "k_sites": 4,
+   "pooled_rho": 0.4507395523,
+   "ci_lo": 0.2703928153,
+   "ci_hi": 0.6005253433,
+   "tau2_fisher_z": 0.0448076118,
+   "I2": 0.9942397733,
+   "cochran_Q": 520.8128376015
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "hv_db",
+   "dropped_site": "S4",
+   "k_sites": 4,
+   "pooled_rho": 0.4119891495,
+   "ci_lo": 0.308596004,
+   "ci_hi": 0.5057604017,
+   "tau2_fisher_z": 0.0143665828,
+   "I2": 0.982478193,
+   "cochran_Q": 171.2152174279
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "hh_db",
+   "dropped_site": "S0",
+   "k_sites": 4,
+   "pooled_rho": 0.4882094543,
+   "ci_lo": 0.3918225075,
+   "ci_hi": 0.5739961094,
+   "tau2_fisher_z": 0.0145423926,
+   "I2": 0.9806873574,
+   "cochran_Q": 155.338659189
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "hh_db",
+   "dropped_site": "S1",
+   "k_sites": 4,
+   "pooled_rho": 0.5584261746,
+   "ci_lo": 0.4264474416,
+   "ci_hi": 0.6671226265,
+   "tau2_fisher_z": 0.031658232,
+   "I2": 0.9930115553,
+   "cochran_Q": 429.2800640988
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "hh_db",
+   "dropped_site": "S2",
+   "k_sites": 4,
+   "pooled_rho": 0.5625291329,
+   "ci_lo": 0.4381050574,
+   "ci_hi": 0.6658038907,
+   "tau2_fisher_z": 0.028524632,
+   "I2": 0.9902088454,
+   "cochran_Q": 306.3990009815
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "hh_db",
+   "dropped_site": "S3",
+   "k_sites": 4,
+   "pooled_rho": 0.5142388189,
+   "ci_lo": 0.3599128385,
+   "ci_hi": 0.6411743104,
+   "tau2_fisher_z": 0.0378730262,
+   "I2": 0.9927281716,
+   "cochran_Q": 412.5509887203
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "hh_db",
+   "dropped_site": "S4",
+   "k_sites": 4,
+   "pooled_rho": 0.5460371777,
+   "ci_lo": 0.3882748675,
+   "ci_hi": 0.6727051068,
+   "tau2_fisher_z": 0.0424726583,
+   "I2": 0.9924519874,
+   "cochran_Q": 397.4556156316
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "rvi",
+   "dropped_site": "S0",
+   "k_sites": 4,
+   "pooled_rho": -0.0442190379,
+   "ci_lo": -0.3799688109,
+   "ci_hi": 0.3018260031,
+   "tau2_fisher_z": 0.1313479279,
+   "I2": 0.9975983192,
+   "cochran_Q": 1249.1252163679
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "rvi",
+   "dropped_site": "S1",
+   "k_sites": 4,
+   "pooled_rho": -0.1149671868,
+   "ci_lo": -0.4802500573,
+   "ci_hi": 0.284299729,
+   "tau2_fisher_z": 0.1729389009,
+   "I2": 0.9986085283,
+   "cochran_Q": 2155.9906774739
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "rvi",
+   "dropped_site": "S2",
+   "k_sites": 4,
+   "pooled_rho": -0.1346840156,
+   "ci_lo": -0.534735705,
+   "ci_hi": 0.3146870536,
+   "tau2_fisher_z": 0.2210790126,
+   "I2": 0.998611173,
+   "cochran_Q": 2160.0963291096
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "rvi",
+   "dropped_site": "S3",
+   "k_sites": 4,
+   "pooled_rho": -0.1018099174,
+   "ci_lo": -0.4964892649,
+   "ci_hi": 0.3277525988,
+   "tau2_fisher_z": 0.2034164924,
+   "I2": 0.9985143369,
+   "cochran_Q": 2019.3003110611
+  },
+  {
+   "estimand": "E1_double_anomaly",
+   "variable": "rvi",
+   "dropped_site": "S4",
+   "k_sites": 4,
+   "pooled_rho": -0.2647158311,
+   "ci_lo": -0.4179370834,
+   "ci_hi": -0.0968512498,
+   "tau2_fisher_z": 0.0310693852,
+   "I2": 0.9889622704,
+   "cochran_Q": 271.7950260598
+  }
+ ]
+}
