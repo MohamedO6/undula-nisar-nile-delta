@@ -50,6 +50,15 @@ def main():
                        "replicate count and seed-offset chunking",
            "chunking": "chunk k seed = 7 + 1009*k; chunks combined "
                        "in index order",
+           "restart_note": "A VM service restart killed the first "
+                           "supervisor mid-run; partial chunks (S0 "
+                           "c2: 123, S2 c2: 96, S3 c2: 49, pooled c2: "
+                           "33 successful replicates) were closed at "
+                           "their achieved counts (zero failed "
+                           "replicates throughout, so counts are "
+                           "exact) and the remainders were run as "
+                           "top-up chunks with the next seed indices. "
+                           "See logs/bootstrap_ext/RESTART_NOTE.txt.",
            "scopes": {}}
     rows = []
     for scope in SCOPES:

@@ -1,0 +1,12 @@
+2026-12-01: the VM service restarted at ~4441s supervisor time and
+killed the supervisor and its running workers. No data was lost:
+every completed replicate is flushed to its chunk CSV per rep.
+Partial chunks S0 c2 (123), S2 c2 (96), S3 c2 (49), pooled c2 (33)
+were closed at their achieved counts (meta accounting reconciled:
+attempted == ok at every checkpoint, i.e. zero failed replicates, so
+the CSV count is the exact attempted count). The empty pooled c3
+file was removed. Remaining replicates run as top-up chunks with the
+next seed indices (7 + 1009k) under
+src/10_supervise_ladder_bootstrap_topup.py: S0 c3 x177, S2 c3 x204,
+S3 c3 x251, pooled c3-c6 x75 and c7 x117, bringing every scope to
+600 successful replicates.
