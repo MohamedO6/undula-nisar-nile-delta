@@ -53,6 +53,32 @@ otherwise. The script never prompts and never prints credential values.
   VV −9.13/−9.32/−8.03 dB; VH −17.38/−15.47/−16.05 dB; C-band RVI
   0.52/0.80/0.54 — RVI peaking mid-season at C-band, the contrast the
   benchmark design ( §4.7.3) predicts against the L-band behaviour.
+- **Steps 02–04 — full-season runs, S1–S4 (Workstream J,
+  2026-11-30 → 2026-12-01).** All on the ≥80%-of-dates common-mask rule
+  (O-2). Per site — optical dates processed / common-mask coverage /
+  per-block rows; Sentinel-1 dates / rows; NISAR plan-track
+  granule-dates (129_A + 028_A + 007_D only, per the frozen plan) / rows:
+  - **S1:** 73 S2 dates / **mask 22.6% of window** / 116,800 rows;
+    S1 29 dates / 46,400 rows; NISAR 26 (10+7+9) / 41,600 rows.
+    The low S1 mask is the pre-registered rule applied to a cloudy
+    window (many 20–30%-valid dates) — downstream block eligibility,
+    not a processing error, decides the usable panel.
+  - **S2:** 45 S2 dates / mask 82.9% / 72,000 rows; S1 29 / 46,400;
+    NISAR 16 (028_A 7 + 007_D 9) / 25,600 rows. (The step-01 CMR
+    catalogue lists 10 further granules on track 079 over the bbox;
+    track 079 is outside the frozen plan tracks and was not processed.)
+  - **S3:** 45 S2 dates / mask 98.5% / 72,000 rows; S1 77 / 123,200;
+    NISAR 19 (129_A 10 + 007_D 9; no 028_A coverage) / 30,400 rows.
+  - **S4:** 75 S2 dates / mask 100.0% / 120,000 rows; S1 51 / 81,600;
+    NISAR 26 (10+7+9) / 41,600 rows.
+  Operational notes: sandbox runtime restarts repeatedly killed
+  processing sessions; the runs were completed by detached,
+  self-healing drivers with per-step skip-if-done, step-03/04 retry
+  loops, and a resumable step-03 runner (per-date append) that reuses
+  this pipeline's own functions — outputs are schema-identical to
+  `03_sentinel1.py`. Step 04's incremental append/resume-by-skip was
+  exercised in anger (S1 finished on retry 2 with 18/26 granules
+  banked). Full test suite at J's finish: **48 passed**.
 - **Step 05 — pilot run on the Sentinel-1 panel** (3 matched date pairs):
   machinery verified end-to-end (date matching within ±4 days, E2
   regional Spearman, E4 first differences, MixedLM with block random
