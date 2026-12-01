@@ -1,0 +1,13 @@
+Estimand,Variable,Pooled rho,95% CI,tau2 (Fisher z),I2 (%),Cochran Q,k sites
+E1,HV,0.631,"[0.523, 0.719]",0.034,99.6,902.5,5
+Double anomaly,HV,0.466,"[0.341, 0.576]",0.029,99.2,521.0,5
+E1,HH,0.713,"[0.568, 0.815]",0.080,99.8,1801.0,5
+Double anomaly,HH,0.534,"[0.415, 0.636]",0.031,99.1,456.6,5
+E1,RVI,-0.336,"[-0.819, 0.425]",0.840,100.0,8483.0,5
+Double anomaly,RVI,-0.133,"[-0.450, 0.214]",0.160,99.8,2174.4,5
+E1 (block-level sensitivity),HV,0.646 (n = 5747),"[0.640, 0.652]",0.014,—,—,—
+E1 (block-level sensitivity),HH,0.731 (n = 5743),"[0.725, 0.737]",0.093,—,—,—
+E1 (block-level sensitivity),RVI,-0.321 (n = 5731),"[-0.345, -0.298]",0.862,—,—,—
+Double anomaly (block-level sensitivity),HV,0.508 (n = 5742),"[0.498, 0.518]",0.113,—,—,—
+Double anomaly (block-level sensitivity),HH,0.563 (n = 5744),"[0.553, 0.573]",0.179,—,—,—
+Double anomaly (block-level sensitivity),RVI,-0.135 (n = 5744),"[-0.152, -0.118]",0.289,—,—,—

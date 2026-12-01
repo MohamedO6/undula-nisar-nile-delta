@@ -1,0 +1,5 @@
+Variable,Blocks with rho,E1 median rho,E1 Fisher-z mean rho,E1 bootstrap 95% CI of median,E2 regional rho,E4 first-difference rho
+HV,1184,0.467,0.444,"[0.429, 0.500]",0.721,0.430
+HH,1184,0.683,0.642,"[0.633, 0.717]",0.879,0.567
+RVI (median of per-pixel RVI),1184,-0.516,-0.528,"[-0.643, -0.400]",-0.952,-0.318
+RVI (from block-median HH/HV),1184,-0.483,-0.498,"[-0.600, -0.367]",-0.952,-0.292

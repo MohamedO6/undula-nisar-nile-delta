@@ -1,0 +1,11 @@
+Decision-table check,S0,S1,S2,S3,S4,Pooled
+rvi_down_rice_only,false,false,false,false,false,false
+rvi_down_all_strata,true,true,true,true,false,true
+rvi_up_nonrice_down_rice,false,false,false,false,false,false
+d3_hh_excess_in_window,false,false,false,false,true,false
+d2_hh_attenuation_ge50,true,true,false,false,true,false
+d2_hh_attenuation_partial_20_50,false,false,false,true,false,false
+d2_hv_robust_lt20,false,false,true,true,true,true
+d6_soil_dominant,true,true,true,true,true,true
+d5_controls_fail,false,false,false,false,false,false
+Conclusion (short form),Row 2,Row 2,No decision-table row fully matched at this site alone; mechanism conclusions are bounded accordingly and the pooled multi-site table governs (Analysis Plan v2.0 item 13).,No decision-table row fully matched at this site alone; mechanism conclusions are bounded accordingly and the pooled multi-site table governs (Analysis Plan v2.0 item 13).,No decision-table row fully matched at this site alone; mechanism conclusions are bounded accordingly and the pooled multi-site table governs (Analysis Plan v2.0 item 13).,No decision-table row fully matched at this site alone; mechanism conclusions are bounded accordingly and the pooled multi-site table governs (Analysis Plan v2.0 item 13).
