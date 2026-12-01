@@ -1,0 +1,28 @@
+[    1.7s] panel S0: 1468 blocks, 10 dates, 14680 rows
+[    3.1s] panel S1: 318 blocks, 10 dates, 3180 rows
+[    4.2s] panel S2: 1188 blocks, 9 dates, 10692 rows
+[    5.5s] panel S3: 1488 blocks, 10 dates, 14880 rows
+[    6.9s] panel S4: 1286 blocks, 10 dates, 12860 rows
+[     7.8s] pooled c3: panel rows=56292 superblocks=426 terms_full=['sm', 'precip12', 't2m', 'rice_share_2023', 'hv_db:rice_share_2023']
+[    1.2s] panel S0: 1468 blocks, 10 dates, 14680 rows
+[    2.2s] panel S1: 318 blocks, 10 dates, 3180 rows
+[    2.8s] panel S2: 1188 blocks, 9 dates, 10692 rows
+[    3.6s] panel S3: 1488 blocks, 10 dates, 14880 rows
+[    4.3s] panel S4: 1286 blocks, 10 dates, 12860 rows
+[     4.9s] pooled c3: panel rows=56292 superblocks=426 terms_full=['sm', 'precip12', 't2m', 'rice_share_2023', 'hv_db:rice_share_2023']
+[   261.9s] pooled c3: rep 5/75 (5 ok)
+[   533.8s] pooled c3: rep 10/75 (10 ok)
+[   748.4s] pooled c3: rep 15/75 (15 ok)
+[   952.8s] pooled c3: rep 20/75 (20 ok)
+[  1170.2s] pooled c3: rep 25/75 (25 ok)
+[  1447.5s] pooled c3: rep 30/75 (30 ok)
+[  1663.7s] pooled c3: rep 35/75 (35 ok)
+[  1876.6s] pooled c3: rep 40/75 (40 ok)
+[  2076.1s] pooled c3: rep 45/75 (45 ok)
+[  2333.9s] pooled c3: rep 50/75 (50 ok)
+[  2535.9s] pooled c3: rep 55/75 (55 ok)
+[  2750.8s] pooled c3: rep 60/75 (60 ok)
+[  2953.7s] pooled c3: rep 65/75 (65 ok)
+[  3200.2s] pooled c3: rep 70/75 (70 ok)
+[  3377.8s] pooled c3: rep 75/75 (75 ok)
+[  3377.8s] pooled c3: FINISHED reps_attempted=75 n_ok=75

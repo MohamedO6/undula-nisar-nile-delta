@@ -1,0 +1,12 @@
+[    2.2s] panel S0: 1468 blocks, 10 dates, 14680 rows
+[    4.1s] panel S1: 318 blocks, 10 dates, 3180 rows
+[    5.3s] panel S2: 1188 blocks, 9 dates, 10692 rows
+[    6.7s] panel S3: 1488 blocks, 10 dates, 14880 rows
+[    8.2s] panel S4: 1286 blocks, 10 dates, 12860 rows
+[     9.0s] pooled c2: panel rows=56292 superblocks=426 terms_full=['sm', 'precip12', 't2m', 'rice_share_2023', 'hv_db:rice_share_2023']
+[   232.9s] pooled c2: rep 5/75 (5 ok)
+[   407.6s] pooled c2: rep 10/75 (10 ok)
+[   615.5s] pooled c2: rep 15/75 (15 ok)
+[   824.7s] pooled c2: rep 20/75 (20 ok)
+[  1009.4s] pooled c2: rep 25/75 (25 ok)
+[  1255.5s] pooled c2: rep 30/75 (30 ok)

@@ -419,3 +419,31 @@ except where a correction below is recorded.
 
 **Revision pass rate: 24/24 checks PASS; 0 numerical mismatches in the
 revised text.** Frozen-result claims remain as audited in Rounds 1–2.
+
+# Addendum — Inference Fix (2026-12-01, post-revision)
+
+Programmatic checks of every quantitative claim added or changed by
+the approved inference fix (Part 1: 4/6 km conservative bound in the
+main text; Part 2: extended ladder bootstrap). Sources:
+`revB_superblock_sens.csv`, `revB_superblock_6km.csv`,
+`revB_ladder_bootstrap_convergence.{csv,json}`.
+
+| # | Claim | Source | Result |
+|---|---|---|---|
+| 1 | 6 km widths ≈1.2–2.8 × frozen 2 km widths (§3.2, §4.2, S21 caption) | recomputed ratios, 12 computed rows | 1.200–2.750 PASS |
+| 2 | 6 km widths 0.033–0.286 (WP-B §1.3 addendum; REVISION_LOG) | revB_superblock_6km.csv | 0.033–0.286 PASS |
+| 3 | S1 spans 5 distinct 6 km super-blocks; S0/S2/S3/S4 span 16 (§3.2, S21) | revB_superblock_6km.csv | 5 / 16 PASS |
+| 4 | 4 km widths 0.03–0.32 (§3.2) | revB_superblock_sens.csv | 0.033–0.321 PASS |
+| 5 | 4 km / 2 km width ratios 0.86–2.00 (REVISION_LOG addendum) | recomputed ratios, 15 rows | 0.857–2.000 PASS |
+| 6 | Extended bootstrap n = 600 per scope (§4.4, S26 note) | convergence JSON | 600/600/600/600/600 PASS |
+| 7 | Extended CIs: S0 [0.458, 0.582], S1 [0.373, 0.873], S2 [0.601, 1.292], S3 [0.428, 0.573], pooled [0.387, 0.495] (§4.4, S26, WP-B §4.5) | percentile re-derivation from the stored attenuation arrays | exact to 1e-5 PASS |
+| 8 | Width drift 500 → final ≤ 10% at every scope (§4.4, S26) | convergence JSON checkpoints | 0.3–9.6% (max S2) PASS |
+| 9 | Every time-boxed interval nested in its extended counterpart (§4.4, WP-B §4.5) | old intervals (revB_statistics.json) vs new | 5/5 nested PASS |
+| 10 | Pooled width 0.064 → 0.108 (§4.4) | old vs new | 0.064 / 0.108 PASS |
+| 11 | No frozen or revision results file altered by the fix | git status on results/tables | only new files added PASS |
+
+**Inference-fix pass rate: 11/11 checks PASS.** This addendum
+supersedes revision-audit row 14 ("Ladder bootstrap reps 24–202")
+for §4.4 and Table S26; the frozen D2 bootstrap counts in §3.3 and
+Table S8 (60 per site, 24 pooled) are a different, frozen quantity
+and are unchanged.

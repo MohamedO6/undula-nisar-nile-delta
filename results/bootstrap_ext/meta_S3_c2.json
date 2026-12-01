@@ -1,0 +1,10 @@
+{
+ "scope": "S3",
+ "chunk": 2,
+ "seed": 2025,
+ "reps_target": 150,
+ "reps_attempted": 49,
+ "n_ok": 49,
+ "elapsed_s": 510.3,
+ "status": "closed_partial_restart"
+}

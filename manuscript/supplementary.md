@@ -391,25 +391,25 @@ A note on tracks: confirmatory summaries were retained in the results files for 
 | S4 | HH | 0.344 | 0.001 | 1286 |
 | S4 | RVI | 0.430 | 0.001 | 1286 |
 
-## Table S21. Post hoc (revision): sensitivity of the E1 site-median bootstrap intervals to the super-block size (2,000 replicates, seed 20261130; only the resampling unit changes). Moving from 1 km to 2 km widens intervals by a factor of ≈1.3–1.6 and from 2 km to 4 km by a further ≈1.3–1.9; no median changes sign at any block size. The S1 HV row is non-monotone (discreteness at 318 blocks). Source: revB_superblock_sens.csv.
+## Table S21. Post hoc (revision): sensitivity of the E1 site-median bootstrap intervals to the super-block size (2,000 replicates, seed 20261130; only the resampling unit changes). Moving from 1 km to 2 km widens intervals by a factor of ≈1.3–1.6 and from 2 km to 4 km by a further ≈1.3–1.9; no median changes sign at any block size. The S1 HV row is non-monotone (discreteness at 318 blocks). The 6 km column (12 x 12 blocks; src/10_superblock_6km.py) is computed only where a panel spans at least ten distinct 6 km super-blocks: S0, S2, S3 and S4 span all 16, while S1's 318 blocks occupy only five, so S1 stops at 4 km (n.c. = not computed). At 6 km the widths are ≈1.2–2.8 times the frozen 2 km widths. Source: revB_superblock_sens.csv; revB_superblock_6km.csv.
 
-| Site | Variable | Median rho | CI width, 1 km blocks | CI width, 2 km blocks (frozen) | CI width, 4 km blocks |
-|---|---|---|---|---|---|
-| S0 | HV | 0.600 | 0.041 | 0.060 | 0.085 |
-| S0 | HH | 0.817 | 0.024 | 0.030 | 0.039 |
-| S0 | RVI | -0.818 | 0.042 | 0.067 | 0.109 |
-| S1 | HV | 0.551 | 0.092 | 0.085 | 0.073 |
-| S1 | HH | 0.709 | 0.064 | 0.067 | 0.085 |
-| S1 | RVI | -0.709 | 0.133 | 0.171 | 0.321 |
-| S2 | HV | 0.533 | 0.050 | 0.067 | 0.095 |
-| S2 | HH | 0.467 | 0.067 | 0.088 | 0.131 |
-| S2 | RVI | -0.300 | 0.107 | 0.167 | 0.248 |
-| S3 | HV | 0.650 | 0.033 | 0.048 | 0.085 |
-| S3 | HH | 0.833 | 0.012 | 0.024 | 0.033 |
-| S3 | RVI | -0.717 | 0.083 | 0.121 | 0.186 |
-| S4 | HV | 0.770 | 0.024 | 0.024 | 0.048 |
-| S4 | HH | 0.673 | 0.030 | 0.047 | 0.073 |
-| S4 | RVI | 0.685 | 0.030 | 0.030 | 0.036 |
+| Site | Variable | Median rho | CI width, 1 km blocks | CI width, 2 km blocks (frozen) | CI width, 4 km blocks | CI width, 6 km blocks |
+|---|---|---|---|---|---|---|
+| S0 | HV | 0.600 | 0.041 | 0.060 | 0.085 | 0.109 |
+| S0 | HH | 0.817 | 0.024 | 0.030 | 0.039 | 0.047 |
+| S0 | RVI | -0.818 | 0.042 | 0.067 | 0.109 | 0.133 |
+| S1 | HV | 0.551 | 0.092 | 0.085 | 0.073 | n.c. |
+| S1 | HH | 0.709 | 0.064 | 0.067 | 0.085 | n.c. |
+| S1 | RVI | -0.709 | 0.133 | 0.171 | 0.321 | n.c. |
+| S2 | HV | 0.533 | 0.050 | 0.067 | 0.095 | 0.105 |
+| S2 | HH | 0.467 | 0.067 | 0.088 | 0.131 | 0.164 |
+| S2 | RVI | -0.300 | 0.107 | 0.167 | 0.248 | 0.286 |
+| S3 | HV | 0.650 | 0.033 | 0.048 | 0.085 | 0.097 |
+| S3 | HH | 0.833 | 0.012 | 0.024 | 0.033 | 0.033 |
+| S3 | RVI | -0.717 | 0.083 | 0.121 | 0.186 | 0.230 |
+| S4 | HV | 0.770 | 0.024 | 0.024 | 0.048 | 0.067 |
+| S4 | HH | 0.673 | 0.030 | 0.047 | 0.073 | 0.088 |
+| S4 | RVI | 0.685 | 0.030 | 0.030 | 0.036 | 0.036 |
 
 ## Table S22. Post hoc (revision): leave-one-date-out influence on the site E1 random-effects estimates. No single date is decisive: the largest movement anywhere is 0.099 (S2 RVI, dropping 2026-07-20) and no estimate changes sign under any single-date deletion. Source: revB_lodo.csv.
 
@@ -501,7 +501,7 @@ A note on tracks: confirmatory summaries were retained in the results files for 
 | Leave-one-site-out | drop S3: fitted contrast rice 0 to rice 1 | 0.337 |  |
 | Leave-one-site-out | drop S4: fitted contrast rice 0 to rice 1 | 0.256 |  |
 
-## Table S26. Post hoc (revision): sequential covariate ladder for D2 (MixedLM NDVI ~ HV + HH, block random intercepts). Steps M1-M4 share the SMAP-observed subsample, so the M0-to-M1 movement partly reflects the change of sample (pooled n 53,386 to 32,451). The frozen adjusted model (M1 + precipitation + rice + interaction, without temperature), refitted in the same code, reproduces the frozen D2 attenuations exactly (S0 0.543, S1 0.670, S2 -1.485, S3 0.306, pooled 0.028); M4 differs from it only by the ERA5 temperature term. Attenuation ratios are non-interpretable where the unadjusted coefficient is near zero or changes sign: all S4 steps (beta_HH,unadj approx. 0), the S0 HV ratios (sign change) and the S3 HV ratios (beta_HV,unadj approx. 0). Site-date variance inflation factors: SMAP 3.04, precipitation 1.98, temperature 2.07, day of year 5.35; SMAP-day-of-year correlation -0.76. Unique site-dates supporting the covariates: 49 in total (9-10 per site); SMAP is observed on 5/10, 6/10, 9/9, 6/10 and 4/10 NISAR dates at S0-S4. Source: revB_ladder.csv; revB_statistics.json (covariate_ladder).
+## Table S26. Post hoc (revision): sequential covariate ladder for D2 (MixedLM NDVI ~ HV + HH, block random intercepts). Steps M1-M4 share the SMAP-observed subsample, so the M0-to-M1 movement partly reflects the change of sample (pooled n 53,386 to 32,451). The frozen adjusted model (M1 + precipitation + rice + interaction, without temperature), refitted in the same code, reproduces the frozen D2 attenuations exactly (S0 0.543, S1 0.670, S2 -1.485, S3 0.306, pooled 0.028); M4 differs from it only by the ERA5 temperature term. Attenuation ratios are non-interpretable where the unadjusted coefficient is near zero or changes sign: all S4 steps (beta_HH,unadj approx. 0), the S0 HV ratios (sign change) and the S3 HV ratios (beta_HV,unadj approx. 0). Site-date variance inflation factors: SMAP 3.04, precipitation 1.98, temperature 2.07, day of year 5.35; SMAP-day-of-year correlation -0.76. Unique site-dates supporting the covariates: 49 in total (9-10 per site); SMAP is observed on 5/10, 6/10, 9/9, 6/10 and 4/10 NISAR dates at S0-S4. Source: revB_ladder.csv; revB_statistics.json (covariate_ladder); revB_ladder_bootstrap_convergence.json (extended bootstrap).
 
 | Scope | Step | n block-dates | beta_HH | Delta beta_HH vs M0 | Attenuation HH | beta_HV | Attenuation HV |
 |---|---|---|---|---|---|---|---|
@@ -536,7 +536,7 @@ A note on tracks: confirmatory summaries were retained in the results files for 
 | pooled | M3 + rice share | 32451 | 0.0208 | -0.0167 | +0.445 | 0.0232 | -0.272 |
 | pooled | M4 + HV x rice | 32451 | 0.0212 | -0.0164 | +0.436 | 0.0242 | -0.327 |
 
-*Bootstrap (2 km super-blocks, seed 7) for the M4 HH attenuation: S0 60 replicates, 95% CI [0.464, 0.570]; S1 202 replicates, 95% CI [0.376, 0.865]; S2 64 replicates, 95% CI [0.609, 1.241]; S3 60 replicates, 95% CI [0.429, 0.565]; S4 71 replicates, 95% CI [-31.551, 49.698]; pooled 24 replicates, 95% CI [0.405, 0.469]. Interval widths are stable from approx. 25-50 replicates at every interpretable scope; the 1,000-replicate target was infeasible at approx. 10-12 s per replicate per site (41 s pooled). S4's interval is non-interpretable at any replicate count (near-zero denominator).*
+*Bootstrap (2 km super-blocks) for the M4 HH attenuation, extended run (post hoc inference fix, 2026-12-01; identical estimand and resampling unit to the original run, with seed-offset chunks combined; revB_ladder_bootstrap_convergence.json): S0 600 replicates, 95% CI [0.458, 0.582]; S1 600 replicates, 95% CI [0.373, 0.873]; S2 600 replicates, 95% CI [0.601, 1.292]; S3 600 replicates, 95% CI [0.428, 0.573]; pooled 600 replicates, 95% CI [0.387, 0.495]. CI widths at the 500-replicate checkpoint are within 10% of the final widths at every scope (checkpoints at 100/200/300/500 replicates and the final count in the source file), demonstrating convergence rather than asserting it. S4 was not rerun: its interval from the original run (71 replicates, 95% CI [-31.551, 49.698]) is non-interpretable at any replicate count (near-zero denominator).*
 
 ## Table S27. Post hoc (revision): paired NISAR-Sentinel-1 benchmark recomputed at optical matching tolerances of +/-2 and +/-7 days around the frozen +/-4 days (all tolerances reported; none selected). 28 of 30 site x geometry cells are identical across tolerances because realised gaps are at most 2 days; the exception is the S3 all-dates sensitivity, where greedy date reassignment moves the estimate from -0.019 (+/-2 d) through +0.042 (+/-4 d) to +0.245 (+/-7 d). The confirmatory primary-geometry estimates are completely tolerance-insensitive. Source: revC_benchmark_tolerance.csv.
 

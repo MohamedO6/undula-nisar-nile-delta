@@ -1434,9 +1434,19 @@ BLOCKS += [
      "specifically: it is sensitivity of the HH coefficient to "
      "seasonal conditioning, reported as association only. "
      "Bootstrap intervals for the full-ladder attenuation rest on "
-     "24–202 replicates, with interval widths stable from ≈25–50 "
-     "replicates (convergence checks in Supplementary Table S26), "
-     "the same Monte Carlo scale as the frozen D2 bootstrap."),
+     "an extended run of the identical bootstrap (post hoc "
+     "inference fix): 600 replicates per scope, combined from "
+     "seed-offset chunks, with the interval widths at the "
+     "500-replicate checkpoint within 10% of the final widths at "
+     "every scope — convergence demonstrated rather than asserted "
+     "(Supplementary Table S26). The extension matters most where "
+     "the original time-boxed run was thinnest: the pooled "
+     "full-ladder interval widens from [0.41, 0.47] at 24 "
+     "replicates to [0.39, 0.50] at 600, and every time-boxed "
+     "interval is nested within its extended counterpart, so no "
+     "attenuation reading changes — the pooled interval still "
+     "excludes the frozen pooled attenuation of 0.03 by a wide "
+     "margin."),
     ("p",
      "Applied exactly as written, the decision table matches Row 2 at S0 "
      "and at S1 individually: at the two highest-rice sites, the seasonal "

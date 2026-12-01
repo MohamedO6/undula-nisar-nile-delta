@@ -1,0 +1,10 @@
+{
+ "scope": "pooled",
+ "chunk": 6,
+ "seed": 6061,
+ "reps_target": 75,
+ "reps_attempted": 75,
+ "n_ok": 75,
+ "elapsed_s": 2445.8,
+ "status": "done"
+}

@@ -1,0 +1,10 @@
+{
+ "scope": "S2",
+ "chunk": 3,
+ "seed": 3034,
+ "reps_target": 204,
+ "reps_attempted": 204,
+ "n_ok": 204,
+ "elapsed_s": 1992.5,
+ "status": "done"
+}

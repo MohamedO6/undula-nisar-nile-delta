@@ -1,0 +1,10 @@
+{
+ "scope": "S3",
+ "chunk": 3,
+ "seed": 3034,
+ "reps_target": 251,
+ "reps_attempted": 251,
+ "n_ok": 251,
+ "elapsed_s": 2813.8,
+ "status": "done"
+}

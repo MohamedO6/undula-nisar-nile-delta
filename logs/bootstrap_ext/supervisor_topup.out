@@ -1,0 +1,18 @@
+topup supervisor start: 8 jobs; progress={'S0': 423, 'S1': 600, 'S2': 396, 'S3': 349, 'pooled': 183}
+[      0s] launched pooled c3 (reps 75, seed 3034)
+[      0s] launched S3 c3 (reps 251, seed 3034)
+[      0s] launched S2 c3 (reps 204, seed 3034)
+[      0s] launched S0 c3 (reps 177, seed 3034)
+[      0s] launched pooled c4 (reps 75, seed 4043)
+[   1950s] finished S0 c3 rc=0; progress={'S0': 600, 'S1': 600, 'S2': 591, 'S3': 529, 'pooled': 263}
+[   1950s] launched pooled c5 (reps 75, seed 5052)
+[   2010s] finished S2 c3 rc=0; progress={'S0': 600, 'S1': 600, 'S2': 600, 'S3': 534, 'pooled': 268}
+[   2010s] launched pooled c6 (reps 75, seed 6061)
+[   2850s] finished S3 c3 rc=0; progress={'S0': 600, 'S1': 600, 'S2': 600, 'S3': 600, 'pooled': 338}
+[   2850s] launched pooled c7 (reps 117, seed 7070)
+[   3270s] finished pooled c4 rc=0; progress={'S0': 600, 'S1': 600, 'S2': 600, 'S3': 600, 'pooled': 383}
+[   3390s] finished pooled c3 rc=0; progress={'S0': 600, 'S1': 600, 'S2': 600, 'S3': 600, 'pooled': 403}
+[   4470s] finished pooled c5 rc=0; progress={'S0': 600, 'S1': 600, 'S2': 600, 'S3': 600, 'pooled': 533}
+[   4500s] finished pooled c6 rc=0; progress={'S0': 600, 'S1': 600, 'S2': 600, 'S3': 600, 'pooled': 538}
+[   5190s] finished pooled c7 rc=0; progress={'S0': 600, 'S1': 600, 'S2': 600, 'S3': 600, 'pooled': 600}
+ALL DONE in 5190s; final={'S0': 600, 'S1': 600, 'S2': 600, 'S3': 600, 'pooled': 600}

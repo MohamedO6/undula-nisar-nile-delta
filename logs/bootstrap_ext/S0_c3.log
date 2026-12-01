@@ -1,0 +1,43 @@
+[    1.2s] panel S0: 1468 blocks, 10 dates, 14680 rows
+[    1.9s] panel S1: 318 blocks, 10 dates, 3180 rows
+[    2.6s] panel S2: 1188 blocks, 9 dates, 10692 rows
+[    3.4s] panel S3: 1488 blocks, 10 dates, 14880 rows
+[    4.4s] panel S4: 1286 blocks, 10 dates, 12860 rows
+[     4.6s] S0 c3: panel rows=14680 superblocks=99 terms_full=['sm', 'precip12', 't2m', 'rice_share_2023', 'hv_db:rice_share_2023']
+[    49.8s] S0 c3: rep 5/177 (5 ok)
+[    91.9s] S0 c3: rep 10/177 (10 ok)
+[   132.3s] S0 c3: rep 15/177 (15 ok)
+[   173.4s] S0 c3: rep 20/177 (20 ok)
+[   214.0s] S0 c3: rep 25/177 (25 ok)
+[   271.8s] S0 c3: rep 30/177 (30 ok)
+[   331.6s] S0 c3: rep 35/177 (35 ok)
+[   400.9s] S0 c3: rep 40/177 (40 ok)
+[   440.0s] S0 c3: rep 45/177 (45 ok)
+[   487.9s] S0 c3: rep 50/177 (50 ok)
+[   534.0s] S0 c3: rep 55/177 (55 ok)
+[   571.6s] S0 c3: rep 60/177 (60 ok)
+[   620.3s] S0 c3: rep 65/177 (65 ok)
+[   665.7s] S0 c3: rep 70/177 (70 ok)
+[   731.8s] S0 c3: rep 75/177 (75 ok)
+[   779.2s] S0 c3: rep 80/177 (80 ok)
+[   836.3s] S0 c3: rep 85/177 (85 ok)
+[   895.8s] S0 c3: rep 90/177 (90 ok)
+[   958.2s] S0 c3: rep 95/177 (95 ok)
+[  1010.3s] S0 c3: rep 100/177 (100 ok)
+[  1064.5s] S0 c3: rep 105/177 (105 ok)
+[  1117.7s] S0 c3: rep 110/177 (110 ok)
+[  1185.1s] S0 c3: rep 115/177 (115 ok)
+[  1223.8s] S0 c3: rep 120/177 (120 ok)
+[  1267.8s] S0 c3: rep 125/177 (125 ok)
+[  1308.2s] S0 c3: rep 130/177 (130 ok)
+[  1376.6s] S0 c3: rep 135/177 (135 ok)
+[  1453.3s] S0 c3: rep 140/177 (140 ok)
+[  1512.3s] S0 c3: rep 145/177 (145 ok)
+[  1575.8s] S0 c3: rep 150/177 (150 ok)
+[  1651.0s] S0 c3: rep 155/177 (155 ok)
+[  1695.1s] S0 c3: rep 160/177 (160 ok)
+[  1769.1s] S0 c3: rep 165/177 (165 ok)
+[  1835.7s] S0 c3: rep 170/177 (170 ok)
+[  1890.8s] S0 c3: rep 175/177 (175 ok)
+[  1912.0s] S0 c3: rep 177/177 (177 ok)
+[  1912.0s] S0 c3: FINISHED reps_attempted=177 n_ok=177

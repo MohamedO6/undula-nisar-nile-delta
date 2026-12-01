@@ -1,0 +1,31 @@
+[    2.3s] panel S0: 1468 blocks, 10 dates, 14680 rows
+[    3.9s] panel S1: 318 blocks, 10 dates, 3180 rows
+[    5.2s] panel S2: 1188 blocks, 9 dates, 10692 rows
+[    6.4s] panel S3: 1488 blocks, 10 dates, 14880 rows
+[    8.0s] panel S4: 1286 blocks, 10 dates, 12860 rows
+[     9.3s] pooled c7: panel rows=56292 superblocks=426 terms_full=['sm', 'precip12', 't2m', 'rice_share_2023', 'hv_db:rice_share_2023']
+[   241.0s] pooled c7: rep 5/117 (5 ok)
+[   459.2s] pooled c7: rep 10/117 (10 ok)
+[   602.5s] pooled c7: rep 15/117 (15 ok)
+[   733.5s] pooled c7: rep 20/117 (20 ok)
+[   858.9s] pooled c7: rep 25/117 (25 ok)
+[   982.3s] pooled c7: rep 30/117 (30 ok)
+[  1110.2s] pooled c7: rep 35/117 (35 ok)
+[  1233.9s] pooled c7: rep 40/117 (40 ok)
+[  1361.9s] pooled c7: rep 45/117 (45 ok)
+[  1487.1s] pooled c7: rep 50/117 (50 ok)
+[  1603.3s] pooled c7: rep 55/117 (55 ok)
+[  1661.8s] pooled c7: rep 60/117 (60 ok)
+[  1718.6s] pooled c7: rep 65/117 (65 ok)
+[  1773.7s] pooled c7: rep 70/117 (70 ok)
+[  1830.7s] pooled c7: rep 75/117 (75 ok)
+[  1888.8s] pooled c7: rep 80/117 (80 ok)
+[  1945.1s] pooled c7: rep 85/117 (85 ok)
+[  2001.9s] pooled c7: rep 90/117 (90 ok)
+[  2058.9s] pooled c7: rep 95/117 (95 ok)
+[  2116.9s] pooled c7: rep 100/117 (100 ok)
+[  2173.4s] pooled c7: rep 105/117 (105 ok)
+[  2230.9s] pooled c7: rep 110/117 (110 ok)
+[  2290.1s] pooled c7: rep 115/117 (115 ok)
+[  2314.5s] pooled c7: rep 117/117 (117 ok)
+[  2314.5s] pooled c7: FINISHED reps_attempted=117 n_ok=117

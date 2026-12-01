@@ -543,36 +543,62 @@ ladder steps.
 
 ### 4.5 Bootstrap: replicates achieved and convergence
 
-Target was 1,000 replicates per site / pooled for the **full-ladder
-(M4)** HH attenuation, resampling 2 km super-blocks as in the frozen D2.
-Runtime made the target infeasible: one replicate is two MixedLM fits on
-a resampled panel and took ≈ 10–12 s per site and ≈ 41 s pooled. We
-therefore ran time-boxed replicates (600 s per site, 900 s pooled; seed
-7 as in the frozen D2) and recorded the CI width at replicate-count
-checkpoints to demonstrate convergence:
+**Extended run (inference fix, 2026-12-01; supersedes the time-boxed
+run below the table).** The original revision run was time-boxed
+(600 s per site, 900 s pooled; seed 7 as in the frozen D2) and
+achieved only 24 pooled / 60–202 per-site replicates. The approved
+inference fix reran the **identical** bootstrap — same estimand
+(M4 full-ladder HH attenuation), same resampling unit (2 km
+super-blocks), same model pair and fit code
+(`src/10_ladder_bootstrap_ext.py`, importing `fit_mixedlm_spec` and
+`LADDER` from this work package's script) — at **600 successful
+replicates per scope**, parallelised over seed-offset chunks
+(chunk k seed = 7 + 1009·k; chunk 0 therefore continues the original
+seed-7 stream, and its early checkpoints reproduce the original
+run's exactly: S1 width at n = 10 is 0.516 and S2's is 0.758 in
+both). Chunks were combined in index order by
+`src/10b_combine_ladder_bootstrap.py`; the full distributions and
+checkpoint intervals are recorded in
+`revB_ladder_bootstrap_convergence.{csv,json}`. A VM service restart
+killed the first supervisor mid-run; no replicates were lost
+(per-replicate flush; zero failed replicates in the entire run) and
+the remainders were completed as top-up chunks with the next seed
+indices (`logs/bootstrap_ext/RESTART_NOTE.txt`). S4 was **not**
+rerun: its ratio is non-interpretable at any replicate count.
 
-| Scope | Reps (all OK) | s/rep | M4 attenuation 95% CI | CI width at n = 10 / 25 / 50 / 100 / 200 |
-|---|---|---|---|---|
-| S0 | 60 | 10.9 | [0.464, 0.570] | 0.094 / 0.109 / 0.111 / — / — |
-| S1 | 202 | 3.3 | [0.376, 0.865] | 0.516 / 0.500 / 0.531 / 0.508 / 0.490 |
-| S2 | 64 | 12.4 | [0.609, 1.241] | 0.758 / 0.754 / 0.654 / — / — |
-| S3 | 60 | 10.2 | [0.429, 0.565] | 0.117 / 0.156 / 0.135 / — / — |
-| S4 | 71 | 9.2 | [−31.6, +49.7] (**n.i.**) | 34.7 / 68.7 / 73.9 / — / — |
-| Pooled | 24 | 40.7 | [0.405, 0.469] | 0.066 (n = 10); final width 0.064 |
+| Scope | Reps (all OK) | M4 attenuation 95% CI (600 reps) | CI width at n = 100 / 200 / 300 / 500 / 600 |
+|---|---|---|---|
+| S0 | 600 | [0.458, 0.582] | 0.104 / 0.111 / 0.118 / 0.121 / 0.123 |
+| S1 | 600 | [0.373, 0.873] | 0.508 / 0.490 / 0.503 / 0.499 / 0.500 |
+| S2 | 600 | [0.601, 1.292] | 0.831 / 0.843 / 0.844 / 0.757 / 0.691 |
+| S3 | 600 | [0.428, 0.573] | 0.143 / 0.141 / 0.150 / 0.148 / 0.145 |
+| S4 | — (not rerun) | [−31.6, +49.7] at 71 reps (**n.i.**) | — |
+| Pooled | 600 | [0.387, 0.495] | 0.108 / 0.117 / 0.111 / 0.107 / 0.108 |
 
-**Convergence reading.** Where the ratio is interpretable, CI width is
-stable from ≈ 25–50 replicates (S0: 0.109 → 0.111; S1: ≈ 0.49–0.53
-throughout; pooled width at 24 reps, 0.064, matches its 10-rep width,
-0.066), so the achieved counts — though far below the 1,000 target —
-support the intervals quoted, at roughly the same Monte Carlo precision
-as the frozen 60/24-replicate intervals. S1's interval remains wide at
-every replicate count because the panel is small, not because of Monte
-Carlo noise. S4's width *grows* with replicates, the signature of a
-ratio with a near-zero denominator: it is reported as non-interpretable
-at any replicate count. S2's M4 interval [0.609, 1.241] excludes the
-frozen-formula value (−1.485) entirely — the bootstrap quantifies the
-M4 model, and the M4-vs-frozen gap at S2 is the temperature term (§4.2,
-point 4), not bootstrap noise.
+**Convergence reading.** Widths at the 500-replicate checkpoint are
+within 10% of the final widths at every scope (S0 1.4%, S1 0.3%,
+S3 1.6%, pooled 1.0%; S2 9.6%, the least converged — its heavy-tailed
+ratio distribution kept narrowing slowly, 0.844 at n = 300 to 0.691
+at n = 600, without any change in what the interval says). Every
+time-boxed interval from the original run is **nested within** its
+extended counterpart (S0 [0.464, 0.570] ⊂ [0.458, 0.582]; S1
+[0.376, 0.865] ⊂ [0.373, 0.873]; S2 [0.609, 1.241] ⊂ [0.601, 1.292];
+S3 [0.429, 0.565] ⊂ [0.428, 0.573]; pooled [0.405, 0.469] ⊂
+[0.387, 0.495]), so no attenuation reading changes. The extension
+mattered most exactly where the original run was thinnest: the
+pooled interval's width nearly doubled (0.064 → 0.108), i.e. the
+24-replicate interval was Monte-Carlo-optimistic — but it still
+excludes the frozen pooled attenuation (0.028) by a wide margin, so
+the §4.2 non-robustness conclusion (frozen 0.028 vs full-ladder
+≈ 0.44) is unchanged and now rests on a demonstrated-converged
+interval. S1's interval remains wide at every replicate count
+because the panel is small, not because of Monte Carlo noise. S2's
+M4 interval still excludes the frozen-formula value (−1.485)
+entirely — the bootstrap quantifies the M4 model, and the
+M4-vs-frozen gap at S2 is the temperature term (§4.2, point 4), not
+bootstrap noise. S4's width *grows* with replicates in the original
+run, the signature of a ratio with a near-zero denominator: it is
+reported as non-interpretable at any replicate count.
 
 ---
 

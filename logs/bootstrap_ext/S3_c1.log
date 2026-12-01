@@ -1,0 +1,37 @@
+[    1.6s] panel S0: 1468 blocks, 10 dates, 14680 rows
+[    3.0s] panel S1: 318 blocks, 10 dates, 3180 rows
+[    4.2s] panel S2: 1188 blocks, 9 dates, 10692 rows
+[    5.3s] panel S3: 1488 blocks, 10 dates, 14880 rows
+[    7.1s] panel S4: 1286 blocks, 10 dates, 12860 rows
+[     7.5s] S3 c1: panel rows=14880 superblocks=99 terms_full=['sm', 'precip12', 't2m', 'rice_share_2023', 'hv_db:rice_share_2023']
+[    83.9s] S3 c1: rep 5/150 (5 ok)
+[   138.1s] S3 c1: rep 10/150 (10 ok)
+[   184.2s] S3 c1: rep 15/150 (15 ok)
+[   226.0s] S3 c1: rep 20/150 (20 ok)
+[   269.1s] S3 c1: rep 25/150 (25 ok)
+[   339.4s] S3 c1: rep 30/150 (30 ok)
+[   404.8s] S3 c1: rep 35/150 (35 ok)
+[   452.9s] S3 c1: rep 40/150 (40 ok)
+[   496.8s] S3 c1: rep 45/150 (45 ok)
+[   548.5s] S3 c1: rep 50/150 (50 ok)
+[   594.6s] S3 c1: rep 55/150 (55 ok)
+[   653.2s] S3 c1: rep 60/150 (60 ok)
+[   716.9s] S3 c1: rep 65/150 (65 ok)
+[   799.5s] S3 c1: rep 70/150 (70 ok)
+[   883.4s] S3 c1: rep 75/150 (75 ok)
+[   948.6s] S3 c1: rep 80/150 (80 ok)
+[   993.5s] S3 c1: rep 85/150 (85 ok)
+[  1041.3s] S3 c1: rep 90/150 (90 ok)
+[  1091.2s] S3 c1: rep 95/150 (95 ok)
+[  1150.7s] S3 c1: rep 100/150 (100 ok)
+[  1207.7s] S3 c1: rep 105/150 (105 ok)
+[  1263.2s] S3 c1: rep 110/150 (110 ok)
+[  1311.6s] S3 c1: rep 115/150 (115 ok)
+[  1362.2s] S3 c1: rep 120/150 (120 ok)
+[  1415.5s] S3 c1: rep 125/150 (125 ok)
+[  1465.0s] S3 c1: rep 130/150 (130 ok)
+[  1519.3s] S3 c1: rep 135/150 (135 ok)
+[  1588.6s] S3 c1: rep 140/150 (140 ok)
+[  1654.1s] S3 c1: rep 145/150 (145 ok)
+[  1698.2s] S3 c1: rep 150/150 (150 ok)
+[  1698.2s] S3 c1: FINISHED reps_attempted=150 n_ok=150

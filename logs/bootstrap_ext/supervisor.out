@@ -1,0 +1,26 @@
+supervisor start: 22 jobs, concurrency 5
+[      0s] launched pooled c0 (reps 75, seed 7)
+[      0s] launched S0 c0 (reps 150, seed 7)
+[      0s] launched S2 c0 (reps 150, seed 7)
+[      0s] launched S3 c0 (reps 150, seed 7)
+[      0s] launched S1 c0 (reps 300, seed 7)
+[   1110s] finished S1 c0 rc=0; progress={'S0': 110, 'S1': 300, 'S2': 115, 'S3': 90, 'pooled': 20}
+[   1110s] launched pooled c1 (reps 75, seed 1016)
+[   1470s] finished S2 c0 rc=0; progress={'S0': 145, 'S1': 300, 'S2': 150, 'S3': 120, 'pooled': 35}
+[   1470s] launched S0 c1 (reps 150, seed 1016)
+[   1500s] finished S0 c0 rc=0; progress={'S0': 150, 'S1': 300, 'S2': 150, 'S3': 125, 'pooled': 35}
+[   1500s] launched S2 c1 (reps 150, seed 1016)
+[   1770s] finished S3 c0 rc=0; progress={'S0': 175, 'S1': 300, 'S2': 170, 'S3': 150, 'pooled': 50}
+[   1770s] launched S3 c1 (reps 150, seed 1016)
+[   2940s] finished S2 c1 rc=0; progress={'S0': 285, 'S1': 300, 'S2': 300, 'S3': 250, 'pooled': 105}
+[   2940s] launched S1 c1 (reps 300, seed 1016)
+[   3090s] finished S0 c1 rc=0; progress={'S0': 300, 'S1': 340, 'S2': 300, 'S3': 260, 'pooled': 110}
+[   3090s] launched pooled c2 (reps 75, seed 2025)
+[   3300s] finished pooled c0 rc=0; progress={'S0': 300, 'S1': 400, 'S2': 300, 'S3': 280, 'pooled': 125}
+[   3300s] launched S0 c2 (reps 150, seed 2025)
+[   3510s] finished S3 c1 rc=0; progress={'S0': 315, 'S1': 470, 'S2': 300, 'S3': 300, 'pooled': 130}
+[   3511s] launched S2 c2 (reps 150, seed 2025)
+[   3961s] finished S1 c1 rc=0; progress={'S0': 360, 'S1': 600, 'S2': 340, 'S3': 300, 'pooled': 160}
+[   3961s] launched S3 c2 (reps 150, seed 2025)
+[   4441s] finished pooled c1 rc=0; progress={'S0': 410, 'S1': 600, 'S2': 385, 'S3': 340, 'pooled': 180}
+[   4441s] launched pooled c3 (reps 75, seed 3034)
