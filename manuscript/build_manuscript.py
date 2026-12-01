@@ -141,6 +141,12 @@ def mnary(chr_, sub, sup, body):
     ch = M("chr")
     ch.set(f"{{{M_NS}}}val", chr_)
     pr.append(ch)
+    # Display-style limits above/below the operator (LaTeX \sum semantics).
+    # Without limLoc, Word falls back to side-set limits that render as
+    # cramped side scripts and are easy to miss (author report, 2026-12-01).
+    lim = M("limLoc")
+    lim.set(f"{{{M_NS}}}val", "undOvr")
+    pr.append(lim)
     pr.append(_ctrlpr())
     el.append(pr)
     el.append(_box("sub", sub or []))
