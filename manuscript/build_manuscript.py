@@ -999,10 +999,19 @@ BLOCKS = [
      "and empirical semivariograms of the ρ fields decay to ≈0.1 at "
      "3–4 km, a practical range of roughly 4–6 km (Supplementary "
      "Table S20). The 2 km super-block therefore captures the bulk of "
-     "the short-range dependence; a post hoc sensitivity at 1 km and "
-     "4 km super-block sizes widened or narrowed the median intervals "
-     "by up to a factor of ≈2 (widest at 4 km) without changing any "
-     "sign or conclusion (Supplementary Table S21). Combining the AR(1) "
+     "the short-range dependence, but it does not span the full "
+     "practical range, so wherever the site-median intervals are "
+     "summarised the frozen 2 km intervals are accompanied by a post "
+     "hoc conservative bound: at 4 km super-blocks the median "
+     "intervals widen by up to a factor of ≈2 relative to 2 km "
+     "(widths 0.03–0.32 across sites and variables), and at 6 km — "
+     "the upper end of the practical range — by a factor of "
+     "≈1.2–2.8 relative to 2 km at the four sites whose panels span "
+     "at least ten distinct 6 km super-blocks. At S1 the panel's 318 "
+     "blocks occupy only five distinct 6 km super-blocks, so the S1 "
+     "sensitivity stops at 4 km, where its intervals are already "
+     "discreteness-dominated. No median changes sign at any "
+     "super-block size (Supplementary Table S21). Combining the AR(1) "
      "temporal design effect with a Moran's-I spatial design effect, a "
      "site panel's effective information is roughly an order of "
      "magnitude below its nominal block-date count (e.g. ≈1,050–1,230 "
@@ -1256,7 +1265,14 @@ BLOCKS += [
      "wide — for HH, [−0.09, 0.95] — so the pooled means describe "
      "these five sites, not a guaranteed value at a new site; for RVI "
      "the prediction interval spans the attainable scale, formalising "
-     "the site-dependence of its sign."),
+     "the site-dependence of its sign. The site medians carry their "
+     "own post hoc bound: under the 4 km super-block sensitivity "
+     "their intervals widen by up to a factor of ≈2 relative to the "
+     "frozen 2 km intervals, and under 6 km by ≈1.2–2.8 at the four "
+     "sites where that size is estimable (S1 stops at 4 km; "
+     "Section 3.2), without any change of sign; those wider "
+     "intervals are the conservative bound on the median estimates "
+     "(Supplementary Table S21)."),
     ("fig", "fig3_forest_e1.png",
      "Fig. 3. Forest plot of the primary estimand E1 — the within-block "
      "temporal association between NISAR backscatter and NDVI (per-block "
@@ -1302,7 +1318,9 @@ BLOCKS += [
      "ESS = blocks × §T_{\\mathrm{eff}}§. Pooled rows are random-effects "
      "meta-analyses across the five sites (k = 5). Super-block bootstrap "
      "confidence intervals for the site medians are tabled in "
-     "Supplementary Table S2."),
+     "Supplementary Table S2; their post hoc conservative bound under "
+     "4 km (and, where estimable, 6 km) super-blocks is tabled in "
+     "Supplementary Table S21."),
     ("h2", "4.3. The RVI anomaly and the rice gradient"),
     ("p",
      "The pilot's anomaly replicates at panel scale and organises itself "

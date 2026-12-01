@@ -127,6 +127,20 @@ sparse, few distinct super-blocks exist at 4 km, and the interval is
 discreteness-dominated — a small-panel artefact, not evidence that larger
 blocks reduce uncertainty.
 
+**Addendum (inference fix, 2026-12-01).** The 4 km widths above are
+now also presented in the main text (§3.2, §4.2, Table 2 caption) as
+the explicitly labelled conservative bound alongside the frozen 2 km
+intervals, and the sensitivity is extended to 6 km super-blocks
+(12 × 12 blocks; `src/10_superblock_6km.py`, same machinery, 2,000
+replicates, seed 20261130; `revB_superblock_6km.csv`). A 6 km interval
+is computed only where a panel spans ≥ 10 distinct 6 km super-blocks:
+S0, S2, S3 and S4 span all 16 and are computed for every variable
+(widths 0.033–0.286; ≈1.2–2.8 × the frozen 2 km widths; no sign
+changes); S1's 318 blocks occupy only **5** distinct 6 km
+super-blocks, so S1 is not computed at 6 km — its sensitivity stops
+at 4 km, where its intervals are already discreteness-dominated (the
+artefact above). Table S21 carries the 6 km column.
+
 ### 1.4 Leave-one-date-out (LODO)
 
 Site E1 random-effects ρ recomputed dropping each primary-track date in

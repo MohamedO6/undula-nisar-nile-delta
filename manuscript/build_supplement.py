@@ -637,18 +637,24 @@ register("S20",
 
 # --------------------------------------- S21 super-block sensitivity
 _sb = _rd("revB_superblock_sens.csv")
+_sb6 = {(r["site"], r["variable"]): r
+        for r in _rd("revB_superblock_6km.csv")}
 rows = []
 for s in SITES:
     for vk, vl in VARS:
         sel = {int(r["superblock_km"]): r for r in _sb
                if r["site"] == s and r["variable"] == vk}
+        r6 = _sb6[(s, vk)]
+        w6 = f3(float(r6["ci_width"])) if r6["computed"] == "True" \
+            else "n.c."
         rows.append([s, vl, f3(float(sel[2]["median_rho"])),
                      f3(float(sel[1]["ci_width"])),
                      f3(float(sel[2]["ci_width"])),
-                     f3(float(sel[4]["ci_width"]))])
+                     f3(float(sel[4]["ci_width"])), w6])
 write_csv("supp_s21_superblock.csv",
           ["Site", "Variable", "Median rho", "CI width, 1 km blocks",
-           "CI width, 2 km blocks (frozen)", "CI width, 4 km blocks"],
+           "CI width, 2 km blocks (frozen)", "CI width, 4 km blocks",
+           "CI width, 6 km blocks"],
           rows)
 register("S21",
          "Post hoc (revision): sensitivity of the E1 site-median "
@@ -657,8 +663,13 @@ register("S21",
          "1 km to 2 km widens intervals by a factor of ≈1.3–1.6 and "
          "from 2 km to 4 km by a further ≈1.3–1.9; no median changes "
          "sign at any block size. The S1 HV row is non-monotone "
-         "(discreteness at 318 blocks). Source: "
-         "revB_superblock_sens.csv.",
+         "(discreteness at 318 blocks). The 6 km column (12 x 12 "
+         "blocks; src/10_superblock_6km.py) is computed only where a "
+         "panel spans at least ten distinct 6 km super-blocks: S0, S2, "
+         "S3 and S4 span all 16, while S1's 318 blocks occupy only "
+         "five, so S1 stops at 4 km (n.c. = not computed). At 6 km the "
+         "widths are ≈1.2–2.8 times the frozen 2 km widths. Source: "
+         "revB_superblock_sens.csv; revB_superblock_6km.csv.",
          "supp_s21_superblock.csv")
 
 # ------------------------------------------------- S22 LODO
@@ -797,16 +808,43 @@ write_csv("supp_s26_ladder.csv",
            "Delta beta_HH vs M0", "Attenuation HH", "beta_HV",
            "Attenuation HV"], rows)
 _bc = REVB["covariate_ladder"]["bootstrap_convergence_M4_HH"]
-_boot_note = ("Bootstrap (2 km super-blocks, seed 7) for the M4 HH "
-              "attenuation: " + "; ".join(
-                  f"{sc} { _bc[sc]['n_ok']} replicates, 95% CI "
-                  f"{ci(_bc[sc]['attenuation_M4_hh_bootstrap_95ci'], 3)}"
-                  for sc in SITES + ["pooled"]) + ". Interval widths "
-              "are stable from approx. 25-50 replicates at every "
-              "interpretable scope; the 1,000-replicate target was "
-              "infeasible at approx. 10-12 s per replicate per site "
-              "(41 s pooled). S4's interval is non-interpretable at "
-              "any replicate count (near-zero denominator).")
+_ext_path = RES / "revB_ladder_bootstrap_convergence.json"
+if _ext_path.exists():
+    _ext = json.loads(_ext_path.read_text())["scopes"]
+    _ext_scopes = ["S0", "S1", "S2", "S3", "pooled"]
+    _drift = max(
+        abs(_ext[sc]["checkpoints"]["500"]["ci_width"]
+            - _ext[sc]["ci_width_final"]) / _ext[sc]["ci_width_final"]
+        for sc in _ext_scopes)
+    _boot_note = (
+        "Bootstrap (2 km super-blocks) for the M4 HH attenuation, "
+        "extended run (post hoc inference fix, 2026-12-01; identical "
+        "estimand and resampling unit to the original run, with "
+        "seed-offset chunks combined; "
+        "revB_ladder_bootstrap_convergence.json): " + "; ".join(
+            f"{sc} {_ext[sc]['n_ok']} replicates, 95% CI "
+            f"{ci(_ext[sc]['attenuation_M4_hh_bootstrap_95ci'], 3)}"
+            for sc in _ext_scopes) + ". CI widths at the "
+        "500-replicate checkpoint are within "
+        f"{_drift * 100:.0f}% of the final widths at every scope "
+        "(checkpoints at 100/200/300/500/1000 replicates in the "
+        "source file), demonstrating convergence rather than "
+        "asserting it. S4 was not rerun: its interval from the "
+        f"original run ({_bc['S4']['n_ok']} replicates, 95% CI "
+        f"{ci(_bc['S4']['attenuation_M4_hh_bootstrap_95ci'], 3)}) is "
+        "non-interpretable at any replicate count (near-zero "
+        "denominator).")
+else:
+    _boot_note = ("Bootstrap (2 km super-blocks, seed 7) for the M4 HH "
+                  "attenuation: " + "; ".join(
+                      f"{sc} { _bc[sc]['n_ok']} replicates, 95% CI "
+                      f"{ci(_bc[sc]['attenuation_M4_hh_bootstrap_95ci'], 3)}"
+                      for sc in SITES + ["pooled"]) + ". Interval widths "
+                  "are stable from approx. 25-50 replicates at every "
+                  "interpretable scope; the 1,000-replicate target was "
+                  "infeasible at approx. 10-12 s per replicate per site "
+                  "(41 s pooled). S4's interval is non-interpretable at "
+                  "any replicate count (near-zero denominator).")
 _vif = REVB["covariate_ladder"]["vif_site_date_level"]
 register("S26",
          "Post hoc (revision): sequential covariate ladder for D2 "
@@ -829,7 +867,9 @@ register("S26",
          "Unique site-dates supporting the covariates: 49 in total "
          "(9-10 per site); SMAP is observed on 5/10, 6/10, 9/9, 6/10 "
          "and 4/10 NISAR dates at S0-S4. Source: revB_ladder.csv; "
-         "revB_statistics.json (covariate_ladder).",
+         "revB_statistics.json (covariate_ladder); "
+         "revB_ladder_bootstrap_convergence.json (extended "
+         "bootstrap).",
          "supp_s26_ladder.csv",
          notes=[_boot_note])
 
