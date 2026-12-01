@@ -227,8 +227,8 @@ resumable after interruption.
   pairing rule (the ascending S1 pass is nearly anti-phased with
   the NISAR cadence in summer 2026). All-dates sensitivity:
   dz −0.031 [−0.054, −0.006] over 2,738 blocks (S0/S2/S3/S4).
-  Pooled D1 (RE RVI by stratum): rice-dominant −0.658 (885 blocks),
-  mixed −0.411 (1,049), low-rice −0.133 (1,543). Pooled D2 HH
+  Pooled D1 (RE RVI by stratum): rice-dominant −0.658 (1,080 blocks),
+  mixed −0.411 (1,422), low-rice −0.133 (3,229). Pooled D2 HH
   attenuation 0.028 [−0.014, 0.051] — the S0/S1 attenuation does
   **not** generalise. Pooled D3: HH excess in−out of flooding
   window −1.27 dB (no excess; bounded, left-censored). Pooled D6:
