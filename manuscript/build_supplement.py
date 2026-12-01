@@ -596,24 +596,662 @@ register("S19",
          "only. Source: blocksize_sensitivity.csv.",
          "supp_s19_blocksize.csv")
 
+# ============================================ Revision tables S20–S36
+# Post hoc / sensitivity tables of the 2026-12-01 Q1 revision (Work
+# Packages A–D; src/09a_maturity_all_sites.py, src/09b_statistics.py,
+# src/09c_revision_wpc.py, src/09d_ml_ladder.py). All values are read
+# from the rev* results files; every table is labelled post hoc.
+
+REVB = load("revB_statistics.json")
+REVC = load("revC_summary.json")
+REVD = load("revD_ml_ladder.json")
+REVA = load("revA_maturity_all_sites.json")
+VARLBL = {"hv_db": "HV", "hh_db": "HH", "rvi": "RVI"}
+
+
+def _rd(name):
+    return list(csv.DictReader(open(RES / name, encoding="utf-8")))
+
+
+# ------------------------------------------------- S20 Moran's I
+rows = []
+for r in _rd("revB_morans_i.csv"):
+    rows.append([r["site"], VARLBL[r["variable"]],
+                 f3(float(r["morans_I"])),
+                 f"{float(r['perm_p_two_sided_approx']):.3f}",
+                 r["n_blocks"]])
+write_csv("supp_s20_morans.csv",
+          ["Site", "Variable", "Moran's I", "Permutation p", "Blocks"],
+          rows)
+register("S20",
+         "Post hoc (revision): spatial autocorrelation of the per-block "
+         "E1 ρ fields (rook adjacency on the 40 × 40 block grid; 999 "
+         "permutations, seed 20261130). Moran's I is 0.24–0.51 across "
+         "sites and variables (all p = 0.001, the resolution floor). "
+         "Empirical semivariograms of the ρ fields (revB_statistics.json) "
+         "decay to ≈0.1 at 3–4 km, a practical range of roughly 4–6 km "
+         "at S0–S3; at S4 correlation persists to 9 km, consistent with "
+         "a smooth site-scale trend. Source: revB_morans_i.csv; "
+         "src/09b_statistics.py.",
+         "supp_s20_morans.csv")
+
+# --------------------------------------- S21 super-block sensitivity
+_sb = _rd("revB_superblock_sens.csv")
+rows = []
+for s in SITES:
+    for vk, vl in VARS:
+        sel = {int(r["superblock_km"]): r for r in _sb
+               if r["site"] == s and r["variable"] == vk}
+        rows.append([s, vl, f3(float(sel[2]["median_rho"])),
+                     f3(float(sel[1]["ci_width"])),
+                     f3(float(sel[2]["ci_width"])),
+                     f3(float(sel[4]["ci_width"]))])
+write_csv("supp_s21_superblock.csv",
+          ["Site", "Variable", "Median rho", "CI width, 1 km blocks",
+           "CI width, 2 km blocks (frozen)", "CI width, 4 km blocks"],
+          rows)
+register("S21",
+         "Post hoc (revision): sensitivity of the E1 site-median "
+         "bootstrap intervals to the super-block size (2,000 replicates, "
+         "seed 20261130; only the resampling unit changes). Moving from "
+         "1 km to 2 km widens intervals by a factor of ≈1.3–1.6 and "
+         "from 2 km to 4 km by a further ≈1.3–1.9; no median changes "
+         "sign at any block size. The S1 HV row is non-monotone "
+         "(discreteness at 318 blocks). Source: "
+         "revB_superblock_sens.csv.",
+         "supp_s21_superblock.csv")
+
+# ------------------------------------------------- S22 LODO
+rows = []
+for r in _rd("revB_lodo.csv"):
+    rows.append([r["site"], VARLBL[r["variable"]],
+                 f3(float(r["base_RE_rho"])),
+                 f3(float(r["max_abs_delta"])), r["influential_date"],
+                 f"{float(r['delta_at_max']):+.3f}"])
+write_csv("supp_s22_lodo.csv",
+          ["Site", "Variable", "Base RE rho", "Max |delta rho|",
+           "Most influential date dropped", "Delta at max"], rows)
+register("S22",
+         "Post hoc (revision): leave-one-date-out influence on the "
+         "site E1 random-effects estimates. No single date is decisive: "
+         "the largest movement anywhere is 0.099 (S2 RVI, dropping "
+         "2026-07-20) and no estimate changes sign under any "
+         "single-date deletion. Source: revB_lodo.csv.",
+         "supp_s22_lodo.csv")
+
+# ------------------------------------------------- S23 ESS
+rows = []
+for r in _rd("revB_ess.csv"):
+    rows.append([r["site"], VARLBL[r["variable"]],
+                 r["nominal_block_dates"],
+                 f"{float(r['temporal_ESS_blocks_x_Teff']):,.0f}",
+                 f"{float(r['spatial_eff_blocks_moran_adj']):,.0f}",
+                 f"{float(r['combined_ESS_spatial_x_temporal']):,.0f}"])
+write_csv("supp_s23_ess.csv",
+          ["Site", "Variable", "Nominal block-dates", "Temporal ESS",
+           "Spatial-effective blocks", "Combined ESS"], rows)
+register("S23",
+         "Post hoc (revision): effective sample sizes. Temporal ESS is "
+         "the frozen AR(1) panel ESS (blocks × mean T_eff); the spatial "
+         "step applies a Moran's-I design effect to the ρ field, "
+         "n_eff = n(1 − I)/(1 + I); the combined column multiplies the "
+         "two and is a conservative order of magnitude, not an exact "
+         "count. A site panel's effective information is roughly an "
+         "order of magnitude below its nominal block-date count. "
+         "Source: revB_ess.csv.",
+         "supp_s23_ess.csv")
+
+# --------------------------------------- S24 meta-analysis estimators
+_fam = {"E1": "E1", "E1_double_anomaly": "E1 double-anomaly",
+        "DA": "E1 double-anomaly"}
+rows = []
+for r in _rd("revB_meta_estimators.csv"):
+    rows.append([_fam[r["family"]], VARLBL[r["variable"]],
+                 r["estimator"], f3(float(r["tau2"])),
+                 f3(float(r["pooled_rho"])),
+                 ci([float(r["ci_lo"]), float(r["ci_hi"])]),
+                 ci([float(r["hk_lo"]), float(r["hk_hi"])]),
+                 ci([float(r["pi_lo"]), float(r["pi_hi"])])])
+write_csv("supp_s24_meta_estimators.csv",
+          ["Estimand", "Variable", "tau2 estimator", "tau2",
+           "Pooled rho", "Normal 95% CI", "Hartung-Knapp 95% CI",
+           "95% prediction interval"], rows)
+register("S24",
+         "Post hoc (revision): pooled five-site estimates under "
+         "DerSimonian-Laird (DL; the frozen estimator, reproduced "
+         "exactly), REML and Paule-Mandel tau2, with Hartung-Knapp "
+         "intervals (t on 4 df) and 95% prediction intervals. Pooled "
+         "point estimates are identical to three decimals under all "
+         "three estimators; only the RVI tau2 is estimator-sensitive "
+         "(DL 0.84 vs REML/Paule-Mandel 0.49). The RVI prediction "
+         "interval spans the attainable scale: the pooled RVI mean is "
+         "not a transportable quantity. Source: "
+         "revB_meta_estimators.csv.",
+         "supp_s24_meta_estimators.csv")
+
+# --------------------------------------- S25 continuous rice gradient
+_g = REVB["rice_gradient"]
+rows = []
+for x in ("0.0", "0.25", "0.5", "0.75", "1.0"):
+    rows.append(["Fitted rho (block-weighted)", f"rice share {x}",
+                 f3(_g["fitted_rho_at_rice"][x]),
+                 ci(_g["fitted_rho_ci"][x])])
+for x in ("0.0", "0.25", "0.5", "0.75", "1.0"):
+    rows.append(["Fitted rho (equal site weight)", f"rice share {x}",
+                 f3(_g["fitted_rho_equal_site_weight"][x]), ""])
+rows.append(["Model coefficient (z scale)", "rice",
+             f3(_g["beta"]["rice"]), ci(_g["beta_boot_ci_2km_500rep"]["rice"])])
+rows.append(["Model coefficient (z scale)", "rice^2",
+             f3(_g["beta"]["rice2"]),
+             ci(_g["beta_boot_ci_2km_500rep"]["rice2"])])
+rows.append(["Within/between decomposition (z per unit rice)",
+             "within-site", f3(_g["mundlak_within_between"]["rice_within"]), ""])
+rows.append(["Within/between decomposition (z per unit rice)",
+             "between-site",
+             f3(_g["mundlak_within_between"]["rice_between"]), ""])
+rows.append(["Pooled stratum contrast (z)", "rice-dominant minus low-rice",
+             f3(_g["pooled_stratum_contrast_z_riceDom_minus_low"]), ""])
+rows.append(["Pooled stratum contrast (z)", "mean within-site contrast",
+             f3(_g["mean_within_site_stratum_contrast_z"]), ""])
+rows.append(["Pooled stratum contrast (z)",
+             "between-site composition component",
+             f3(_g["composition_component_z"]), ""])
+for s in SITES:
+    rows.append(["Leave-one-site-out", f"drop {s}: fitted contrast "
+                 "rice 0 to rice 1",
+                 f3(_g["loso"][s]["fitted_rho_rice0_minus_rice1"]), ""])
+write_csv("supp_s25_gradient.csv",
+          ["Component", "Detail", "Estimate", "95% CI"], rows)
+register("S25",
+         "Post hoc (revision): the RVI-rice relationship modelled "
+         "continuously. Fisher-z of the per-block RVI rho on 2023 rice "
+         "share with a quadratic term and site fixed effects (5,731 "
+         "blocks); intervals from a 2 km super-block bootstrap (500 "
+         "replicates). The quadratic term is unresolved. About 57% of "
+         "the pooled three-stratum contrast (-0.650 z) is the "
+         "between-site composition component (-0.368 z); the "
+         "within-site component is -0.282 z. All values are "
+         "associations along a historical (2023) gradient, not "
+         "effects of rice. Source: revB_statistics.json "
+         "(rice_gradient).",
+         "supp_s25_gradient.csv")
+
+# --------------------------------------- S26 covariate ladder for D2
+_steps = [("M0_unadjusted", "M0 unadjusted"),
+          ("M1_plus_SMAP", "M1 + SMAP"),
+          ("M2_plus_weather", "M2 + weather"),
+          ("M3_plus_rice", "M3 + rice share"),
+          ("M4_plus_HVxrice", "M4 + HV x rice")]
+_lad = _rd("revB_ladder.csv")
+rows = []
+for scope in SITES + ["pooled"]:
+    for sk, sl in _steps:
+        r = next(x for x in _lad if x["scope"] == scope and x["step"] == sk)
+        rows.append([scope, sl, r["n"], f"{float(r['beta_hh']):.4f}",
+                     f"{float(r['delta_beta_hh_vs_M0']):+.4f}",
+                     f"{float(r['attenuation_hh_db_vs_M0']):+.3f}",
+                     f"{float(r['beta_hv']):.4f}",
+                     f"{float(r['attenuation_hv_db_vs_M0']):+.3f}"])
+write_csv("supp_s26_ladder.csv",
+          ["Scope", "Step", "n block-dates", "beta_HH",
+           "Delta beta_HH vs M0", "Attenuation HH", "beta_HV",
+           "Attenuation HV"], rows)
+_bc = REVB["covariate_ladder"]["bootstrap_convergence_M4_HH"]
+_boot_note = ("Bootstrap (2 km super-blocks, seed 7) for the M4 HH "
+              "attenuation: " + "; ".join(
+                  f"{sc} { _bc[sc]['n_ok']} replicates, 95% CI "
+                  f"{ci(_bc[sc]['attenuation_M4_hh_bootstrap_95ci'], 3)}"
+                  for sc in SITES + ["pooled"]) + ". Interval widths "
+              "are stable from approx. 25-50 replicates at every "
+              "interpretable scope; the 1,000-replicate target was "
+              "infeasible at approx. 10-12 s per replicate per site "
+              "(41 s pooled). S4's interval is non-interpretable at "
+              "any replicate count (near-zero denominator).")
+_vif = REVB["covariate_ladder"]["vif_site_date_level"]
+register("S26",
+         "Post hoc (revision): sequential covariate ladder for D2 "
+         "(MixedLM NDVI ~ HV + HH, block random intercepts). Steps "
+         "M1-M4 share the SMAP-observed subsample, so the M0-to-M1 "
+         "movement partly reflects the change of sample (pooled n "
+         "53,386 to 32,451). The frozen adjusted model (M1 + "
+         "precipitation + rice + interaction, without temperature), "
+         "refitted in the same code, reproduces the frozen D2 "
+         "attenuations exactly (S0 0.543, S1 0.670, S2 -1.485, S3 "
+         "0.306, pooled 0.028); M4 differs from it only by the ERA5 "
+         "temperature term. Attenuation ratios are non-interpretable "
+         "where the unadjusted coefficient is near zero or changes "
+         "sign: all S4 steps (beta_HH,unadj approx. 0), the S0 HV "
+         "ratios (sign change) and the S3 HV ratios (beta_HV,unadj "
+         "approx. 0). Site-date variance inflation factors: SMAP "
+         f"{_vif['sm']:.2f}, precipitation {_vif['precip12']:.2f}, "
+         f"temperature {_vif['t2m']:.2f}, day of year "
+         f"{_vif['doy']:.2f}; SMAP-day-of-year correlation -0.76. "
+         "Unique site-dates supporting the covariates: 49 in total "
+         "(9-10 per site); SMAP is observed on 5/10, 6/10, 9/9, 6/10 "
+         "and 4/10 NISAR dates at S0-S4. Source: revB_ladder.csv; "
+         "revB_statistics.json (covariate_ladder).",
+         "supp_s26_ladder.csv",
+         notes=[_boot_note])
+
+# --------------------------------------- S27 benchmark tolerance
+import ast as _ast
+_tol = _rd("revC_benchmark_tolerance.csv")
+rows = []
+for s in SITES:
+    for geo, gl in (("primary", "Primary geometry"),
+                    ("all", "All dates (sensitivity)")):
+        cells = [s, gl]
+        for tol in (2, 4, 7):
+            r = next(x for x in _tol if x["site"] == s
+                     and x["geometry"] == geo
+                     and int(x["tolerance_days"]) == tol)
+            if r["status"] != "paired":
+                cells.append("not estimable")
+            else:
+                civ = _ast.literal_eval(
+                    r["paired_fisher_z_diff_bootstrap_95ci"])
+                cells.append(
+                    f"{float(r['paired_fisher_z_diff_mean']):+.3f} "
+                    f"{ci(civ)} ({int(float(r['n_paired_blocks']))} blk)")
+        rows.append(cells)
+write_csv("supp_s27_tolerance.csv",
+          ["Site", "Geometry", "+/-2 d", "+/-4 d (frozen)", "+/-7 d"],
+          rows)
+register("S27",
+         "Post hoc (revision): paired NISAR-Sentinel-1 benchmark "
+         "recomputed at optical matching tolerances of +/-2 and +/-7 "
+         "days around the frozen +/-4 days (all tolerances reported; "
+         "none selected). 28 of 30 site x geometry cells are "
+         "identical across tolerances because realised gaps are at "
+         "most 2 days; the exception is the S3 all-dates sensitivity, "
+         "where greedy date reassignment moves the estimate from "
+         "-0.019 (+/-2 d) through +0.042 (+/-4 d) to +0.245 (+/-7 d). "
+         "The confirmatory primary-geometry estimates are completely "
+         "tolerance-insensitive. Source: revC_benchmark_tolerance.csv.",
+         "supp_s27_tolerance.csv")
+
+# --------------------------------------- S28 NISAR-S1 time gaps
+rows = []
+for r in _rd("revC_nisar_s1_time_gaps.csv"):
+    rows.append([r["site"],
+                 "Primary geometry" if r["geometry"] == "primary"
+                 else "All dates",
+                 r["n_paired_block_dates"],
+                 f"{float(r['abs_diff_days_median']):.0f}",
+                 f"{float(r['abs_diff_days_p90']):.0f}",
+                 f"{float(r['abs_diff_days_max']):.0f}",
+                 f"{float(r['frac_same_day']) * 100:.0f}%",
+                 f"{float(r['frac_abs_le2']) * 100:.0f}%"])
+write_csv("supp_s28_time_gaps.csv",
+          ["Site", "Geometry", "Paired block-dates",
+           "Median |NISAR - S1| (days)", "p90 (days)", "Max (days)",
+           "Same-day pairs", "Pairs within 2 days"], rows)
+register("S28",
+         "Post hoc (revision): realised NISAR-Sentinel-1 acquisition "
+         "separations in the paired benchmark set (frozen +/-4 d "
+         "tolerance, before the at-least-4-dates-per-block filter). "
+         "The two sensors never share a calendar day; median "
+         "separations are 1-3 days by site and geometry and the "
+         "maximum anywhere is 3 days. Source: "
+         "revC_nisar_s1_time_gaps.csv.",
+         "supp_s28_time_gaps.csv")
+
+# --------------------------------------- S29 RVI aggregation order
+_pva = REVC["tasks"]["resolution_masks"]["pixel_vs_aggregated"]
+rows = []
+for e in _pva:
+    rows.append([e["site"],
+                 f3(e["pixel_median"]["random_effects_rho"]) + " "
+                 + ci(e["pixel_median"]["random_effects_95ci"]),
+                 f3(e["from_medians"]["random_effects_rho"]) + " "
+                 + ci(e["from_medians"]["random_effects_95ci"]),
+                 f"{e['delta_RE_pixel_minus_frommedians']:+.3f}"])
+write_csv("supp_s29_rvi_aggregation.csv",
+          ["Site", "Pixel-median RVI (primary) RE rho",
+           "RVI-of-medians RE rho", "Delta (pixel - of-medians)"], rows)
+register("S29",
+         "Post hoc (revision): E1 RVI under the two aggregation "
+         "orders, all sites. The headline panel RVI is the block "
+         "median of per-pixel RVI computed from linear gamma0 (the "
+         "pixel-median column reproduces the frozen panel values "
+         "exactly); RVI computed instead from block-median gamma0 "
+         "differs by at most 0.074 (S2) with no sign change at any "
+         "site. Source: revC_summary.json (resolution_masks).",
+         "supp_s29_rvi_aggregation.csv")
+
+# --------------------------------------- S30 masks: retained/excluded
+rows = []
+for r in _rd("revC_retained_vs_excluded.csv"):
+    rows.append([r["site"], r["n_retained"], r["n_excluded"],
+                 f"{float(r['rice_share_retained_mean']):.3f}",
+                 f"{float(r['rice_share_excluded_mean']):.3f}",
+                 f"{float(r['cropland_retained']):.2f}",
+                 f"{float(r['cropland_excluded']):.2f}",
+                 f"{float(r['built_up_retained']):.2f}",
+                 f"{float(r['built_up_excluded']):.2f}",
+                 f"{float(r['water_retained']):.3f}",
+                 f"{float(r['water_excluded']):.3f}"])
+write_csv("supp_s30_retained_excluded.csv",
+          ["Site", "Retained blocks", "Excluded blocks",
+           "Rice share, retained", "Rice share, excluded",
+           "Cropland, retained", "Cropland, excluded",
+           "Built-up, retained", "Built-up, excluded",
+           "Water, retained", "Water, excluded"], rows)
+_elig = REVC["tasks"]["resolution_masks"]["eligibility_thresholds"]
+_e40 = "; ".join(f"{s} { _elig['thr_0.4']['per_site'][s]['E1_rvi']['random_effects_rho']:+.3f}"
+                 for s in SITES)
+_e60 = "; ".join(f"{s} { _elig['thr_0.6']['per_site'][s]['E1_rvi']['random_effects_rho']:+.3f}"
+                 for s in SITES)
+_wc = REVC["tasks"]["resolution_masks"]["worldcover_static_mask_note"]
+_wcs = "; ".join(
+    f"{s} {_wc[s]['frac_blocks_builtup_or_water_ge10pct'] * 100:.1f}%"
+    for s in SITES)
+register("S30",
+         "Post hoc (revision): retained (frozen crop panel) versus "
+         "excluded blocks of each 1,600-block window (means over "
+         "blocks; WorldCover 2021 shares and 2023 rice share). The "
+         "eligibility pipeline retains rice-richer, crop-purer "
+         "blocks; the contrast is sharpest at S1, where the "
+         "22.6%-coverage common mask retains blocks of mean rice "
+         "share 0.62 against 0.26 in the excluded, still "
+         "69%-cropland remainder, so S1 estimates describe the "
+         "window's cloud-free, rice-heavy subset. Source: "
+         "revC_retained_vs_excluded.csv.",
+         "supp_s30_retained_excluded.csv",
+         notes=["Eligibility-threshold sensitivity (post hoc): site "
+                "E1 RVI at a 40% cropland threshold: " + _e40 + "; at "
+                "60%: " + _e60 + " (frozen 50%: S0 -0.717, S1 -0.567, "
+                "S2 -0.232, S3 -0.660, S4 +0.677). Site values move by "
+                "at most 0.014 and the pooled D1 contrast by at most "
+                "0.02 (40%: -0.543; 60%: -0.508; frozen: -0.525).",
+                "Static-mask caveat (post hoc): the fraction of panel "
+                "blocks whose WorldCover-2021 composition includes at "
+                "least 10% built-up or water (classes plausibly "
+                "changed by 2026) is " + _wcs + " (S0-S4). Any "
+                "post-2021 conversion inside such blocks dilutes, "
+                "rather than reverses, the crop-panel associations."])
+
+# --------------------------------------- S31 D1 robustness / 2026 proxy
+_ct = REVC["tasks"]["crop_proxy_and_D1"]
+
+
+def _d1row(label, d):
+    p = d["pooled"]
+    cells = [label]
+    for st in ("rice_dominant", "mixed", "low_rice"):
+        e = p[st]
+        cells.append(f"{e['random_effects_rho']:+.3f} "
+                     f"(n={e['n_blocks']})")
+    dom = p["rice_dominant"]["random_effects_rho"]
+    low = p["low_rice"]["random_effects_rho"]
+    cells.append(f"{dom - low:+.3f}")
+    return cells
+
+
+rows = [_d1row("2023 map, thresholds 0.2/0.5 (frozen, recomputed)",
+               _ct["D1_frozen_2023_thr_0.2_0.5_recomputed"]),
+        _d1row("2023 map, thresholds 0.3/0.6",
+               _ct["D1_alternative_thresholds_2023"]["thr_0.3_0.6"]),
+        _d1row("2023 map, thresholds 0.1/0.4",
+               _ct["D1_alternative_thresholds_2023"]["thr_0.1_0.4"]),
+        _d1row("2026 rule-based proxy, thresholds 0.2/0.5",
+               _ct["D1_proxy_thr_0.2_0.5"])]
+_ms = _ct["misclassification_simulation"]["results"]
+for pk, pl in (("p_0.1", "10%"), ("p_0.2", "20%"), ("p_0.3", "30%")):
+    e = _ms[pk]
+    rows.append([f"Simulated rotation/classification error {pl} "
+                 "(200 draws)",
+                 f"{e['rice_dominant_rho_median']:+.3f} (median)",
+                 "-",
+                 f"{e['low_rice_rho_median']:+.3f} (median)",
+                 f"{e['contrast_median']:+.3f} "
+                 f"{ci(e['contrast_p2.5_97.5'])}"])
+write_csv("supp_s31_d1_robustness.csv",
+          ["Stratifier / scenario", "Rice-dominant rho",
+           "Mixed rho", "Low-rice rho", "Contrast (dominant - low)"],
+          rows)
+_ag = _ct["agreement_with_2023_map"]["pooled"]
+register("S31",
+         "Post hoc (revision): D1 RVI stratification under "
+         "alternative stratifiers. The frozen gradient survives "
+         "alternative thresholds (contrast -0.52 to -0.53) and "
+         "simulated rotation/classification error (contrast negative "
+         "in 200/200 draws at 10%, 20% and 30% error). The 2026 "
+         "rule-based rice proxy (Sentinel-1 flooding + Sentinel-2 "
+         "phenology features; NISAR excluded; calibrated on S0/S1 "
+         "only) agrees weakly with the 2023 map (pooled AUC "
+         f"{_ag['auc_vs_rice_dominant2023']:.2f}, Spearman "
+         f"{_ag['spearman_proxy_vs_share2023']:.2f}; near zero at "
+         "S4), its high class is far more inclusive than the 2023 "
+         "rice-dominant class (3,339 vs 1,080 blocks) and its pooled "
+         "contrast is inflated by its own NDVI-peak feature, so it "
+         "is a directional consistency check, not independent "
+         "evidence and not a relabelling of any block as 2026 rice. "
+         "All rice-gradient statements remain statements about the "
+         "historical 2023 gradient. Source: revC_summary.json "
+         "(crop_proxy_and_D1).",
+         "supp_s31_d1_robustness.csv")
+
+# --------------------------------------- S32 S3/S4 subregions
+_sr = REVC["tasks"]["subregions"]["S3_S4"]
+rows = []
+for site, keys in (("S3", ("west", "east")), ("S4", ("north", "south"))):
+    for k in keys:
+        kk = next(x for x in _sr[site] if x.startswith(k))
+        e = _sr[site][kk]
+        rows.append([site, kk.replace("_", " "),
+                     str(e["n_blocks"]),
+                     f"{e['mean_rice_share_2023']:.3f}",
+                     f3(e["E1_rvi"]["random_effects_rho"]) + " "
+                     + ci(e["E1_rvi"]["random_effects_95ci"])])
+write_csv("supp_s32_subregions.csv",
+          ["Site", "Subregion", "Blocks", "Mean 2023 rice share",
+           "E1 RVI random-effects rho"], rows)
+_sg = load("revC_soilgrids.json")["centres_0_30cm_pct"]
+_soil = "; ".join(
+    f"{s} clay {_sg[s]['clay']:.1f}%, sand {_sg[s]['sand']:.1f}%, "
+    f"silt {_sg[s]['silt']:.1f}%"
+    for s in ("S2", "S3", "S4") if _sg[s]["clay"] is not None)
+register("S32",
+         "Post hoc / exploratory (revision): subregion contrasts "
+         "for the two exception sites. S3 split: block column < 20 "
+         "(western, reclaimed-fringe side) vs >= 20 (eastern, "
+         "old-alluvial side) - a crude geographic proxy for the "
+         "design's soil crossing. S4 split: block row < 20 (northern, "
+         "Quesna side) vs >= 20 (southern, Shibin El Kom side). The "
+         "RVI association is equally negative in both S3 halves and "
+         "equally positive in both S4 halves: neither exception is a "
+         "subregional artefact. Source: revC_summary.json "
+         "(subregions).",
+         "supp_s32_subregions.csv",
+         notes=["SoilGrids 2.0 centre values (0-30 cm, modelled 250 m "
+                "product, not field measurement): " + _soil + ". S0's "
+                "centre is a SoilGrids no-data pixel and S1 could not "
+                "be obtained (API timeouts); a single centre pixel "
+                "cannot characterise a 20 x 20 km window. Elevation "
+                "(Copernicus DEM via Open-Meteo): S2 -1 to 2 m, "
+                "S3 1-4 m, S4 10-17 m (revC_soil_elevation.json).",
+                "S4's 56 historically rice-dominant blocks are "
+                "concentrated in the window's north-east (centroid "
+                "row 14.7, col 31.6, vs 18.8/18.3 for the remaining "
+                "panel) and are ordinary cropland (WorldCover "
+                "cropland 0.89, built-up 0.03, water approx. 0), not "
+                "water or urban contamination."])
+
+# --------------------------------------- S33 ML ladder A-H (LOSO)
+_steplbl = {"A": "A Sentinel-1", "B": "B NISAR",
+            "C": "C S1 + NISAR", "D": "D S1 + env",
+            "E": "E NISAR + env", "F": "F S1 + NISAR + env",
+            "G": "G env only", "H": "H DOY only"}
+rows = []
+for scheme, tl in (("loso_full_anomaly", "NDVI anomaly (retrospective)"),
+                   ("loso_full_diff", "First differences")):
+    res = REVD["results"][scheme]
+    for model in ("ridge", "hgb"):
+        for sk in sorted(res["steps"]):
+            if not sk.endswith("|" + model):
+                continue
+            st = res["steps"][sk]
+            rows.append([tl, model, "Step",
+                         _steplbl[sk.split("_")[0][0]],
+                         f"{st['rmse_mean']:.4f}",
+                         f"{st['mae_mean']:.4f}",
+                         f"{st['r2_mean']:.3f}"])
+        for ck, cv in sorted(res["contrasts"].items()):
+            if not ck.endswith("|" + model):
+                continue
+            pf = cv["per_fold"]
+            rows.append([tl, model, "Contrast",
+                         ck.split("|")[0].replace("_minus_", " - "),
+                         f"{sum(f['delta_rmse'] for f in pf) / len(pf):+.4f}",
+                         f"{sum(f['delta_mae'] for f in pf) / len(pf):+.4f}",
+                         f"{sum(f['delta_r2'] for f in pf) / len(pf):+.3f}"])
+write_csv("supp_s33_ml_ladder.csv",
+          ["Task", "Model", "Kind", "Step / contrast",
+           "RMSE / delta RMSE", "MAE / delta MAE", "R2 / delta R2"],
+          rows)
+register("S33",
+         "Post hoc expansion (revision) of the pre-specified ML "
+         "ladder: leave-one-site-out means over the five folds on "
+         "the full multi-track frame (139,662 block-dates). Steps "
+         "A-D and LOSO evaluation were pre-specified (in the "
+         "expanded naming the pre-specified full model D of the main "
+         "text is step F); steps E, G, H and the F - D contrast are "
+         "post hoc. Step F reproduces the frozen full-model LOSO "
+         "metrics to machine precision (max |delta RMSE| "
+         "3.7e-14 ridge, 0.0 HGB) - the machinery check. The anomaly "
+         "target is retrospective (Section 3.5 of the main text). "
+         "Source: revD_ml_ladder.json.",
+         "supp_s33_ml_ladder.csv")
+
+# --------------------------------------- S34 ML per-held-out-site
+rows = []
+for scheme, tl in (("loso_full_anomaly", "NDVI anomaly (retrospective)"),
+                   ("loso_full_diff", "First differences")):
+    res = REVD["results"][scheme]
+    for model in ("ridge", "hgb"):
+        for sk in sorted(res["steps"]):
+            if not sk.endswith("|" + model):
+                continue
+            for fo in res["steps"][sk]["folds"]:
+                rows.append([tl, model, _steplbl[sk.split("_")[0][0]],
+                             fo["fold"], str(fo["n_test"]),
+                             f"{fo['rmse']:.4f}", f"{fo['mae']:.4f}",
+                             f"{fo['r2']:.3f}"])
+write_csv("supp_s34_ml_persite.csv",
+          ["Task", "Model", "Step", "Held-out site", "n test",
+           "RMSE", "MAE", "R2"], rows)
+register("S34",
+         "Post hoc expansion (revision): per-held-out-site metrics "
+         "for the ladder of Table S33 (leave-one-site-out, full "
+         "frame). The F - D anomaly contrast reverses sign at S1 "
+         "under HGB; the environmental steps (D - A, F - C) are "
+         "consistent across sites. Source: revD_ml_ladder.json.",
+         "supp_s34_ml_persite.csv")
+
+# --------------------------------------- S35 ML frame/holdout senses
+rows = []
+for scheme, sl in (("loso_primarytrack_anomaly",
+                    "Primary-track frame, anomaly"),
+                   ("loso_primarytrack_diff",
+                    "Primary-track frame, differences"),
+                   ("temporal_anomaly", "Temporal holdout, anomaly"),
+                   ("temporal_diff", "Temporal holdout, differences")):
+    res = REVD["results"][scheme]
+    for model in ("ridge", "hgb"):
+        for sk in sorted(res["steps"]):
+            if not sk.endswith("|" + model):
+                continue
+            st = res["steps"][sk]
+            rows.append([sl, model, "Step",
+                         _steplbl[sk.split("_")[0][0]],
+                         f"{st['rmse_mean']:.4f}",
+                         f"{st['mae_mean']:.4f}",
+                         f"{st['r2_mean']:.3f}"])
+        for ck, cv in sorted(res["contrasts"].items()):
+            if not ck.endswith("|" + model):
+                continue
+            pf = cv["per_fold"]
+            rows.append([sl, model, "Contrast",
+                         ck.split("|")[0].replace("_minus_", " - "),
+                         f"{sum(f['delta_rmse'] for f in pf) / len(pf):+.4f}",
+                         f"{sum(f['delta_mae'] for f in pf) / len(pf):+.4f}",
+                         f"{sum(f['delta_r2'] for f in pf) / len(pf):+.3f}"])
+write_csv("supp_s35_ml_sensitivities.csv",
+          ["Scheme", "Model", "Kind", "Step / contrast",
+           "RMSE / delta RMSE", "MAE / delta MAE", "R2 / delta R2"],
+          rows)
+register("S35",
+         "Post hoc (revision): ML sensitivity schemes. "
+         "Primary-track frame (62,681 block-dates; anomaly "
+         "recomputed on the primary-track series): the F - D "
+         "increment shrinks further toward zero, so multi-track "
+         "pooling did not create the (null) headline. Its "
+         "difference task is a different task (12-day same-track "
+         "pairs vs 2-3-day cross-track pairs; 96.3% of pooled-frame "
+         "difference pairs cross tracks) and is not comparable as a "
+         "pure de-duplication contrast. Temporal holdout (train on "
+         "the first approx. 70% of dates per site, test on the "
+         "rest, site held in): for first differences - the target "
+         "free of the retrospective-centring caveat - every step is "
+         "at or below R2 = 0 on the late-season test period; "
+         "anomaly-target temporal values are contaminated by the "
+         "retrospective centring and are reported only for "
+         "completeness. Source: revD_ml_ladder.json.",
+         "supp_s35_ml_sensitivities.csv")
+
+# --------------------------------------- S36 maturity, all sites
+rows = []
+for s in SITES:
+    e = REVA["sites"][s]
+    gr = e["validated_granules"]
+    rows.append([s, str(e["n_validated_granules_found"]),
+                 ", ".join(e["validated_crids"]),
+                 min(g["date"] for g in gr),
+                 ", ".join(sorted(set(g["track"] for g in gr))),
+                 "No"])
+write_csv("supp_s36_maturity.csv",
+          ["Site", "Validated granules found", "CRID",
+           "Earliest Validated date", "Validated tracks",
+           "Like-for-like pair with a processed Provisional granule"],
+          rows)
+register("S36",
+         "Post hoc extension (revision) of the frozen S0 maturity "
+         "check to all five sites: NISAR_L2_GCOV_V1 (Validated, "
+         "CRID P05036) searched over each site window, 1 June to "
+         "30 November 2026 (earthaccess, search only). No Validated "
+         "granule shares track and date with any processed "
+         "Provisional granule at any site: all 46 Validated "
+         "granules are dated on or after 24 October 2026, after the "
+         "last processed Provisional acquisition at every site. "
+         "Source: revA_maturity_all_sites.json; "
+         "src/09a_maturity_all_sites.py.",
+         "supp_s36_maturity.csv")
+
 # ---------------------------------------------------------------- assembly
 INTRO = [
-    "Supplementary material to: “Seasonal Agreement Between NISAR "
-    "L-Band Backscatter and Optical Greenness in the Nile Delta: A "
-    "Five-Site Panel Study.”",
+    "Supplementary material to: “When Radar Greenness Diverges from "
+    "Optical Greenness: Early NISAR L-Band Observations over "
+    "Irrigated Croplands in the Nile Delta.”",
     "All values in these tables are taken from the results files "
     "of the analysis repository (results/tables/), generated by the "
     "pre-specified pipeline of the frozen analysis plan; Table S16 is "
     "sourced from git history, as its caption states, and Tables "
     "S17–S19 present post-freeze sensitivity computations (step 08) "
     "from the stored summaries and panels, labelled sensitivity "
-    "wherever they appear. Beyond those labelled sensitivity tables, "
+    "wherever they appear. Tables S20–S36 present the post hoc "
+    "analyses of the 2026-12-01 revision (steps 09a–09d), each "
+    "labelled post hoc in its caption and sourced from the rev* "
+    "results files; none of them alters any frozen result, and the "
+    "frozen decision-table application of the main text is "
+    "unchanged. Beyond those labelled sensitivity tables, "
     "no new analysis was performed for this supplement beyond fold "
     "means of already-stored cross-validation folds (the arithmetic "
     "used for main Table 5) and formatting.",
     "A note on tracks: confirmatory summaries were retained in the "
     "results files for each site's primary NISAR track only. The "
-    "non-primary tracks (028_A at all sites; 007_D where it is not "
+    "non-primary tracks (028_A at S0, S1, S2 and S4 — no 028_A "
+    "granule covers the S3 window; 007_D where it is not "
     "primary) enter the frozen results only through the S0 all-track "
     "base panel of Table S15. No per-track confirmatory table is "
     "presented, rather than reconstructed outside the frozen pipeline.",
@@ -654,8 +1292,9 @@ r = p.add_run("Supplementary Material")
 r.bold = True
 r.font.size = Pt(16)
 p = doc.add_paragraph(style="Normal")
-r = p.add_run("Seasonal Agreement Between NISAR L-Band Backscatter and "
-              "Optical Greenness in the Nile Delta: A Five-Site Panel Study")
+r = p.add_run("When Radar Greenness Diverges from Optical Greenness: "
+              "Early NISAR L-Band Observations over Irrigated Croplands "
+              "in the Nile Delta")
 r.italic = True
 for para in INTRO[1:]:
     bm.add_rich_para(doc, "Normal", para)

@@ -1,5 +1,5 @@
 # Cyran, K., et al. (2025). Retrieving crop phenology at field-scale in the Nile Delta based on Sen2Like and PlanetScope data. Int. J. Appl. Earth Obs. Geoinf. 142, 104716. DOI: 10.1016/j.jag.2025.104716 — Table 3 reference crop calendar (El Gharbia, ground data via Tanta University); evaluation tolerance ±15 days.
-# plant_md / harvest_md are month-day (MM-DD); apply to the season year. Rice flooding/transplant precedes and overlaps the 15-May planting anchor — D3 flooding window = [plant - tolerance, plant + tolerance] unless the frozen plan states otherwise.
+# plant_md / harvest_md are month-day (MM-DD); apply to the season year. Rice flooding/transplant precedes and overlaps the 15-May planting anchor. Operative D3 flooding window (frozen code, src/05b_panel_audit.py): the flooding/transplant period from planting (15 May) through 15 July of the season year — acquisition membership is date <= 15 July; the ±15-day shifts close the window on 30 June and 30 July. (Corrected 2026-12-01, revision WP-A: the earlier "[plant - tolerance, plant + tolerance]" wording did not match the frozen code.)
 crop,season,plant_md,harvest_md,tolerance_days
 rice,summer,05-15,10-10,15
 maize,summer,05-01,08-10,15

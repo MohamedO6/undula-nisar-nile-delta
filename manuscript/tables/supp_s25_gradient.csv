@@ -1,0 +1,23 @@
+Component,Detail,Estimate,95% CI
+Fitted rho (block-weighted),rice share 0.0,-0.220,"[-0.279, -0.160]"
+Fitted rho (block-weighted),rice share 0.25,-0.325,"[-0.377, -0.276]"
+Fitted rho (block-weighted),rice share 0.5,-0.413,"[-0.462, -0.358]"
+Fitted rho (block-weighted),rice share 0.75,-0.483,"[-0.543, -0.409]"
+Fitted rho (block-weighted),rice share 1.0,-0.538,"[-0.644, -0.388]"
+Fitted rho (equal site weight),rice share 0.0,-0.222,
+Fitted rho (equal site weight),rice share 0.25,-0.304,
+Fitted rho (equal site weight),rice share 0.5,-0.400,
+Fitted rho (equal site weight),rice share 0.75,-0.505,
+Fitted rho (equal site weight),rice share 1.0,-0.611,
+Model coefficient (z scale),rice,-0.482,"[-0.810, -0.153]"
+Model coefficient (z scale),rice^2,0.104,"[-0.286, 0.529]"
+Within/between decomposition (z per unit rice),within-site,-0.400,
+Within/between decomposition (z per unit rice),between-site,-1.665,
+Pooled stratum contrast (z),rice-dominant minus low-rice,-0.650,
+Pooled stratum contrast (z),mean within-site contrast,-0.282,
+Pooled stratum contrast (z),between-site composition component,-0.368,
+Leave-one-site-out,drop S0: fitted contrast rice 0 to rice 1,0.481,
+Leave-one-site-out,drop S1: fitted contrast rice 0 to rice 1,0.267,
+Leave-one-site-out,drop S2: fitted contrast rice 0 to rice 1,0.323,
+Leave-one-site-out,drop S3: fitted contrast rice 0 to rice 1,0.337,
+Leave-one-site-out,drop S4: fitted contrast rice 0 to rice 1,0.256,

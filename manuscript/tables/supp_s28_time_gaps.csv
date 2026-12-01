@@ -1,0 +1,11 @@
+Site,Geometry,Paired block-dates,Median |NISAR - S1| (days),p90 (days),Max (days),Same-day pairs,Pairs within 2 days
+S0,Primary geometry,2936,2,2,2,0%,100%
+S0,All dates,10276,1,2,2,0%,100%
+S1,Primary geometry,636,2,2,2,0%,100%
+S1,All dates,636,2,2,2,0%,100%
+S2,Primary geometry,10692,1,1,1,0%,100%
+S2,All dates,10692,1,1,1,0%,100%
+S3,Primary geometry,7440,3,3,3,0%,20%
+S3,All dates,14880,2,3,3,0%,70%
+S4,Primary geometry,670,2,2,2,0%,100%
+S4,All dates,4671,1,2,2,0%,100%

@@ -19,10 +19,10 @@ The Editor
 
 Dear Editor,
 
-We submit our manuscript, "Seasonal Agreement Between NISAR L-Band
-Backscatter and Optical Greenness in the Nile Delta: A Five-Site Panel
-Study", for consideration in the *International Journal of Applied Earth
-Observation and Geoinformation*.
+We submit our manuscript, "When Radar Greenness Diverges from Optical
+Greenness: Early NISAR L-Band Observations over Irrigated Croplands in
+the Nile Delta", for consideration in the *International Journal of
+Applied Earth Observation and Geoinformation*.
 
 NISAR began systematic L-band land imaging in 2025, but evaluations of its
 agricultural information content using actual GCOV products are only just
@@ -36,9 +36,11 @@ agreement: a battery of pre-specified tests (D1–D6) with a binding decision
 table shows that the dual-pol radar vegetation index behaves as a function of
 rice share — strengthening from −0.13 in low-rice blocks to −0.66 in
 rice-dominant blocks and reversing sign (+0.68) at the low-rice site — while
-SMAP soil moisture attenuates the HH–NDVI association by 54–67% at the two
-highest-rice sites but negligibly in the pooled analysis, bounding the
-moisture interpretation to flooded-rice settings. Second, NISAR is benchmarked
+covariate adjustment attenuates the HH–NDVI association by 54–67% at the two
+highest-rice sites but negligibly in the pooled analysis (a combined
+seasonal-covariate effect, not soil moisture alone, as a post hoc ladder in
+the revision shows), bounding the water-related interpretation to
+flooded-rice settings. Second, NISAR is benchmarked
 against Sentinel-1 on identical block-dates, and in a leave-one-site-out
 machine-learning benchmark; both comparisons are reported in full, including
 their null outcomes. Third, all inference is dependence-aware, with effective

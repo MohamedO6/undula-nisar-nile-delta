@@ -1,0 +1,77 @@
+Scheme,Model,Kind,Step / contrast,RMSE / delta RMSE,MAE / delta MAE,R2 / delta R2
+"Primary-track frame, anomaly",ridge,Step,A Sentinel-1,0.1017,0.0828,0.233
+"Primary-track frame, anomaly",ridge,Step,C S1 + NISAR,0.1031,0.0844,0.211
+"Primary-track frame, anomaly",ridge,Step,D S1 + env,0.0924,0.0745,0.345
+"Primary-track frame, anomaly",ridge,Step,F S1 + NISAR + env,0.0922,0.0746,0.348
+"Primary-track frame, anomaly",ridge,Contrast,C - A,+0.0014,+0.0017,-0.022
+"Primary-track frame, anomaly",ridge,Contrast,D - A,-0.0093,-0.0083,+0.113
+"Primary-track frame, anomaly",ridge,Contrast,F - C,-0.0109,-0.0098,+0.137
+"Primary-track frame, anomaly",ridge,Contrast,F - D,-0.0002,+0.0001,+0.003
+"Primary-track frame, anomaly",hgb,Step,A Sentinel-1,0.0953,0.0751,0.322
+"Primary-track frame, anomaly",hgb,Step,C S1 + NISAR,0.0890,0.0684,0.414
+"Primary-track frame, anomaly",hgb,Step,D S1 + env,0.0761,0.0589,0.559
+"Primary-track frame, anomaly",hgb,Step,F S1 + NISAR + env,0.0759,0.0584,0.564
+"Primary-track frame, anomaly",hgb,Contrast,C - A,-0.0062,-0.0067,+0.092
+"Primary-track frame, anomaly",hgb,Contrast,D - A,-0.0191,-0.0162,+0.237
+"Primary-track frame, anomaly",hgb,Contrast,F - C,-0.0132,-0.0099,+0.150
+"Primary-track frame, anomaly",hgb,Contrast,F - D,-0.0003,-0.0004,+0.005
+"Primary-track frame, differences",ridge,Step,A Sentinel-1,0.0801,0.0614,0.292
+"Primary-track frame, differences",ridge,Step,C S1 + NISAR,0.0776,0.0588,0.339
+"Primary-track frame, differences",ridge,Step,D S1 + env,0.0729,0.0536,0.411
+"Primary-track frame, differences",ridge,Step,F S1 + NISAR + env,0.0707,0.0518,0.447
+"Primary-track frame, differences",ridge,Contrast,C - A,-0.0025,-0.0026,+0.046
+"Primary-track frame, differences",ridge,Contrast,D - A,-0.0072,-0.0078,+0.118
+"Primary-track frame, differences",ridge,Contrast,F - C,-0.0069,-0.0071,+0.109
+"Primary-track frame, differences",ridge,Contrast,F - D,-0.0022,-0.0019,+0.037
+"Primary-track frame, differences",hgb,Step,A Sentinel-1,0.0820,0.0632,0.250
+"Primary-track frame, differences",hgb,Step,C S1 + NISAR,0.0770,0.0587,0.346
+"Primary-track frame, differences",hgb,Step,D S1 + env,0.0759,0.0560,0.355
+"Primary-track frame, differences",hgb,Step,F S1 + NISAR + env,0.0732,0.0543,0.400
+"Primary-track frame, differences",hgb,Contrast,C - A,-0.0050,-0.0045,+0.095
+"Primary-track frame, differences",hgb,Contrast,D - A,-0.0060,-0.0073,+0.105
+"Primary-track frame, differences",hgb,Contrast,F - C,-0.0037,-0.0045,+0.055
+"Primary-track frame, differences",hgb,Contrast,F - D,-0.0027,-0.0017,+0.045
+"Temporal holdout, anomaly",ridge,Step,A Sentinel-1,0.1380,0.1158,-0.664
+"Temporal holdout, anomaly",ridge,Step,C S1 + NISAR,0.1364,0.1157,-0.624
+"Temporal holdout, anomaly",ridge,Step,D S1 + env,0.1199,0.0932,-0.256
+"Temporal holdout, anomaly",ridge,Step,F S1 + NISAR + env,0.1196,0.0920,-0.249
+"Temporal holdout, anomaly",ridge,Step,H DOY only,0.1971,0.1721,-2.392
+"Temporal holdout, anomaly",ridge,Contrast,C - A,-0.0017,-0.0001,+0.040
+"Temporal holdout, anomaly",ridge,Contrast,C - H,-0.0607,-0.0564,+1.768
+"Temporal holdout, anomaly",ridge,Contrast,D - A,-0.0181,-0.0226,+0.408
+"Temporal holdout, anomaly",ridge,Contrast,F - C,-0.0167,-0.0237,+0.374
+"Temporal holdout, anomaly",ridge,Contrast,F - D,-0.0003,-0.0012,+0.006
+"Temporal holdout, anomaly",ridge,Contrast,F - H,-0.0775,-0.0801,+2.143
+"Temporal holdout, anomaly",hgb,Step,A Sentinel-1,0.1335,0.1098,-0.557
+"Temporal holdout, anomaly",hgb,Step,C S1 + NISAR,0.1226,0.0993,-0.313
+"Temporal holdout, anomaly",hgb,Step,D S1 + env,0.0925,0.0723,0.253
+"Temporal holdout, anomaly",hgb,Step,F S1 + NISAR + env,0.0887,0.0686,0.313
+"Temporal holdout, anomaly",hgb,Step,H DOY only,0.1139,0.0944,-0.132
+"Temporal holdout, anomaly",hgb,Contrast,C - A,-0.0109,-0.0105,+0.245
+"Temporal holdout, anomaly",hgb,Contrast,C - H,+0.0087,+0.0049,-0.180
+"Temporal holdout, anomaly",hgb,Contrast,D - A,-0.0411,-0.0375,+0.810
+"Temporal holdout, anomaly",hgb,Contrast,F - C,-0.0339,-0.0307,+0.626
+"Temporal holdout, anomaly",hgb,Contrast,F - D,-0.0038,-0.0037,+0.060
+"Temporal holdout, anomaly",hgb,Contrast,F - H,-0.0252,-0.0258,+0.445
+"Temporal holdout, differences",ridge,Step,A Sentinel-1,0.0757,0.0513,-0.053
+"Temporal holdout, differences",ridge,Step,C S1 + NISAR,0.0766,0.0530,-0.077
+"Temporal holdout, differences",ridge,Step,D S1 + env,0.0768,0.0556,-0.083
+"Temporal holdout, differences",ridge,Step,F S1 + NISAR + env,0.0777,0.0561,-0.109
+"Temporal holdout, differences",ridge,Step,H DOY only,0.0793,0.0579,-0.156
+"Temporal holdout, differences",ridge,Contrast,C - A,+0.0009,+0.0017,-0.024
+"Temporal holdout, differences",ridge,Contrast,C - H,-0.0028,-0.0049,+0.079
+"Temporal holdout, differences",ridge,Contrast,D - A,+0.0011,+0.0043,-0.030
+"Temporal holdout, differences",ridge,Contrast,F - C,+0.0011,+0.0031,-0.032
+"Temporal holdout, differences",ridge,Contrast,F - D,+0.0009,+0.0005,-0.026
+"Temporal holdout, differences",ridge,Contrast,F - H,-0.0017,-0.0018,+0.048
+"Temporal holdout, differences",hgb,Step,A Sentinel-1,0.0753,0.0510,-0.042
+"Temporal holdout, differences",hgb,Step,C S1 + NISAR,0.0758,0.0524,-0.057
+"Temporal holdout, differences",hgb,Step,D S1 + env,0.0789,0.0570,-0.146
+"Temporal holdout, differences",hgb,Step,F S1 + NISAR + env,0.0778,0.0546,-0.113
+"Temporal holdout, differences",hgb,Step,H DOY only,0.0780,0.0577,-0.117
+"Temporal holdout, differences",hgb,Contrast,C - A,+0.0005,+0.0014,-0.014
+"Temporal holdout, differences",hgb,Contrast,C - H,-0.0021,-0.0053,+0.060
+"Temporal holdout, differences",hgb,Contrast,D - A,+0.0036,+0.0060,-0.103
+"Temporal holdout, differences",hgb,Contrast,F - C,+0.0020,+0.0023,-0.057
+"Temporal holdout, differences",hgb,Contrast,F - D,-0.0011,-0.0023,+0.032
+"Temporal holdout, differences",hgb,Contrast,F - H,-0.0001,-0.0030,+0.003

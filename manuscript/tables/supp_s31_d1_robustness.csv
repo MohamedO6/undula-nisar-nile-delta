@@ -1,0 +1,8 @@
+Stratifier / scenario,Rice-dominant rho,Mixed rho,Low-rice rho,Contrast (dominant - low)
+"2023 map, thresholds 0.2/0.5 (frozen, recomputed)",-0.658 (n=1080),-0.411 (n=1422),-0.133 (n=3229),-0.525
+"2023 map, thresholds 0.3/0.6",-0.681 (n=758),-0.521 (n=1154),-0.159 (n=3819),-0.522
+"2023 map, thresholds 0.1/0.4",-0.630 (n=1451),-0.318 (n=1748),-0.100 (n=2532),-0.530
+"2026 rule-based proxy, thresholds 0.2/0.5",-0.631 (n=3339),+0.208 (n=2197),+0.477 (n=195),-1.108
+Simulated rotation/classification error 10% (200 draws),-0.657 (median),-,-0.128 (median),"-0.529 [-0.545, -0.512]"
+Simulated rotation/classification error 20% (200 draws),-0.657 (median),-,-0.122 (median),"-0.535 [-0.552, -0.515]"
+Simulated rotation/classification error 30% (200 draws),-0.658 (median),-,-0.116 (median),"-0.543 [-0.561, -0.520]"
