@@ -788,7 +788,10 @@ BLOCKS = [
      "least 80% of a site's optical dates (45–75 dates per site; Table 1). "
      "Radar dates were matched to the nearest unused optical date within "
      "±4 days, by date and quality only, following the pilot study's rule; "
-     "no lag search was performed. (The pilot used Landsat 8/9 NDVI; the "
+     "no lag search was performed. Every primary-track radar date at "
+     "every site was matched (49 of 49), with realised gaps of at most "
+     "2 days (median 1; Supplementary Table S18). (The pilot used "
+     "Landsat 8/9 NDVI; the "
      "expansion's primary optical source is Sentinel-2, and the Landsat-"
      "source panel at S0 is retained as a provenance sensitivity.)"),
     ("h2", "2.4. Sentinel-1"),
@@ -1103,7 +1106,12 @@ BLOCKS += [
      "estimands (99.6–100.0%, with Cochran's Q between 902 and 8,483; "
      "Supplementary Table S6), an expected artefact of the very small "
      "within-site standard errors that thousands of blocks per site "
-     "produce; τ² is therefore the interpretable heterogeneity scale."),
+     "produce; τ² is therefore the interpretable heterogeneity scale. "
+     "Excluding any single site in turn moves the pooled E1 estimates "
+     "only within 0.68–0.76 for HH, 0.59–0.66 for HV and −0.57 to "
+     "−0.21 for RVI, and the pooled double-anomaly RVI within −0.26 "
+     "to −0.04 (Supplementary Table S17); no single site drives the "
+     "pooled conclusions."),
     ("fig", "fig3_forest_e1.png",
      "Fig. 3. Forest plot of the primary estimand E1 — the within-block "
      "temporal association between NISAR backscatter and NDVI (per-block "
@@ -1492,9 +1500,17 @@ BLOCKS += [
         "block level; D2 attenuation is therefore a consistency test, "
         "not evidence of mediation, and soil moisture may itself be a "
         "mediator or a fellow radar outcome.",
-        "Block scale. All estimands are stated at the 500 m block scale; "
-        "associations at finer or coarser aggregation were not part of "
-        "the frozen analysis.",
+        "Block scale. Confirmatory estimands are stated at the 500 m "
+        "block scale. In a post-freeze sensitivity (Supplementary "
+        "Table S19), aggregating the panel to 1 km and 2 km blocks — "
+        "block medians approximated by medians of constituent 500 m "
+        "block medians — changes no association's sign and leaves "
+        "magnitudes stable to slightly larger at four of five sites "
+        "(S2 slightly weaker; the RVI magnitude grows at every site), "
+        "so the 500 m conclusions are not an artefact of that "
+        "aggregation choice; exact 250 m block medians are not "
+        "computable from the retained products, which store 500 m "
+        "block medians only.",
         "Site and panel caveats. S1's common mask covers 22.6% of its "
         "window and its panel (318 blocks) is the smallest; five "
         "purposively chosen windows are not a probability sample of the "

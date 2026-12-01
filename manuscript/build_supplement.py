@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Build the supplementary material for the Undula NISAR manuscript.
 
-Every value is read from the frozen results files in results/tables/
+Every value is read from the results files in results/tables/
 (plus, for Table S16 only, the superseded Landsat-mask S0 panel preserved
 in git history at commit 21801c9). No analysis is performed here beyond
 fold means of already-stored cross-validation folds (the same arithmetic
-Workstream F used for main Table 5) and formatting.
+Workstream F used for main Table 5) and formatting. Tables S17-S19 are
+the exception in kind, not in sourcing: they present the post-freeze
+round-2 SENSITIVITY computations of src/08_sensitivity_round2.py
+(leave-one-site-out pooled influence, the date-matching table, and the
+1-2 km block-size sensitivity), read from that step's own results
+files and labelled sensitivity wherever they appear.
 
 Outputs: manuscript/tables/supp_*.csv, manuscript/supplementary.md,
 manuscript/supplementary.docx (same Elsevier template as the manuscript).
@@ -489,18 +494,123 @@ register("S16",
          "the final results set.",
          "supp_s16_landsat.csv")
 
+# ------------------------------------------------- S17 LOSO influence
+_loso = list(csv.DictReader(open(RES / "loso_pooled_influence.csv",
+                                 encoding="utf-8")))
+rows = []
+for est_label, est_name in (("E1", "E1"), ("E1_double_anomaly",
+                                            "E1 double-anomaly")):
+    for vk, vl in VARS:
+        for s in SITES:
+            r = next(x for x in _loso if x["estimand"] == est_label
+                     and x["variable"] == vk and x["dropped_site"] == s)
+            rows.append([est_name, vl, s, f3(float(r["pooled_rho"])),
+                         ci([float(r["ci_lo"]), float(r["ci_hi"])]),
+                         f3(float(r["tau2_fisher_z"])),
+                         f"{float(r['I2']) * 100:.1f}%"])
+write_csv("supp_s17_loso.csv",
+          ["Estimand", "Variable", "Dropped site", "Pooled rho",
+           "95% CI", "tau2 (Fisher z)", "I2"], rows)
+register("S17",
+         "Sensitivity (post-freeze): leave-one-site-out influence on "
+         "the pooled random-effects estimates. The DerSimonian–Laird "
+         "meta-analysis of main Table 2 is recomputed with step 05c's "
+         "unchanged machinery on the per-site Fisher-z estimates of "
+         "pooled_panel.json, dropping one site at a time (k = 4). "
+         "With no site dropped the recomputation reproduces the frozen "
+         "pooled estimates exactly (maximum absolute difference 0.0). "
+         "Source: loso_pooled_influence.csv.",
+         "supp_s17_loso.csv")
+
+# ------------------------------------------------- S18 matching gaps
+_gaps = load("matching_gaps_summary.json")["sites"]
+rows = []
+for s in SITES:
+    g = _gaps[s]
+    counts = "; ".join(f"{k} d: {v}" for k, v in
+                       g["abs_gap_days"]["counts_by_abs_gap"].items())
+    rows.append([s, g["primary_track"], g["n_primary_track_dates"],
+                 g["n_matched"], g["n_unmatched"],
+                 g["n_optical_dates_available"],
+                 f"{g['abs_gap_days']['median']:.0f}",
+                 f"{g['abs_gap_days']['max']:.0f}", counts])
+write_csv("supp_s18_matching.csv",
+          ["Site", "Primary track", "NISAR primary-track dates",
+           "Matched", "Unmatched", "Optical dates available",
+           "|gap| median (days)", "|gap| max (days)",
+           "Matched pairs by |gap|"], rows)
+register("S18",
+         "Date matching under the frozen rule (nearest unused optical "
+         "date within ±4 days; step 05 match_dates over all NISAR "
+         "dates of the site, then restricted to the primary track). "
+         "Every primary-track date at every site was matched (49 of "
+         "49), and every NISAR date of every track was matched (113 "
+         "of 113), so the table has no unmatched rows to explain; "
+         "realised gaps never exceeded 2 days. Optical dates are the "
+         "dates retained after step-02 processing; dates removed "
+         "upstream never enter matching. Source: matching_gaps.csv / "
+         "matching_gaps_summary.json.",
+         "supp_s18_matching.csv")
+
+# ------------------------------------------------- S19 block sizes
+_bs = list(csv.DictReader(open(RES / "blocksize_sensitivity.csv",
+                               encoding="utf-8")))
+rows = []
+for s in SITES:
+    for size in (500, 1000, 2000):
+        sel = {x["variable"]: x for x in _bs
+               if x["site"] == s and int(x["block_size_m"]) == size}
+        cells = []
+        for vk, _vl in VARS:
+            r = sel[vk]
+            if r["random_effects_rho"] == "":
+                cells.append("not estimable")
+            else:
+                cells.append(f3(float(r["random_effects_rho"])) + " "
+                             + ci([float(r["ci_lo"]),
+                                   float(r["ci_hi"])]))
+        rows.append([s, f"{size} m",
+                     sel["hv_db"]["n_blocks_aggregated"], *cells])
+write_csv("supp_s19_blocksize.csv",
+          ["Site", "Block size", "Blocks", "HV random-effects rho",
+           "HH random-effects rho", "RVI random-effects rho"], rows)
+register("S19",
+         "Sensitivity (post-freeze): E1 within-block association at "
+         "1 km and 2 km block sizes, against the frozen 500 m "
+         "confirmatory rows. Coarse block medians are approximated by "
+         "medians of constituent 500 m block medians: a coarse block "
+         "enters when at least half of its constituent 500 m blocks "
+         "are in the crop panel (≥2 of 4 at 1 km; ≥8 of 16 at 2 km), "
+         "a coarse block-date is computed when at least half of its "
+         "panel constituents contribute, and E1 then uses the "
+         "identical per-block Spearman (≥4 dates) and Fisher-z "
+         "random-effects summary as the confirmatory pipeline. No "
+         "association changes sign at coarser aggregation; magnitudes "
+         "are stable to slightly larger at four of five sites (S2 "
+         "slightly weaker) and the RVI magnitude grows at every site. "
+         "This within-block estimand therefore does not reproduce the "
+         "pilot study's regional-correlation drop at coarser blocks "
+         "(a different estimand: a single correlation of regional "
+         "series). Exact 250 m block medians are not computable from "
+         "the retained products, which store 500 m block medians "
+         "only. Source: blocksize_sensitivity.csv.",
+         "supp_s19_blocksize.csv")
+
 # ---------------------------------------------------------------- assembly
 INTRO = [
     "Supplementary material to: “Seasonal Agreement Between NISAR "
     "L-Band Backscatter and Optical Greenness in the Nile Delta: A "
     "Five-Site Panel Study.”",
-    "All values in these tables are taken from the frozen results files "
+    "All values in these tables are taken from the results files "
     "of the analysis repository (results/tables/), generated by the "
     "pre-specified pipeline of the frozen analysis plan; Table S16 is "
-    "the single exception and is sourced from git history, as its "
-    "caption states. No new analysis was performed for this supplement "
-    "beyond fold means of already-stored cross-validation folds (the "
-    "arithmetic used for main Table 5) and formatting.",
+    "sourced from git history, as its caption states, and Tables "
+    "S17–S19 present post-freeze sensitivity computations (step 08) "
+    "from the stored summaries and panels, labelled sensitivity "
+    "wherever they appear. Beyond those labelled sensitivity tables, "
+    "no new analysis was performed for this supplement beyond fold "
+    "means of already-stored cross-validation folds (the arithmetic "
+    "used for main Table 5) and formatting.",
     "A note on tracks: confirmatory summaries were retained in the "
     "results files for each site's primary NISAR track only. The "
     "non-primary tracks (028_A at all sites; 007_D where it is not "

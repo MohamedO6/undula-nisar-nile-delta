@@ -1,0 +1,6 @@
+Site,Primary track,NISAR primary-track dates,Matched,Unmatched,Optical dates available,|gap| median (days),|gap| max (days),Matched pairs by |gap|
+S0,129_A,10,10,0,75,1,1,0 d: 3; 1 d: 7
+S1,129_A,10,10,0,73,1,1,0 d: 3; 1 d: 7
+S2,007_D,9,9,0,45,1,2,0 d: 4; 1 d: 3; 2 d: 2
+S3,129_A,10,10,0,45,1,2,0 d: 3; 1 d: 5; 2 d: 2
+S4,129_A,10,10,0,75,1,1,0 d: 3; 1 d: 7
