@@ -51,8 +51,11 @@ _spec.loader.exec_module(p05)
 DERIVED = p05.DERIVED
 RESULTS = p05.TABLES
 
-# Primary NISAR track per site, frozen on coverage/quality only (audit C2).
-PRIMARY_TRACK = {"S0": "129_A"}
+# Primary NISAR track per site, frozen on coverage/quality only (audit
+# C2; Analysis Plan v2.0 FROZEN 2026-12-01, item 3: most processed
+# dates, ties toward ascending). Other tracks are sensitivity only.
+PRIMARY_TRACK = {"S0": "129_A", "S1": "129_A", "S2": "007_D",
+                 "S3": "129_A", "S4": "129_A"}
 RICE_DOMINANT = 0.5   # rice_share_2023 >= 0.5 -> rice-dominant stratum
 RICE_LOW = 0.2        # rice_share_2023 < 0.2  -> low-rice stratum
 
@@ -534,8 +537,12 @@ def paired_benchmark(site: str, prim_nisar: pd.DataFrame) -> dict:
             "paired_fisher_z_diff_bootstrap_95ci": [float(lo), float(hi)],
             "note": ("Positive diff = NISAR HV tracks NDVI more strongly "
                      "than Sentinel-1 VH on identical block-dates. "
-                     "Geometry: S1 primary geometry is the first item per "
-                     "date (O-2 open); NISAR 129_A primary track.")}
+                     "Geometry: this variant uses the as-processed "
+                     "Sentinel-1 series (first item per date, all dates) "
+                     "and is the labelled sensitivity of Analysis Plan "
+                     "v2.0 item 4; the confirmatory primary-geometry "
+                     "benchmark is computed by src/05c_pooled_analysis.py. "
+                     "NISAR: frozen primary track only.")}
 
 
 def apply_decision_table(d1: dict, d2: dict, d3: dict, d5: dict,
@@ -598,9 +605,10 @@ def apply_decision_table(d1: dict, d2: dict, d3: dict, d5: dict,
                       "partly a shared-seasonality artefact — report as "
                       "such.")
     else:
-        conclusion = ("No decision-table row fully matched on S0 alone; "
-                      "mechanism conclusions are bounded accordingly and "
-                      "the pooled multi-site table is pending.")
+        conclusion = ("No decision-table row fully matched at this "
+                      "site alone; mechanism conclusions are bounded "
+                      "accordingly and the pooled multi-site table "
+                      "governs (Analysis Plan v2.0 item 13).")
     return {"checks": checks, "conclusion": conclusion}
 
 
@@ -663,8 +671,9 @@ def run_site(site: str) -> dict:
         "paired_benchmark_status": bench.get("status")}
     out["paired_benchmark_s1"] = bench
     out["pooled_cross_site"] = {
-        "status": "S0 only — NISAR panels for S1-S4 not yet processed; "
-                  "the pooled estimate currently equals the S0 estimate.",
+        "status": "Pooled five-site estimates are computed by "
+                  "src/05c_pooled_analysis.py (Analysis Plan v2.0 "
+                  "item 13); this file is the per-site record.",
         "sites_included": [site]}
     with open(RESULTS / f"panel_audit_{site}.json", "w") as f:
         json.dump(out, f, indent=1, default=str)
