@@ -38,3 +38,23 @@ def test_plan_document_is_frozen():
     plan = (SRC.parent / "docs" / "ANALYSIS_PLAN_V2.md").read_text()
     assert "FROZEN v2.0" in plan
     assert "DRAFT" not in plan.splitlines()[0]
+
+
+def test_fisher_summary_handles_cross_site_duplicate_block_ids():
+    """Regression (Workstream P): pooling per-block rhos across sites
+    repeats block ids; fisher_summary must align ns positionally and
+    must equal the summary of the same values under unique ids."""
+    import numpy as np
+    import pandas as pd
+    p05b = _load("panel05b", "05b_panel_audit.py")
+    rng = np.random.default_rng(0)
+    rho = pd.Series(rng.uniform(-0.5, 0.9, 40),
+                    index=[i % 20 for i in range(40)])  # duplicated ids
+    n = pd.Series([10] * 40, index=rho.index)
+    dup = p05b.fisher_summary(rho, n)
+    rho_u = pd.Series(rho.to_numpy(), index=range(40))
+    n_u = pd.Series(n.to_numpy(), index=range(40))
+    uniq = p05b.fisher_summary(rho_u, n_u)
+    assert dup["n_blocks"] == uniq["n_blocks"] == 40
+    assert abs(dup["random_effects_rho"] - uniq["random_effects_rho"]) < 1e-12
+    assert abs(dup["median_rho"] - uniq["median_rho"]) < 1e-12

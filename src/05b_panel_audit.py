@@ -188,18 +188,29 @@ def sensitivity_full_window(site: str, track: str | None = None
 # --------------------------------------------------------------- estimands
 def fisher_summary(rhos: pd.Series, ns: pd.Series | None = None) -> dict:
     """Dependence-aware Fisher-z summary (audit C6): DerSimonian-Laird
-    random effects with per-block sampling variances 1/(n_dates-3)."""
-    r = rhos.dropna()
-    if ns is not None:
-        ns = ns.loc[r.index]
-    r = r[np.abs(r) < 0.999]
-    if ns is not None:
-        ns = ns.loc[r.index]
+    random effects with per-block sampling variances 1/(n_dates-3).
+
+    Alignment of ns to rhos is POSITIONAL: callers pass both from the
+    same rows. Label alignment (.loc) silently expands when block ids
+    repeat across sites in a pooled panel (found by Workstream P);
+    positional alignment is identical for single-site callers, whose
+    block ids are unique."""
+    r_all = rhos.to_numpy(dtype=float)
+    n_all = (ns.to_numpy(dtype=float) if ns is not None else None)
+    if n_all is not None and len(n_all) != len(r_all):
+        raise ValueError("fisher_summary: ns and rhos length mismatch")
+    keep = np.isfinite(r_all)
+    r = r_all[keep]
+    n = n_all[keep] if n_all is not None else None
+    keep2 = np.abs(r) < 0.999
+    r = r[keep2]
+    if n is not None:
+        n = n[keep2]
     if len(r) < 3:
         return {"n_blocks": int(len(r)), "median_rho": None}
-    z = np.arctanh(r.to_numpy())
-    if ns is not None:
-        var = 1.0 / np.maximum(ns.to_numpy(dtype=float) - 3.0, 1.0)
+    z = np.arctanh(r)
+    if n is not None:
+        var = 1.0 / np.maximum(n - 3.0, 1.0)
     else:
         var = np.full(len(z), 0.25)
     w = 1.0 / var
