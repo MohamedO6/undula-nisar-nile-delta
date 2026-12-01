@@ -351,3 +351,71 @@ Date: 2026-12-01. Scope: ONLY the claims added or changed in reviewer-hardening 
 | Supplementary Table S19 (15 rows) vs source | blocksize_sensitivity.csv | block counts identical; all RE ρ within 5×10⁻⁴ (display rounding) | MATCH |
 
 **Round-2 pass rate: 14/14 checks MATCH; 0 numerical mismatches.** Adjudication note: "stable" for S4 HV at 1 km rests on a −0.001 change in RE ρ (0.773 → 0.772), a rounding-level difference; the claim's wording ("stable to slightly larger") covers it, and the exact values are tabled in Table S19 for the reader.
+
+---
+
+# Appendix — Revision Round (2026-12-01, Q1 revision)
+
+Scope: every NEW quantitative claim inserted into the manuscript and
+supplement by the 18-section revision (Work Packages A–D), verified
+programmatically against the rev* results files on 2026-12-01.
+Pre-existing claims were audited in Rounds 1–2 above and are unchanged
+except where a correction below is recorded.
+
+## Programmatic checks (24/24 PASS)
+
+| # | Claim (location) | Source | Verified value |
+|---|---|---|---|
+| 1 | Moran's I 0.24–0.51 (§3.2) | revB_morans_i.csv | 0.243–0.508 |
+| 2 | S0 combined ESS ≈1,050–1,230 (§3.2) | revB_ess.csv | 1,054–1,225 |
+| 3 | LODO max \|Δρ\| ≤ 0.10 (§4.2) | revB_lodo.csv | 0.099 (S2 RVI) |
+| 4 | Hartung–Knapp HH [0.51, 0.84] (§4.2) | revB_meta_estimators.csv | [0.507, 0.842] |
+| 5 | Prediction interval HH [−0.09, 0.95] (§4.2) | revB_meta_estimators.csv | [−0.094, 0.955] |
+| 6 | RVI τ² DL 0.84 vs REML 0.49 (§4.2) | revB_meta_estimators.csv | 0.840 / 0.495 |
+| 7 | Gradient fitted ρ: 0 → −0.22, 1 → −0.54 (§4.3) | revB_statistics.json | −0.220 / −0.538 |
+| 8 | Gradient CI at rice 0 [−0.28, −0.16] (§4.3) | revB_statistics.json | [−0.279, −0.160] |
+| 9 | Composition share ≈57% (§4.3, Abstract) | revB_statistics.json | 0.566 |
+| 10 | SMAP-only attenuation S0 0.30 (§4.4) | revB_ladder.csv | 0.297 |
+| 11 | SMAP-only pooled 0.03 (§4.4) | revB_ladder.csv | 0.028 |
+| 12 | Full-ladder (M4) pooled 0.44 (§4.4) | revB_ladder.csv | 0.436 |
+| 13 | S2 ladder −1.66 → +0.87 (§4.4) | revB_ladder.csv | −1.664 / +0.870 |
+| 14 | Ladder bootstrap reps 24–202 (§4.4) | revB_statistics.json | 60/202/64/60/71/24 |
+| 15 | S3 all-dates tolerance swing −0.02 → +0.25 (§4.5) | revC_benchmark_tolerance.csv | −0.019 (±2 d) / +0.245 (±7 d) |
+| 16 | NISAR–S1 separations: max 3 d, same-day 0 (§3.4) | revC_nisar_s1_time_gaps.csv | max 3; frac_same_day 0 everywhere |
+| 17 | NISAR–S1 median separation 1–3 d (§3.4) | revC_nisar_s1_time_gaps.csv | medians 1–3 |
+| 18 | Aggregation-order max \|Δ\| 0.074 (§4.3) | revC_summary.json | 0.074 (S2) |
+| 19 | WorldCover ≥10% built-up/water 26–33% (§5.4) | revC_summary.json | 26.4–33.0% |
+| 20 | ML frame 139,662 rows, 0 duplicated keys (§3.5) | revD_ml_ladder.json | exact |
+| 21 | Cross-track difference pairs 96.3% (§3.5) | revD_ml_ladder.json | 0.963 |
+| 22 | F − D: ridge −0.0002, HGB −0.0024 (§4.6) | revD_ml_ladder.json | −0.0002 / −0.0024 |
+| 23 | F − D primary-track −0.0002/−0.0003 (§4.6) | revD_ml_ladder.json | −0.0002 / −0.0003 |
+| 24 | Maturity: 46 Validated granules, no pair (§4.7) | revA_maturity_all_sites.json | exact; any_like_for_like = false |
+
+## Corrections recorded by this audit
+
+- **Fisher-z exclusions: 23, not 22.** WP-B's report prose said "22
+  block-variables"; its own table and `revB_statistics.json`
+  (`fisher_handling`) sum to 23 (S0 HH 1, S0 RVI 11, S2 1+1+1, S3 HH 3,
+  S3 RVI 5), consistent with the Table 2 analysed counts. The
+  manuscript (§3.2) uses 23.
+- **RVI primacy (WP-A T7 / WP-C §4a).** §3.2/§4.3 previously described
+  RVI-from-block-median-γ⁰ as primary; the frozen code's headline RVI
+  is the block median of per-pixel RVI. Text corrected; numbers
+  unchanged (both orders tabled in Supplementary Table S29).
+- **Flooding window (WP-A §4.1).** The operative D3 window is the
+  code's (flooding/transplant 15 May → 15 Jul 2026); the Fig. 2
+  caption's "15 May ± 15 days" was wrong and has been replaced, as
+  have §3.3, §4.1 and §5.4. Two acquisitions per site fall inside the
+  operative window; only its start is left-censored. The phenology
+  CSV header comment that sourced the error was corrected in the same
+  commit series.
+- **"Strongest channel" (WP-A C2).** §4.2 now reads "the strongest HV
+  estimate in the study" (S3 HH 0.826 and S0 HH 0.802 exceed S4 HV
+  0.773).
+- **§2.1 rice-share claim (WP-A §1.3).** The "≈30% of Egypt's rice
+  production" figure attributed to ref. Alkhawaga et al. was not
+  supported by that source and has been deleted (the reference is no
+  longer cited and drops out of the list).
+
+**Revision pass rate: 24/24 checks PASS; 0 numerical mismatches in the
+revised text.** Frozen-result claims remain as audited in Rounds 1–2.
