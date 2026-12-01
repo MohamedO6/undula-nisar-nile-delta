@@ -545,32 +545,32 @@ def add_table_from_csv(doc, csv_path, caption_text):
 # ---------------------------------------------------------------------------
 
 REFERENCES = {
-    "rosen2025": "P.A. Rosen, G.W. Bawden, P. Barela, et al., The NASA-ISRO SAR (NISAR) mission: a summary, IEEE Geosci. Remote Sens. Mag. (2025). https://doi.org/10.1109/MGRS.2025.3578258",
+    "rosen2025": "P.A. Rosen, G.W. Bawden, P. Barela, et al., The NASA-ISRO SAR mission: a summary, IEEE Geosci. Remote Sens. Mag. 13 (2) (2025) 8–34. https://doi.org/10.1109/MGRS.2025.3578258",
     "chapman2024": "B. Chapman, et al., The NASA-ISRO SAR (NISAR) mission — validation of science measurement requirements, in: Proc. IEEE Int. Geosci. Remote Sens. Symp. (IGARSS) 2024, pp. 6623–6627. https://doi.org/10.1109/IGARSS53475.2024.10640858",
-    "shi2026": "C. Shi, C. Zhou, Y. Yi, et al., Preliminary overpass level assessment of early NISAR 200 m L-band soil moisture: effects of quality control and sensor depth, Remote Sens. 18 (21) (2026) 3777. https://doi.org/10.3390/rs18213777",
+    "shi2026": "C. Shi, C. Zhou, C. Liu, et al., Preliminary overpass level assessment of early NISAR 200 m L-band soil moisture: effects of quality control and sensor depth, Remote Sens. 18 (21) (2026) 3777. https://doi.org/10.3390/rs18213777",
     "alkhawaga2025": "A. Alkhawaga, M. Mohamed, B. Zeidan, et al., Assessment of land use/land cover changes for Kafr El-Sheikh governorate, Egypt, utilizing remote sensing, Sci. Rep. 15 (2025) 12600. https://doi.org/10.1038/s41598-025-96601-7",
     "lal2025": "P. Lal, G. Singh, N.N. Das, R.B. Lohman, Validation of the NISAR multi-scale soil moisture retrieval algorithm across various spatial resolutions and landcovers using the ALOS-2 SAR data, J. Remote Sens. 5 (2025). https://doi.org/10.34133/remotesensing.0729",
     "letoan1997": "T. Le Toan, F. Ribbes, L.-F. Wang, N. Floury, K.-H. Ding, J.A. Kong, M. Fujita, T. Kurosu, Rice crop mapping and monitoring using ERS-1 data based on experiment and modeling results, IEEE Trans. Geosci. Remote Sens. 35 (1) (1997) 41–56. https://doi.org/10.1109/36.551933",
     "ribes1999": "F. Ribbes, T. Le Toan, Rice field mapping and monitoring with RADARSAT data, Int. J. Remote Sens. 20 (4) (1999) 745–765. https://doi.org/10.1080/014311699213172",
     "inoue2002": "Y. Inoue, T. Kurosu, H. Maeno, S. Uratsuka, T. Kozu, K. Dabrowska-Zielinska, J. Qi, Season-long daily measurements of multifrequency (Ka, Ku, X, C, and L) and full-polarization backscatter signatures over paddy rice field and their relationship with biological variables, Remote Sens. Environ. 81 (2–3) (2002) 194–204. https://doi.org/10.1016/S0034-4257(01)00343-1",
-    "huang2021uavsar": "X. Huang, M. Reba, A. Coffin, B.R.K. Runkle, Y. Huang, B. Chapman, et al., Cropland mapping with L-band UAVSAR and development of NISAR products, Remote Sens. Environ. 253 (2021) 112180.",
+    "huang2021uavsar": "X. Huang, M. Reba, A. Coffin, B.R.K. Runkle, Y. Huang, B. Chapman, et al., Cropland mapping with L-band UAVSAR and development of NISAR products, Remote Sens. Environ. 253 (2021) 112180. https://doi.org/10.1016/j.rse.2020.112180",
     "anconitano2024": "G. Anconitano, S.-B. Kim, B. Chapman, J. Martinez, P. Siqueira, N. Pierdicca, Classification of crop area using PALSAR, Sentinel-1, and Planet data for the NISAR mission, Remote Sens. 16 (11) (2024) 1975. https://doi.org/10.3390/rs16111975",
-    "whelen2020": "T. Whelen, P. Siqueira, Performance evaluation of UAVSAR and simulated NISAR data for crop/noncrop classification over Stoneville, MS, Earth Space Sci. 7 (2020). https://doi.org/10.1029/2020EA001363",
+    "kraatz2021": "S. Kraatz, S. Rose, M.H. Cosh, N. Torbick, X. Huang, P. Siqueira, Performance evaluation of UAVSAR and simulated NISAR data for crop/noncrop classification over Stoneville, MS, Earth Space Sci. 8 (1) (2021). https://doi.org/10.1029/2020EA001363",
     "nihar2026": "A. Nihar, A. Verma, D. Mandal, F. Dell'Acqua, A. Bhattacharya, Crop classification using dual-pol scattering powers from simulated NISAR L-band SAR data, IEEE J. Sel. Top. Appl. Earth Obs. Remote Sens. 19 (2026) 9998–10012. https://doi.org/10.1109/JSTARS.2026.3672479",
     "nakamura2017": "K. Nakamura, T. Moriyama, Feasibility study of paddy rice monitoring using dual polarization PALSAR data, J. Remote Sens. Soc. Japan 37 (2) (2017) 93–104. https://doi.org/10.11440/rssj.37.93",
     "segami2026": "G. Segami, K. Oyoshi, S. Sobue, W. Takeuchi, Characterizing L-band backscatter in inundated and non-inundated rice paddies for water management monitoring, Remote Sens. 18 (2) (2026) 370. https://doi.org/10.3390/rs18020370",
-    "huang2021inund": "X. Huang, et al., Rice inundation assessment using polarimetric UAVSAR data, Earth Space Sci. (2021). https://doi.org/10.1029/2020EA001554",
+    "huang2021inund": "X. Huang, et al., Rice inundation assessment using polarimetric UAVSAR data, Earth Space Sci. 8 (3) (2021). https://doi.org/10.1029/2020EA001554",
     "mandal2020": "D. Mandal, V. Kumar, D. Ratha, S. Dey, A. Bhattacharya, J.M. Lopez-Sanchez, H. McNairn, Y.S. Rao, Dual polarimetric radar vegetation index for crop growth monitoring using Sentinel-1 SAR data, Remote Sens. Environ. 247 (2020) 111954. https://doi.org/10.1016/j.rse.2020.111954",
     "veloso2017": "A. Veloso, S. Mermoz, A. Bouvet, T. Le Toan, M. Planells, J.-F. Dejoux, E. Ceschia, Understanding the temporal behavior of crops using Sentinel-1 and Sentinel-2-like data for agricultural applications, Remote Sens. Environ. 199 (2017) 415–426. https://doi.org/10.1016/j.rse.2017.07.015",
     "khabbazan2019": "S. Khabbazan, P. Vermunt, S. Steele-Dunne, et al., Crop monitoring using Sentinel-1 data: a case study from the Netherlands, Remote Sens. 11 (16) (2019) 1887. https://doi.org/10.3390/rs11161887",
-    "maze2025": "M. Maze, S. Attaher, R. Elsawy, M.O. Taqi, A.S. Moussa, et al., Enhanced agricultural land use/land cover classification in the Nile Delta using Sentinel-1 and Sentinel-2 data and machine learning, ISPRS J. Photogramm. Remote Sens. 229 (2025) 239–253. https://doi.org/10.1016/j.isprsjprs.2025.08.019",
-    "ali2020": "A.M. Ali, I. Savin, A. Poddubskiy, M. Abouelghar, N. Saleh, K. Abutaleb, M. El-Shirbeny, P. Dokukin, Integrated method for rice cultivation monitoring using Sentinel-2 data and leaf area index, Egypt. J. Remote Sens. Space Sci. (2020). https://doi.org/10.1016/j.ejrs.2020.06.007",
+    "maze2025": "M. Maze, S. Attaher, M.O. Taqi, et al., Enhanced agricultural land use/land cover classification in the Nile Delta using Sentinel-1 and Sentinel-2 data and machine learning, ISPRS J. Photogramm. Remote Sens. 229 (2025) 239–253. https://doi.org/10.1016/j.isprsjprs.2025.08.019",
+    "ali2021": "A.M. Ali, I. Savin, A. Poddubskiy, M. Abouelghar, N. Saleh, K. Abutaleb, M. El-Shirbeny, P. Dokukin, Integrated method for rice cultivation monitoring using Sentinel-2 data and leaf area index, Egypt. J. Remote Sens. Space Sci. 24 (3) (2021) 431–441. https://doi.org/10.1016/j.ejrs.2020.06.007",
     "cyran2025": "K. Cyran, et al., Retrieving crop phenology at field-scale in the Nile Delta based on Sen2Like and PlanetScope data, Int. J. Appl. Earth Obs. Geoinf. 142 (2025) 104716. https://doi.org/10.1016/j.jag.2025.104716",
     "riice2022": "R. Mathieu (IRRI), Tanta University, ESA, Mapping of rice areas in Egypt using SAR imagery, RIICE technical report, Zenodo (2022). https://doi.org/10.5281/zenodo.7539805",
     "shi2022": "S. Shi, Y. Ye, R. Xiao, Evaluation of food security based on remote sensing data — taking Egypt as an example, Remote Sens. 14 (12) (2022) 2876. https://doi.org/10.3390/rs14122876",
     "jiang2025": "J. Jiang, et al., The 20 m Africa rice distribution map of 2023, Earth Syst. Sci. Data 17 (2025) 1781–1805. https://doi.org/10.5194/essd-17-1781-2025. Dataset: https://doi.org/10.5281/zenodo.13729353",
     "attema1978": "E.P.W. Attema, F.T. Ulaby, Vegetation modeled as a water cloud, Radio Sci. 13 (2) (1978) 357–364. https://doi.org/10.1029/RS013i002p00357",
-    "dersimonian1986": "R. DerSimonian, N. Laird, Meta-analysis in clinical trials, Control. Clin. Trials 7 (3) (1986) 177–188.",
+    "dersimonian1986": "R. DerSimonian, N. Laird, Meta-analysis in clinical trials, Control. Clin. Trials 7 (3) (1986) 177–188. https://doi.org/10.1016/0197-2456(86)90046-2",
 }
 
 TITLE = ("Seasonal Agreement Between NISAR L-Band Backscatter and Optical "
@@ -631,7 +631,7 @@ BLOCKS = [
      "assessment over United States networks ⟦shi2026⟧, while agricultural "
      "preparation for the mission has rested on proxies — ALOS-2, UAVSAR and "
      "Sentinel-1 — over cropland in the United States, Japan and Canada "
-     "⟦lal2025,huang2021uavsar,anconitano2024,whelen2020,nihar2026⟧. Whether "
+     "⟦lal2025,huang2021uavsar,anconitano2024,kraatz2021,nihar2026⟧. Whether "
      "conclusions drawn from those proxies survive contact with the real "
      "sensor, in agricultural regimes the proxies never covered, is an open "
      "question."),
@@ -666,7 +666,7 @@ BLOCKS = [
      "northern governorates, creating a real north–south rice gradient. "
      "Delta remote sensing is active but optical-led and "
      "classification-led: Sentinel-1/2 machine-learning land-use mapping "
-     "⟦maze2025⟧, Sentinel-2 rice monitoring in Kafr El Sheikh ⟦ali2020⟧, "
+     "⟦maze2025⟧, Sentinel-2 rice monitoring in Kafr El Sheikh ⟦ali2021⟧, "
      "field-scale phenology retrieval from fused optical series "
      "⟦cyran2025⟧, operational Sentinel-1 rice-area mapping ⟦riice2022⟧ and "
      "national food-security assessment ⟦shi2022⟧. No published study "
