@@ -1,13 +1,18 @@
 # Submission-Readiness Checklist — Undula NISAR Paper
 
-*Workstream H4, 2026-12-01; updated 2026-12-01 (ESIN version). Status of
+*Workstream H4, 2026-12-01; updated 2026-12-01 (ESIN version; ESIN
+package completed 2026-12-01). Status of
 the manuscript package for "When Radar Greenness Diverges from Optical
 Greenness: Early NISAR L-Band Observations over Irrigated Croplands in
 the Nile Delta". **Nothing has been submitted anywhere.** Mohamed has
 chosen the venue: **Earth Science Informatics** (Springer; §B3), and an
 ESIN-formatted, methodology-reframed version is prepared in
 `manuscript-esin/` (§A). The Elsevier-style master in `manuscript/`
-remains intact as the alternate-format version.*
+remains intact as the alternate-format version. **The ESIN submission
+package is complete** — manuscript, ESIN supplementary material and
+cover letter (Word + PDF) are all in `manuscript-esin/`; the only
+remaining items are the human ones in §B5–§B7 and the final
+pre-submission pass in §C.*
 
 ## A. Done
 
@@ -20,7 +25,7 @@ remains intact as the alternate-format version.*
 - [x] **Tables** — 5 main tables embedded as real Word tables; CSV/Markdown
   versions in `manuscript/tables/`.
 - [x] **Supplementary material** — `manuscript/supplementary.docx/.md`,
-  20 tables (S1–S19 + S14b), built strictly from frozen results files.
+  37 tables (S1–S36 + S14b), built strictly from frozen results files.
 - [x] **Analysis integrity** — analysis plan frozen as v2.0 *before* S1–S4
   outcomes were computed; full test suite green (55/55); pipeline and results
   files versioned.
@@ -56,10 +61,28 @@ remains intact as the alternate-format version.*
   live 2026-12-01). Article type chosen: **methodology article**.
   Verified at build: 28 OMML equations (11 display), 6 figures,
   5 tables, no placeholders. Numbers spot-audit for the reframed text:
-  `docs/NUMBERS_AUDIT.md` ESIN addendum, 8/8 PASS.
+  `docs/NUMBERS_AUDIT.md` ESIN addendum, 8/8 PASS. Layout normalised
+  per Mohamed's instruction (Times New Roman throughout, 2.54 cm
+  margins, all text black).
 - [x] **ESIN cover letter draft** — `manuscript-esin/cover_letter_esin.md`,
   addressed to the ESIN Editor-in-Chief (Prof. Hassan A. Babaie),
   marked "DRAFT — not sent", with bracketed team confirmations.
+- [x] **ESIN supplementary material** — `manuscript-esin/supplementary_esin.docx`
+  (+ Markdown mirror + PDF), built by
+  `manuscript-esin/build_supplement_esin.py`: the same 37 tables and
+  numbering as the master supplement (the build verifies its CSVs are
+  byte-identical to the master's and that the Markdown table portion
+  matches), re-fronted with the ESIN title page (full three-author
+  block, affiliations, e-mails) and the ESIN layout normalisation
+  (Times New Roman, 2.54 cm margins, all text black — verified
+  programmatically at build: 37 `w:tbl`, fonts Times New Roman only,
+  colours 000000 only, margins 1440 twips, no placeholders).
+- [x] **ESIN cover letter (Word)** — `manuscript-esin/cover_letter_esin.docx`
+  (+ PDF), rendered from the Markdown draft by
+  `manuscript-esin/build_cover_letter_esin.py` with the same layout
+  normalisation; the "DRAFT — not sent" marking and both bracketed
+  team-confirmation statements are carried over verbatim (asserted at
+  build).
 
 ## B. Only Mohamed / the team can decide or supply
 
@@ -107,7 +130,7 @@ remains intact as the alternate-format version.*
   (OAsupport@stdf.eg) only if the team wants the OA upgrade. The free
   subscription route does not depend on it.
 - [ ] **B5. Cover-letter confirmations.** The bracketed statements in
-  `manuscript-esin/cover_letter_esin.md` (all authors approved; no
+  `manuscript-esin/cover_letter_esin.md` / `.docx` (all authors approved; no
   competing interests / no funding) must be confirmed by the full
   author team; the letter's date completed. (The same bracketed items
   remain in the Elsevier master's `manuscript/cover_letter.md`.)
@@ -131,10 +154,12 @@ remains intact as the alternate-format version.*
   methodology-article framing, 247-word unstructured abstract,
   6 keywords, author–date citations, alphabetised Springer-style
   references with full DOI links, declarations section, full author
-  block. At submission: upload `manuscript_esin.docx`, the
-  supplementary document as Online Resource (PDF), figure files as
-  supplied by the portal, and enter the Author contributions and
-  Competing interests in the submission interface as well.
+  block. At submission: upload `manuscript_esin.docx`,
+  `manuscript-esin/supplementary_esin.pdf` as the Online Resource,
+  the cover letter file (`manuscript-esin/cover_letter_esin.docx`),
+  figure files as supplied by the portal, and enter the Author
+  contributions and Competing interests in the submission interface
+  as well.
 - [ ] Final pre-submission pass (at submission time, on Mohamed's
   go-ahead): proof-read of the ESIN draft, ORCID iDs, completion of the
   cover-letter date, removal of the cover letter's bracketed

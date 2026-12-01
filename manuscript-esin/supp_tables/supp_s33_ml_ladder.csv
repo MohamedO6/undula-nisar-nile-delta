@@ -1,0 +1,57 @@
+Task,Model,Kind,Step / contrast,RMSE / delta RMSE,MAE / delta MAE,R2 / delta R2
+NDVI anomaly (retrospective),ridge,Step,A Sentinel-1,0.0999,0.0811,0.214
+NDVI anomaly (retrospective),ridge,Step,B NISAR,0.1086,0.0917,0.076
+NDVI anomaly (retrospective),ridge,Step,C S1 + NISAR,0.1010,0.0824,0.197
+NDVI anomaly (retrospective),ridge,Step,D S1 + env,0.0896,0.0721,0.360
+NDVI anomaly (retrospective),ridge,Step,E NISAR + env,0.0988,0.0817,0.221
+NDVI anomaly (retrospective),ridge,Step,F S1 + NISAR + env,0.0894,0.0722,0.364
+NDVI anomaly (retrospective),ridge,Step,G env only,0.1047,0.0854,0.118
+NDVI anomaly (retrospective),ridge,Step,H DOY only,0.1136,0.0942,-0.028
+NDVI anomaly (retrospective),ridge,Contrast,C - A,+0.0011,+0.0013,-0.017
+NDVI anomaly (retrospective),ridge,Contrast,C - H,-0.0127,-0.0118,+0.225
+NDVI anomaly (retrospective),ridge,Contrast,D - A,-0.0103,-0.0091,+0.146
+NDVI anomaly (retrospective),ridge,Contrast,F - C,-0.0116,-0.0102,+0.167
+NDVI anomaly (retrospective),ridge,Contrast,F - D,-0.0002,+0.0001,+0.004
+NDVI anomaly (retrospective),ridge,Contrast,F - H,-0.0242,-0.0220,+0.393
+NDVI anomaly (retrospective),hgb,Step,A Sentinel-1,0.0941,0.0748,0.303
+NDVI anomaly (retrospective),hgb,Step,B NISAR,0.1015,0.0824,0.192
+NDVI anomaly (retrospective),hgb,Step,C S1 + NISAR,0.0900,0.0706,0.363
+NDVI anomaly (retrospective),hgb,Step,D S1 + env,0.0807,0.0626,0.482
+NDVI anomaly (retrospective),hgb,Step,E NISAR + env,0.0895,0.0693,0.365
+NDVI anomaly (retrospective),hgb,Step,F S1 + NISAR + env,0.0783,0.0605,0.513
+NDVI anomaly (retrospective),hgb,Step,G env only,0.0935,0.0740,0.302
+NDVI anomaly (retrospective),hgb,Step,H DOY only,0.0970,0.0797,0.242
+NDVI anomaly (retrospective),hgb,Contrast,C - A,-0.0041,-0.0042,+0.060
+NDVI anomaly (retrospective),hgb,Contrast,C - H,-0.0070,-0.0090,+0.121
+NDVI anomaly (retrospective),hgb,Contrast,D - A,-0.0134,-0.0122,+0.179
+NDVI anomaly (retrospective),hgb,Contrast,F - C,-0.0117,-0.0101,+0.150
+NDVI anomaly (retrospective),hgb,Contrast,F - D,-0.0024,-0.0021,+0.031
+NDVI anomaly (retrospective),hgb,Contrast,F - H,-0.0187,-0.0192,+0.271
+First differences,ridge,Step,A Sentinel-1,0.0627,0.0434,0.025
+First differences,ridge,Step,B NISAR,0.0631,0.0430,0.014
+First differences,ridge,Step,C S1 + NISAR,0.0621,0.0431,0.047
+First differences,ridge,Step,D S1 + env,0.0614,0.0422,0.057
+First differences,ridge,Step,E NISAR + env,0.0619,0.0414,0.040
+First differences,ridge,Step,F S1 + NISAR + env,0.0607,0.0411,0.083
+First differences,ridge,Step,G env only,0.0626,0.0422,0.019
+First differences,ridge,Step,H DOY only,0.0616,0.0408,0.043
+First differences,ridge,Contrast,C - A,-0.0006,-0.0003,+0.022
+First differences,ridge,Contrast,C - H,+0.0005,+0.0023,+0.004
+First differences,ridge,Contrast,D - A,-0.0013,-0.0012,+0.032
+First differences,ridge,Contrast,F - C,-0.0014,-0.0020,+0.036
+First differences,ridge,Contrast,F - D,-0.0008,-0.0011,+0.026
+First differences,ridge,Contrast,F - H,-0.0009,+0.0003,+0.040
+First differences,hgb,Step,A Sentinel-1,0.0632,0.0444,-0.004
+First differences,hgb,Step,B NISAR,0.0638,0.0442,-0.007
+First differences,hgb,Step,C S1 + NISAR,0.0634,0.0443,-0.001
+First differences,hgb,Step,D S1 + env,0.0620,0.0427,0.033
+First differences,hgb,Step,E NISAR + env,0.0631,0.0433,-0.010
+First differences,hgb,Step,F S1 + NISAR + env,0.0619,0.0426,0.041
+First differences,hgb,Step,G env only,0.0649,0.0450,-0.073
+First differences,hgb,Step,H DOY only,0.0622,0.0423,0.025
+First differences,hgb,Contrast,C - A,+0.0001,-0.0001,+0.003
+First differences,hgb,Contrast,C - H,+0.0012,+0.0020,-0.026
+First differences,hgb,Contrast,D - A,-0.0012,-0.0016,+0.037
+First differences,hgb,Contrast,F - C,-0.0015,-0.0017,+0.042
+First differences,hgb,Contrast,F - D,-0.0001,-0.0001,+0.008
+First differences,hgb,Contrast,F - H,-0.0003,+0.0003,+0.016

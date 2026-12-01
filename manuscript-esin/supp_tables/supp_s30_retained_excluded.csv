@@ -1,0 +1,6 @@
+Site,Retained blocks,Excluded blocks,"Rice share, retained","Rice share, excluded","Cropland, retained","Cropland, excluded","Built-up, retained","Built-up, excluded","Water, retained","Water, excluded"
+S0,1468,132,0.476,0.072,0.89,0.22,0.08,0.73,0.002,0.001
+S1,318,1282,0.617,0.263,0.86,0.69,0.08,0.23,0.002,0.019
+S2,1188,412,0.216,0.094,0.78,0.41,0.07,0.28,0.002,0.069
+S3,1488,112,0.072,0.018,0.88,0.27,0.08,0.58,0.001,0.014
+S4,1286,314,0.107,0.015,0.80,0.26,0.07,0.57,0.001,0.010

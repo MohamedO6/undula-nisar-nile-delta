@@ -1,0 +1,161 @@
+Task,Model,Step,Held-out site,n test,RMSE,MAE,R2
+NDVI anomaly (retrospective),ridge,A Sentinel-1,S0,40267,0.1053,0.0867,0.295
+NDVI anomaly (retrospective),ridge,A Sentinel-1,S1,7568,0.1005,0.0825,0.251
+NDVI anomaly (retrospective),ridge,A Sentinel-1,S2,22589,0.1071,0.0866,0.159
+NDVI anomaly (retrospective),ridge,A Sentinel-1,S3,28758,0.0798,0.0637,0.254
+NDVI anomaly (retrospective),ridge,A Sentinel-1,S4,40480,0.1067,0.0862,0.111
+NDVI anomaly (retrospective),ridge,B NISAR,S0,40267,0.1161,0.0988,0.144
+NDVI anomaly (retrospective),ridge,B NISAR,S1,7568,0.1172,0.0992,-0.017
+NDVI anomaly (retrospective),ridge,B NISAR,S2,22589,0.1161,0.0984,0.011
+NDVI anomaly (retrospective),ridge,B NISAR,S3,28758,0.0806,0.0668,0.239
+NDVI anomaly (retrospective),ridge,B NISAR,S4,40480,0.1130,0.0953,0.004
+NDVI anomaly (retrospective),ridge,C S1 + NISAR,S0,40267,0.1053,0.0876,0.294
+NDVI anomaly (retrospective),ridge,C S1 + NISAR,S1,7568,0.1033,0.0849,0.210
+NDVI anomaly (retrospective),ridge,C S1 + NISAR,S2,22589,0.1076,0.0879,0.151
+NDVI anomaly (retrospective),ridge,C S1 + NISAR,S3,28758,0.0793,0.0632,0.262
+NDVI anomaly (retrospective),ridge,C S1 + NISAR,S4,40480,0.1092,0.0886,0.069
+NDVI anomaly (retrospective),ridge,D S1 + env,S0,40267,0.0894,0.0724,0.492
+NDVI anomaly (retrospective),ridge,D S1 + env,S1,7568,0.0848,0.0682,0.467
+NDVI anomaly (retrospective),ridge,D S1 + env,S2,22589,0.0970,0.0783,0.310
+NDVI anomaly (retrospective),ridge,D S1 + env,S3,28758,0.0733,0.0594,0.371
+NDVI anomaly (retrospective),ridge,D S1 + env,S4,40480,0.1037,0.0821,0.161
+NDVI anomaly (retrospective),ridge,E NISAR + env,S0,40267,0.0965,0.0802,0.408
+NDVI anomaly (retrospective),ridge,E NISAR + env,S1,7568,0.0962,0.0806,0.315
+NDVI anomaly (retrospective),ridge,E NISAR + env,S2,22589,0.1055,0.0880,0.183
+NDVI anomaly (retrospective),ridge,E NISAR + env,S3,28758,0.0783,0.0648,0.281
+NDVI anomaly (retrospective),ridge,E NISAR + env,S4,40480,0.1176,0.0950,-0.080
+NDVI anomaly (retrospective),ridge,F S1 + NISAR + env,S0,40267,0.0888,0.0719,0.499
+NDVI anomaly (retrospective),ridge,F S1 + NISAR + env,S1,7568,0.0854,0.0691,0.460
+NDVI anomaly (retrospective),ridge,F S1 + NISAR + env,S2,22589,0.0979,0.0796,0.297
+NDVI anomaly (retrospective),ridge,F S1 + NISAR + env,S3,28758,0.0726,0.0590,0.383
+NDVI anomaly (retrospective),ridge,F S1 + NISAR + env,S4,40480,0.1023,0.0815,0.183
+NDVI anomaly (retrospective),ridge,G env only,S0,40267,0.1042,0.0867,0.309
+NDVI anomaly (retrospective),ridge,G env only,S1,7568,0.0958,0.0782,0.320
+NDVI anomaly (retrospective),ridge,G env only,S2,22589,0.1061,0.0866,0.174
+NDVI anomaly (retrospective),ridge,G env only,S3,28758,0.0847,0.0698,0.159
+NDVI anomaly (retrospective),ridge,G env only,S4,40480,0.1326,0.1057,-0.372
+NDVI anomaly (retrospective),ridge,H DOY only,S0,40267,0.1174,0.0982,0.124
+NDVI anomaly (retrospective),ridge,H DOY only,S1,7568,0.1198,0.1006,-0.063
+NDVI anomaly (retrospective),ridge,H DOY only,S2,22589,0.1270,0.1050,-0.182
+NDVI anomaly (retrospective),ridge,H DOY only,S3,28758,0.1005,0.0827,-0.183
+NDVI anomaly (retrospective),ridge,H DOY only,S4,40480,0.1036,0.0845,0.163
+NDVI anomaly (retrospective),hgb,A Sentinel-1,S0,40267,0.1032,0.0849,0.322
+NDVI anomaly (retrospective),hgb,A Sentinel-1,S1,7568,0.0914,0.0726,0.381
+NDVI anomaly (retrospective),hgb,A Sentinel-1,S2,22589,0.0997,0.0773,0.270
+NDVI anomaly (retrospective),hgb,A Sentinel-1,S3,28758,0.0763,0.0604,0.319
+NDVI anomaly (retrospective),hgb,A Sentinel-1,S4,40480,0.0999,0.0790,0.221
+NDVI anomaly (retrospective),hgb,B NISAR,S0,40267,0.1075,0.0875,0.265
+NDVI anomaly (retrospective),hgb,B NISAR,S1,7568,0.1155,0.0946,0.012
+NDVI anomaly (retrospective),hgb,B NISAR,S2,22589,0.1131,0.0932,0.061
+NDVI anomaly (retrospective),hgb,B NISAR,S3,28758,0.0734,0.0581,0.369
+NDVI anomaly (retrospective),hgb,B NISAR,S4,40480,0.0978,0.0789,0.253
+NDVI anomaly (retrospective),hgb,C S1 + NISAR,S0,40267,0.0975,0.0778,0.395
+NDVI anomaly (retrospective),hgb,C S1 + NISAR,S1,7568,0.0926,0.0723,0.366
+NDVI anomaly (retrospective),hgb,C S1 + NISAR,S2,22589,0.1008,0.0786,0.255
+NDVI anomaly (retrospective),hgb,C S1 + NISAR,S3,28758,0.0722,0.0562,0.388
+NDVI anomaly (retrospective),hgb,C S1 + NISAR,S4,40480,0.0870,0.0683,0.409
+NDVI anomaly (retrospective),hgb,D S1 + env,S0,40267,0.0843,0.0657,0.548
+NDVI anomaly (retrospective),hgb,D S1 + env,S1,7568,0.0718,0.0547,0.618
+NDVI anomaly (retrospective),hgb,D S1 + env,S2,22589,0.0898,0.0683,0.409
+NDVI anomaly (retrospective),hgb,D S1 + env,S3,28758,0.0674,0.0542,0.468
+NDVI anomaly (retrospective),hgb,D S1 + env,S4,40480,0.0901,0.0703,0.367
+NDVI anomaly (retrospective),hgb,E NISAR + env,S0,40267,0.0918,0.0702,0.464
+NDVI anomaly (retrospective),hgb,E NISAR + env,S1,7568,0.0914,0.0709,0.381
+NDVI anomaly (retrospective),hgb,E NISAR + env,S2,22589,0.0897,0.0696,0.410
+NDVI anomaly (retrospective),hgb,E NISAR + env,S3,28758,0.0697,0.0549,0.431
+NDVI anomaly (retrospective),hgb,E NISAR + env,S4,40480,0.1051,0.0811,0.137
+NDVI anomaly (retrospective),hgb,F S1 + NISAR + env,S0,40267,0.0804,0.0614,0.589
+NDVI anomaly (retrospective),hgb,F S1 + NISAR + env,S1,7568,0.0731,0.0571,0.604
+NDVI anomaly (retrospective),hgb,F S1 + NISAR + env,S2,22589,0.0852,0.0650,0.468
+NDVI anomaly (retrospective),hgb,F S1 + NISAR + env,S3,28758,0.0640,0.0503,0.520
+NDVI anomaly (retrospective),hgb,F S1 + NISAR + env,S4,40480,0.0888,0.0687,0.384
+NDVI anomaly (retrospective),hgb,G env only,S0,40267,0.1010,0.0809,0.351
+NDVI anomaly (retrospective),hgb,G env only,S1,7568,0.0903,0.0693,0.396
+NDVI anomaly (retrospective),hgb,G env only,S2,22589,0.0874,0.0689,0.440
+NDVI anomaly (retrospective),hgb,G env only,S3,28758,0.0824,0.0667,0.205
+NDVI anomaly (retrospective),hgb,G env only,S4,40480,0.1064,0.0845,0.117
+NDVI anomaly (retrospective),hgb,H DOY only,S0,40267,0.0923,0.0755,0.459
+NDVI anomaly (retrospective),hgb,H DOY only,S1,7568,0.0891,0.0720,0.413
+NDVI anomaly (retrospective),hgb,H DOY only,S2,22589,0.1088,0.0895,0.132
+NDVI anomaly (retrospective),hgb,H DOY only,S3,28758,0.0871,0.0724,0.112
+NDVI anomaly (retrospective),hgb,H DOY only,S4,40480,0.1077,0.0890,0.096
+First differences,ridge,A Sentinel-1,S0,38667,0.0555,0.0385,-0.019
+First differences,ridge,A Sentinel-1,S1,7176,0.0650,0.0443,0.056
+First differences,ridge,A Sentinel-1,S2,20993,0.0887,0.0598,0.031
+First differences,ridge,A Sentinel-1,S3,27158,0.0564,0.0402,0.048
+First differences,ridge,A Sentinel-1,S4,38880,0.0478,0.0342,0.007
+First differences,ridge,B NISAR,S0,38667,0.0546,0.0365,0.014
+First differences,ridge,B NISAR,S1,7176,0.0660,0.0447,0.028
+First differences,ridge,B NISAR,S2,20993,0.0903,0.0615,-0.004
+First differences,ridge,B NISAR,S3,27158,0.0569,0.0382,0.033
+First differences,ridge,B NISAR,S4,38880,0.0479,0.0340,0.002
+First differences,ridge,C S1 + NISAR,S0,38667,0.0546,0.0378,0.013
+First differences,ridge,C S1 + NISAR,S1,7176,0.0638,0.0435,0.092
+First differences,ridge,C S1 + NISAR,S2,20993,0.0899,0.0617,0.006
+First differences,ridge,C S1 + NISAR,S3,27158,0.0549,0.0385,0.098
+First differences,ridge,C S1 + NISAR,S4,38880,0.0473,0.0342,0.026
+First differences,ridge,D S1 + env,S0,38667,0.0517,0.0348,0.115
+First differences,ridge,D S1 + env,S1,7176,0.0610,0.0417,0.170
+First differences,ridge,D S1 + env,S2,20993,0.0881,0.0606,0.044
+First differences,ridge,D S1 + env,S3,27158,0.0555,0.0392,0.078
+First differences,ridge,D S1 + env,S4,38880,0.0508,0.0346,-0.122
+First differences,ridge,E NISAR + env,S0,38667,0.0516,0.0336,0.118
+First differences,ridge,E NISAR + env,S1,7176,0.0613,0.0407,0.160
+First differences,ridge,E NISAR + env,S2,20993,0.0885,0.0596,0.036
+First differences,ridge,E NISAR + env,S3,27158,0.0560,0.0379,0.064
+First differences,ridge,E NISAR + env,S4,38880,0.0520,0.0353,-0.177
+First differences,ridge,F S1 + NISAR + env,S0,38667,0.0511,0.0339,0.134
+First differences,ridge,F S1 + NISAR + env,S1,7176,0.0599,0.0406,0.198
+First differences,ridge,F S1 + NISAR + env,S2,20993,0.0880,0.0593,0.046
+First differences,ridge,F S1 + NISAR + env,S3,27158,0.0544,0.0381,0.116
+First differences,ridge,F S1 + NISAR + env,S4,38880,0.0498,0.0337,-0.080
+First differences,ridge,G env only,S0,38667,0.0516,0.0334,0.118
+First differences,ridge,G env only,S1,7176,0.0621,0.0418,0.138
+First differences,ridge,G env only,S2,20993,0.0892,0.0612,0.020
+First differences,ridge,G env only,S3,27158,0.0572,0.0390,0.022
+First differences,ridge,G env only,S4,38880,0.0526,0.0358,-0.205
+First differences,ridge,H DOY only,S0,38667,0.0529,0.0344,0.076
+First differences,ridge,H DOY only,S1,7176,0.0625,0.0410,0.129
+First differences,ridge,H DOY only,S2,20993,0.0857,0.0569,0.096
+First differences,ridge,H DOY only,S3,27158,0.0540,0.0353,0.129
+First differences,ridge,H DOY only,S4,38880,0.0528,0.0363,-0.216
+First differences,hgb,A Sentinel-1,S0,38667,0.0558,0.0389,-0.030
+First differences,hgb,A Sentinel-1,S1,7176,0.0642,0.0439,0.080
+First differences,hgb,A Sentinel-1,S2,20993,0.0882,0.0596,0.043
+First differences,hgb,A Sentinel-1,S3,27158,0.0563,0.0400,0.053
+First differences,hgb,A Sentinel-1,S4,38880,0.0517,0.0395,-0.165
+First differences,hgb,B NISAR,S0,38667,0.0545,0.0365,0.016
+First differences,hgb,B NISAR,S1,7176,0.0661,0.0451,0.023
+First differences,hgb,B NISAR,S2,20993,0.0919,0.0642,-0.039
+First differences,hgb,B NISAR,S3,27158,0.0565,0.0387,0.047
+First differences,hgb,B NISAR,S4,38880,0.0499,0.0362,-0.085
+First differences,hgb,C S1 + NISAR,S0,38667,0.0559,0.0381,-0.036
+First differences,hgb,C S1 + NISAR,S1,7176,0.0648,0.0451,0.063
+First differences,hgb,C S1 + NISAR,S2,20993,0.0905,0.0630,-0.008
+First differences,hgb,C S1 + NISAR,S3,27158,0.0545,0.0374,0.111
+First differences,hgb,C S1 + NISAR,S4,38880,0.0511,0.0379,-0.135
+First differences,hgb,D S1 + env,S0,38667,0.0533,0.0353,0.061
+First differences,hgb,D S1 + env,S1,7176,0.0609,0.0419,0.171
+First differences,hgb,D S1 + env,S2,20993,0.0853,0.0573,0.104
+First differences,hgb,D S1 + env,S3,27158,0.0625,0.0457,-0.168
+First differences,hgb,D S1 + env,S4,38880,0.0480,0.0335,-0.002
+First differences,hgb,E NISAR + env,S0,38667,0.0554,0.0367,-0.015
+First differences,hgb,E NISAR + env,S1,7176,0.0622,0.0422,0.135
+First differences,hgb,E NISAR + env,S2,20993,0.0853,0.0568,0.105
+First differences,hgb,E NISAR + env,S3,27158,0.0599,0.0434,-0.073
+First differences,hgb,E NISAR + env,S4,38880,0.0525,0.0372,-0.200
+First differences,hgb,F S1 + NISAR + env,S0,38667,0.0542,0.0360,0.027
+First differences,hgb,F S1 + NISAR + env,S1,7176,0.0617,0.0423,0.151
+First differences,hgb,F S1 + NISAR + env,S2,20993,0.0860,0.0574,0.090
+First differences,hgb,F S1 + NISAR + env,S3,27158,0.0601,0.0437,-0.081
+First differences,hgb,F S1 + NISAR + env,S4,38880,0.0475,0.0337,0.018
+First differences,hgb,G env only,S0,38667,0.0556,0.0381,-0.024
+First differences,hgb,G env only,S1,7176,0.0650,0.0450,0.056
+First differences,hgb,G env only,S2,20993,0.0850,0.0569,0.111
+First differences,hgb,G env only,S3,27158,0.0681,0.0494,-0.388
+First differences,hgb,G env only,S4,38880,0.0508,0.0358,-0.122
+First differences,hgb,H DOY only,S0,38667,0.0510,0.0332,0.139
+First differences,hgb,H DOY only,S1,7176,0.0625,0.0422,0.128
+First differences,hgb,H DOY only,S2,20993,0.0866,0.0576,0.076
+First differences,hgb,H DOY only,S3,27158,0.0582,0.0411,-0.011
+First differences,hgb,H DOY only,S4,38880,0.0526,0.0376,-0.206

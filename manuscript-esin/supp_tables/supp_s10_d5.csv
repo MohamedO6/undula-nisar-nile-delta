@@ -1,0 +1,11 @@
+Site,Control panel,Blocks,RVI regional range,E1 RVI–NDVI median rho,Random-effects rho,RE 95% CI,D5 verdict
+S0,water,0,—,—,—,—,no blocks
+S0,urban,121,0.096,-0.267,-0.216,"[-0.310, -0.118]",pass
+S1,water,1,—,—,—,—,not estimable (single block)
+S1,urban,266,0.091,-0.103,-0.131,"[-0.259, 0.001]",pass
+S2,water,8,0.183,0.132,0.244,"[-0.126, 0.555]",pass
+S2,urban,102,0.088,-0.085,-0.104,"[-0.191, -0.014]",pass
+S3,water,1,0.105,—,—,—,not estimable (single block)
+S3,urban,68,0.068,-0.165,-0.196,"[-0.310, -0.077]",pass
+S4,water,0,—,—,—,—,no blocks
+S4,urban,195,0.079,0.236,0.246,"[0.194, 0.296]",pass

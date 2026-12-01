@@ -1,0 +1,11 @@
+Site,Geometry,+/-2 d,+/-4 d (frozen),+/-7 d
+S0,Primary geometry,not estimable,not estimable,not estimable
+S0,All dates (sensitivity),"+0.014 [-0.022, 0.051] (849 blk)","+0.014 [-0.022, 0.051] (849 blk)","+0.014 [-0.022, 0.051] (849 blk)"
+S1,Primary geometry,not estimable,not estimable,not estimable
+S1,All dates (sensitivity),not estimable,not estimable,not estimable
+S2,Primary geometry,"+0.232 [0.168, 0.299] (518 blk)","+0.232 [0.168, 0.299] (518 blk)","+0.232 [0.168, 0.299] (518 blk)"
+S2,All dates (sensitivity),"+0.232 [0.168, 0.299] (518 blk)","+0.232 [0.168, 0.299] (518 blk)","+0.232 [0.168, 0.299] (518 blk)"
+S3,Primary geometry,"-0.029 [-0.106, 0.045] (888 blk)","-0.029 [-0.106, 0.045] (888 blk)","-0.029 [-0.106, 0.045] (888 blk)"
+S3,All dates (sensitivity),"-0.019 [-0.050, 0.013] (722 blk)","+0.042 [0.000, 0.079] (722 blk)","+0.245 [0.202, 0.284] (722 blk)"
+S4,Primary geometry,not estimable,not estimable,not estimable
+S4,All dates (sensitivity),"-0.382 [-0.425, -0.339] (649 blk)","-0.382 [-0.425, -0.339] (649 blk)","-0.382 [-0.425, -0.339] (649 blk)"

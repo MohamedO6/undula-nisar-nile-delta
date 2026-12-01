@@ -1,0 +1,5 @@
+Target,Model,S0 held out,S1 held out,S2 held out,S3 held out,S4 held out
+NDVI anomaly,Ridge,-0.000,-0.042,-0.008,+0.009,-0.043
+NDVI anomaly,HGB,+0.073,-0.015,-0.015,+0.070,+0.188
+NDVI first difference,Ridge,+0.032,+0.036,-0.026,+0.050,+0.019
+NDVI first difference,HGB,-0.005,-0.017,-0.052,+0.058,+0.030
